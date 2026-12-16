@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stunde 2 · Hamburg, wir kommen!</title>
 <meta name="claude:search" content="Interaktive Deutschstunde für Klasse 8 zu Lektion 40 „Hamburg, wir kommen!“: Memory-Spiel und Wortschatz-Check, Geografie, Lesetext mit Anzeigen, Lückentexte, würde gern + Infinitiv. Sechzehn Aufgaben mit durchgehender Nummerierung, fester Navigationsleiste, Hörtext, Prüfen am Ende oder einzeln mit Punkten und Sternen und Vorlesefunktion. Heller Hafen-Look in Himmelblau, Marineblau und Rot.">
+<link rel="stylesheet" href="assets/brand.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eaf5fd;--ink:#14243a;--mut:#56667b;--card:#fff;--soft:#f3f9fe;--line:#dde4ec;--navy:#13355a;--red:#d7263d;--sea:#2a7fb8;--sand:#f4ead6;--ok:#16804a;--okbg:#e3f5ea;--bad:#c81f3c;--badbg:#fde7eb;--der:#1f62c4;--die:#cf2342;--das:#18874a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
+html{scroll-padding-top:86px;scroll-behavior:smooth}
 html{background:#eaf5fd}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -20,22 +21,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 
 /* header */
 header{background:linear-gradient(#f3f9fd,#d6ebf8);color:var(--navy);position:relative;overflow:hidden}
-.hd{position:relative;z-index:1;padding:22px 0 150px;display:grid;gap:12px}
+.hd{position:relative;z-index:1;padding-top:14px;padding-bottom:22px;display:grid;gap:12px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;font:600 15px Fredoka,sans-serif;color:#3d5a7a}
 .kick b{background:var(--red);color:#fff;border-radius:999px;padding:2px 12px}
 .hd h1{font-size:clamp(34px,6vw,52px)}
 .hd p{margin:0;color:#3d5a7a;font-weight:700}
-.plan{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.plan{display:none;flex-wrap:wrap;gap:8px;margin-top:4px}
 .plan a{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:10px;background:#fff;border:2px solid #b9d4ea;color:var(--navy);text-decoration:none;font-weight:800;font-size:15px}
 .plan a span{color:#5b7896;font-weight:700;font-size:13px}
-header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:160px}
+header>svg{display:none;position:absolute;left:0;right:0;bottom:0;width:100%;height:160px}
 
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(10,30,60,.08)}
 .bar{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;padding:6px max(2vw,10px)}
 .bar .g{display:flex;align-items:center;gap:3px;flex:none;padding:0 8px;border-left:1px solid var(--line)}
 .bar .g:first-of-type{border-left:0}
-.bar .g>span{font:600 15px Fredoka,sans-serif;margin-right:3px}
+.bar .g{flex-direction:column;align-items:flex-start;gap:2px}
+.bar .g>span{font:600 14px Fredoka,sans-serif;line-height:1.1}
+.gn{display:flex;gap:3px}
 .nb{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:14px;padding:0}
 .nb.done{background:var(--ok);border-color:var(--ok);color:#fff}
 #snd{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--sea);background:#dcedf9;color:var(--navy);display:grid;place-items:center;padding:0}
@@ -52,15 +55,15 @@ nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px so
 .et{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
 .no{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:700 19px Fredoka,sans-serif;flex:none}
 .ex.done .no{background:var(--ok)}
-.et h3{font-size:clamp(19px,2.6vw,23px);flex:1 1 220px}
-.et .src{margin-right:auto}
+.et h3{font-size:clamp(19px,2.6vw,23px);flex:1 1 200px}
+
 .src{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font:700 13px Nunito,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid}
 .tag.kb{border-color:transparent;color:#a4520f;background:#fdf0e3}
 .tag.ab{border-color:transparent;color:#1d6aa3;background:#e3f0fa}
 .tag.plus{border-color:transparent;color:#2e7d4f;background:#e3f5ea}
 .tag.plus::before{content:'✚ '}
-.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;justify-content:flex-end}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto;justify-content:flex-end}
 .seg{display:flex;align-items:center;gap:2px;padding:3px 3px 3px 12px;border:2px solid var(--line);border-radius:999px;background:#fff;font-weight:800;color:var(--mut);font-size:15px}
 .seg span{margin-right:4px}
 .seg button{min-height:36px;padding:4px 14px;border:0;border-radius:999px;background:none;font-weight:800;color:var(--ink)}
@@ -169,18 +172,25 @@ textarea{width:100%;min-height:96px;border-radius:12px;border:2px solid var(--li
 #top.on{opacity:1;pointer-events:auto}
 footer{padding:20px 0 70px;color:var(--mut);font-size:14px}
 
-@media(max-width:560px){body{font-size:16px}.mt{gap:8px}.mi{font-size:15px;padding-left:36px}.btn.nx{margin-left:0}}
+@media(max-width:560px){.ctl{width:100%;gap:6px}.seg button{padding:4px 10px}.tag{font-size:12px;padding:3px 8px}.seg span{display:none}.seg{padding-left:3px}.tonb{font-size:0;padding:4px 12px}body{font-size:16px}.mt{gap:8px}.mi{font-size:15px;padding-left:36px}.btn.nx{margin-left:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{nav,#top,.tools,.uml,.spk,.plan,.seg,.tonb,audio{display:none!important}header{background:#fff;color:#000}header svg{display:none}.hd{padding:0 0 10px}.kick,.hd p{color:#333}.ex{break-inside:avoid;border-color:#999}body{background:#fff;color:#000}}
+@media print{nav,#top,.tools,.uml,.spk,.plan,.seg,.tonb,audio{display:none!important}header{background:#fff;color:#000}header>svg{display:none}.hd{padding:0 0 10px}.kick,.hd p{color:#333}.ex{break-inside:avoid;border-color:#999}body{background:#fff;color:#000}}
 </style>
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"><link rel="stylesheet" href="../../assets/dcl-brand.css"></head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
 <body>
-<header id="kopf"><div class="dcl-row"><a class="dcl-logo" href="../../" title="Deutsch Creator Lab — на головну"><img src="../../assets/dcl-logo.png" alt="Deutsch Creator Lab — by Sofiia Baranivska" width="120" height="40"></a><span class="dcl-pills" role="navigation" aria-label="Перемикання між уроками"><a href="../bf-b11-l39-1/">← Урок 1</a><a href="../../#bf-b11">План підручника</a></span></div>
-  <div class="wrap hd">
-    <div class="kick"><b>Stunde 2</b><span>Lektion 40 · Beste Freunde B1.1 · 45 Minuten</span></div>
+<header id="kopf">
+  <div class="wrap dcl-top">
+    <a class="dcl-logo" href="#kopf" aria-label="Deutsch Creator Lab"><img src="../../assets/dcl-logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska" width="2172" height="724"></a>
+    <div class="dcl-lessons" role="navigation" aria-label="Unterrichte"><span class="cur" aria-current="page">Unterricht 2</span><a href="../bf-b11-l40-2/">Unterricht 3</a></div>
+  </div>
+  <div class="wrap hd dcl-hero">
+    <div>
+    <div class="kick"><b>Stunde 2</b><span>Lektion 40 · KB S. 28–29 · AB S. 36–37</span></div>
     <h1>Hamburg, wir kommen!</h1>
-    <p>Eine Klassenfahrt nach Hamburg: Wortschatz, Geografie, Anzeigen lesen, Wünsche mit „würde gern“</p>
-    <div class="plan" id="plan"></div>
+    <p>Eine Klassenfahrt nach Hamburg</p>
+        <div class="plan" id="plan"></div>
+    </div>
+    <div class="dcl-visual" aria-hidden="true"><svg viewBox="0 0 300 200"><rect x="40" y="24" width="220" height="150" rx="10" fill="#fff" stroke="#b9c7d6" stroke-width="8"/><text x="150" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" fill="#13355a">Unsere Klassenfahrt</text><text x="64" y="100" font-family="Fredoka,sans-serif" font-size="17" fill="#13355a">Lübeck</text><text x="64" y="128" font-family="Fredoka,sans-serif" font-size="17" fill="#d7263d">Hamburg ✓</text><text x="64" y="156" font-family="Fredoka,sans-serif" font-size="17" fill="#13355a">Freiburg</text><path d="M170 92v14M178 92v14M186 92v14M194 92v14M166 104l32-10M170 120v14M178 120v14M186 120v14M194 120v14M166 132l32-10M206 120v14M214 120v14M222 120v14M230 120v14M202 132l32-10" stroke="#d7263d" stroke-width="3"/></svg></div>
   </div>
   <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d6f2"/><stop offset="1" stop-color="#4c8fc4"/></linearGradient></defs>
@@ -205,7 +215,7 @@ footer{padding:20px 0 70px;color:var(--mut);font-size:14px}
 <nav aria-label="Aufgaben"><div class="bar" id="bar"><button id="snd" aria-label="Ton an/aus" title="Vorlesen an/aus"></button></div></nav>
 
 <main class="wrap" id="main"></main>
-<footer class="wrap">Seitenangaben: KB = Kursbuch, AB = Arbeitsbuch, Beste Freunde B1.1. „Zusatz“ = zusätzliche Aufgabe. Vorlesen mit der Stimme des Browsers.</footer>
+<footer class="wrap">Seitenangaben: KB = Kursbuch, AB = Arbeitsbuch, Beste Freunde B1.1. „Zusatz“ = zusätzliche Aufgabe. Vorlesen mit der Stimme des Browsers.<p class="dcl-sign">© Sofiia Baranivska | Deutsch Creator Lab</p></footer>
 <button id="top" aria-label="Nach oben">↑</button>
 
 <script>
@@ -221,13 +231,13 @@ const spk=(t,late)=>`<button class="spk${late?' late':''}" data-say="${esc(t)}" 
 const PC=['#2a7fb8','#d7263d','#e07b2a','#18874a','#7a4fc0','#c2185b','#00897b','#5d6d7e','#b8860b','#3949ab','#8d6e63','#0097a7'];
 
 /* ---------- Ton ---------- */
-let muted=false;try{muted=localStorage.getItem('bf-mute')==='1'}catch(e){}
+let muted=true;try{muted=localStorage.getItem('bf-snd')!=='1'}catch(e){}
 let deVoice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function say(t){if(muted||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 function sndUI(){document.querySelectorAll('.tonb').forEach(b=>b.innerHTML=(muted?SPKOFF:SPK)+(muted?'Ton aus':'Ton an'));$('#snd').innerHTML=muted?SPKOFF:SPK;$('#snd').classList.toggle('off',muted);document.body.classList.toggle('mute',muted)}
-$('#snd').onclick=()=>{muted=!muted;try{localStorage.setItem('bf-mute',muted?'1':'0')}catch(e){};if(muted&&'speechSynthesis' in window)speechSynthesis.cancel();sndUI()};
+$('#snd').onclick=()=>{muted=!muted;try{localStorage.setItem('bf-snd',muted?'0':'1')}catch(e){};if(muted&&'speechSynthesis' in window)speechSynthesis.cancel();sndUI()};
 sndUI();
 document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b)say(b.dataset.say)});
 
@@ -365,8 +375,8 @@ const EX=[
 /* ---------- Layout ---------- */
 EX.forEach((x,i)=>x.n=i+1);
 $('#plan').innerHTML=BLOCKS.map((b,i)=>`<a href="#blk${i}">${esc(b.k)} <span>${b.m} Min.</span></a>`).join('');
-$('#bar').insertAdjacentHTML('beforeend',BLOCKS.map((b,i)=>`<div class="g"><span>${esc(b.k)}</span>${EX.filter(x=>x.b===i).map(x=>`<button class="nb" id="nb${x.n}" data-go="${x.n}" aria-label="Aufgabe ${x.n}">${x.n}</button>`).join('')}</div>`).join(''));
-$('#main').innerHTML=BLOCKS.map((b,i)=>`<section class="blk" id="blk${i}"><div class="bh"><h2>${esc(b.t)}</h2><span>ca. ${b.m} Min.</span></div>${EX.filter(x=>x.b===i).map(x=>`
+$('#bar').insertAdjacentHTML('beforeend',BLOCKS.map((b,i)=>`<div class="g"><span>${esc(b.k)}</span><div class="gn">${EX.filter(x=>x.b===i).map(x=>`<button class="nb" id="nb${x.n}" data-go="${x.n}" aria-label="Aufgabe ${x.n}">${x.n}</button>`).join('')}</div></div>`).join(''));
+$('#main').innerHTML=BLOCKS.map((b,i)=>`<section class="blk" id="blk${i}"><div class="bh"><h2>${esc(b.t)}</h2></div>${EX.filter(x=>x.b===i).map(x=>`
 <article class="ex" id="ex${x.n}">
  <div class="et"><span class="no">${x.n}</span><h3>${esc(x.h)}</h3><div class="ctl"><div class="src">${x.src.map(([c,t])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</div>${x.type=='memory'||x.type=='open'?'':`<div class="seg" role="group" aria-label="Prüfen"><span>Prüfen:</span><button data-mode="end" class="on">am Ende</button><button data-mode="each">einzeln</button></div>`}<button class="tonb" data-ton="1"></button></div></div>
  <p class="ins">${esc(x.ins)}</p>
@@ -533,5 +543,5 @@ function check(x){
 EX.forEach(render);sndUI();
 }
 </script>
-<div class="dcl-sign">© Sofiia Baranivska | <a href="../../">Deutsch Creator Lab</a></div></body>
+</body>
 </html>
