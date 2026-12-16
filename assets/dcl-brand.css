@@ -1,27 +1,15 @@
-/* Deutsch Creator Lab — спільна фірмова шапка і підпис для всіх розробок */
-.dcl-brand{all:initial;display:block;background:#fbf7f0;border-bottom:1px solid #e3d8ca;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#22201d;position:relative;z-index:5}
-.dcl-brand *{box-sizing:border-box}
-.dcl-brand .dcl-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
-.dcl-brand .dcl-logo{display:block;flex:none;line-height:0;text-decoration:none;border:0;background:none}
-.dcl-brand .dcl-logo img{display:block;height:52px;width:auto;max-width:none;margin:0;border:0;box-shadow:none;border-radius:0;background:none}
-.dcl-brand .dcl-meta{flex:1 1 200px;min-width:0;font:600 13px/1.35 "Segoe UI",system-ui,Arial,sans-serif;color:#6d645c;letter-spacing:.2px}
-.dcl-brand .dcl-nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.dcl-brand .dcl-nav a,.dcl-brand .dcl-nav span{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;font:700 14px/1 "Segoe UI",system-ui,Arial,sans-serif;text-decoration:none;white-space:nowrap}
-.dcl-brand .dcl-nav a{background:#761b2a;color:#fff;border:1px solid #761b2a}
-.dcl-brand .dcl-nav a:hover{background:#53111f}
-.dcl-brand .dcl-nav a.dcl-plan{background:transparent;color:#761b2a}
-.dcl-brand .dcl-nav a.dcl-plan:hover{background:#f1d7d3}
-.dcl-brand .dcl-nav span{border:1px dashed #cdbfb0;color:#a0958a;font-weight:600}
-.dcl-brand a:focus-visible{outline:3px solid #a86b33;outline-offset:3px}
-.dcl-sign{all:initial;display:block;text-align:center;padding:22px 16px 26px;margin:28px 0 0;border-top:1px solid #e3d8ca;background:#fbf7f0;font:600 14px/1.4 "Segoe UI",system-ui,Arial,sans-serif;color:#5b524a;letter-spacing:.3px}
+/* Deutsch Creator Lab — спільний фірмовий стиль для всіх розробок (варіант 2: логотип у рядку перемикання уроків) */
+.dcl-logo{display:inline-flex!important;align-items:center;flex:none;line-height:0;text-decoration:none!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(0,0,0,.06)!important;border-radius:12px!important;padding:3px 9px!important;margin:0 6px 0 0!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important;width:auto!important;height:auto!important;min-width:0!important;vertical-align:middle}
+.dcl-logo img{display:block!important;height:40px!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+.dcl-logo:hover{box-shadow:0 2px 8px rgba(0,0,0,.15)!important}
+.dcl-logo:focus-visible{outline:3px solid #a86b33;outline-offset:2px}
+[data-dcl-row]{flex-wrap:wrap!important;align-items:center!important}
+.dcl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;padding:12px 16px 0;position:relative;z-index:2;text-align:left}
+.dcl-pills{display:flex;flex-wrap:wrap;gap:6px}
+.dcl-pills a{display:inline-flex;align-items:center;min-height:32px;padding:3px 13px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.1);color:#22201d;font-weight:700;font-size:14px;line-height:1.2;text-decoration:none}
+.dcl-pills a:hover{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.dcl-sign{all:initial;display:block;text-align:center;padding:22px 16px 26px;margin:28px 0 0;border-top:1px solid rgba(0,0,0,.08);font:600 14px/1.4 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#5b524a;letter-spacing:.3px}
 .dcl-sign a{color:#761b2a;text-decoration:none;font-weight:700}
 .dcl-sign a:hover{text-decoration:underline}
-@media(max-width:700px){
-.dcl-brand .dcl-in{padding:8px 12px;gap:8px 12px}
-.dcl-brand .dcl-logo img{height:38px}
-.dcl-brand .dcl-meta{order:3;flex-basis:100%;font-size:12px}
-.dcl-brand .dcl-nav{margin-left:0;order:2;flex:1 1 auto;justify-content:flex-end}
-.dcl-brand .dcl-nav a,.dcl-brand .dcl-nav span{min-height:34px;padding:0 11px;font-size:13px}
-}
-@media(max-width:400px){.dcl-brand .dcl-nav{justify-content:flex-start;flex-basis:100%}}
-@media print{.dcl-brand .dcl-nav{display:none}.dcl-sign{border:0;background:none}}
+@media(max-width:700px){.dcl-logo img{height:34px!important}.dcl-pills a{min-height:30px;font-size:13px;padding:2px 11px}}
+@media print{.dcl-pills,.dcl-plan-link{display:none!important}}
