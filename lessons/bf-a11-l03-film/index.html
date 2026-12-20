@@ -402,6 +402,12 @@ footer .lk span{border:2px solid var(--line);border-radius:999px;padding:4px 14p
 .zside button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 16px;font-weight:900;min-height:46px;font-size:17px}
 .zside .main{background:var(--sel);border-color:var(--selb)}
 .zcnt{font-weight:900;color:var(--mute)}
+.zrf{display:flex;gap:8px}.zrf button{flex:1}.zrf .zr{background:var(--okb)!important;border-color:var(--ok)!important;color:var(--ok)}.zrf .zf{background:var(--badb)!important;border-color:var(--bad)!important;color:var(--bad)}
+.zstars{margin-top:10px;font-size:24px;line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:2px}.zstars b{color:#d8d2c4}.zstars b.on{color:#f0b400}.zstars b.no{color:#e0b4ae}.zs-l,.zs-n{font-size:16px;font-weight:900;color:var(--mute);margin:0 6px}
+.zend{margin-top:8px;background:var(--okb);border:3px solid var(--ok);border-radius:14px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.zend b{font:600 clamp(22px,3.4vh,30px) Fredoka,sans-serif;color:var(--ok)}.zend span{font-weight:800}
+.zbox{height:clamp(190px,44vh,400px)}
+.zrf[hidden],.zend[hidden]{display:none}
+
 .zans{background:var(--lk2);border:3px solid var(--lk3);border-radius:14px;padding:10px 14px;font:600 clamp(26px,4vh,36px) Fredoka,sans-serif;color:var(--lk);min-height:1.6em}
 .dot{display:inline-block;width:1.3em;height:1.3em;border-radius:50%;border:2px solid #c9c2b2;vertical-align:middle}
 .memo.c .mcard{max-height:17vh}
@@ -414,8 +420,12 @@ footer .lk span{border:2px solid var(--line);border-radius:999px;padding:4px 14p
 .bruno img{width:100%;max-height:48vh;object-fit:contain;border-radius:14px;display:block}
 .bruno .bubs{flex-direction:column;align-items:flex-start;gap:16px}
 .bruno .bubl{font-size:20px}
-.pickph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media(max-width:700px){.pickph{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pickph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.pickph{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.pickph{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.t5{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.t5 .pickph{grid-template-columns:repeat(4,minmax(0,1fr))}#ex5 .art{grid-template-columns:1fr!important;gap:6px}#ex5 .art .bk{flex-direction:row;align-items:center}#ex5 .art .bk h4{width:44px;flex:none}#ex5 .art .drop{flex:1;min-height:46px}}
+@media(max-width:999px){#ex5 .ph img{height:clamp(40px,6vh,80px)}#ex5 .ph{font-size:15px}}
+#ex5 .ph{font-size:16px;padding:4px}#ex5 .ph img{height:clamp(44px,8.5vh,96px)}#ex5 .bank{min-height:48px;padding:6px}#ex5 .wchip{min-height:40px;padding:4px 12px;font-size:17px}#ex5 .art .bk{padding:4px 8px}#ex5 .art .drop{min-height:50px}#ex5 .art .bk h4{font-size:19px}
 .ph{border:3px solid var(--line);background:#fff;border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:18px}
 .ph img{width:100%;height:clamp(70px,15vh,140px);object-fit:contain}
 .ph.on{border-color:var(--selb);background:var(--sel)}
@@ -601,16 +611,22 @@ const def=(n,o)=>{EX[n]=Object.assign({n},o)};
 const ZOOM=[['gitarre','die Gitarre','50% 35%'],['surfbrett','das Surfbrett','50% 45%'],['sessel','der Sessel','40% 40%'],['foto','das Foto','55% 45%'],['sporttasche','die Sporttasche','60% 45%'],['junge','der Junge','50% 45%'],['rucksack','der Rucksack','50% 30%'],['lampe','die Lampe','65% 40%'],['fahrrad','das Fahrrad','30% 65%'],['tshirt','das T-Shirt','50% 30%'],['fussball','der Fußball','50% 50%'],['maedchen','das Mädchen','50% 25%']];
 const SC=[4.2,2.6,1.6,1];
 def(1,{title:'Zoom-Foto: Was ist das?',src:SRC.zs(),check:false,again:true,sound:true,
- ins:'Was ist das? Sag das Wort mit Artikel. Klick „Zoom out“ – dann siehst du mehr. <b>Beispiel:</b> das Fahrrad',
- html:()=>`<div class="zw"><div class="zbox"><img alt="Foto"></div><div class="zside"><div class="zcnt"></div><button type="button" data-zo>🔍 Zoom out</button><button type="button" class="main" data-zs>Lösung zeigen</button><div class="zans" aria-live="polite"></div><button type="button" data-zn>Weiter →</button><button type="button" data-zb>← Zurück</button></div></div>`,
- wire:ex=>{let L=shuffle(ZOOM),i=0,step=0;
-  const show=()=>{const z=L[i],img=$('.zbox img',ex);step=0;img.style.transition='none';img.src='img/'+z[0]+'.jpg';img.style.transformOrigin=z[2];img.style.transform=`scale(${SC[0]})`;void img.offsetWidth;img.style.transition='';$('.zans',ex).textContent='';$('[data-zo]',ex).disabled=false;$('.zcnt',ex).textContent=`Foto ${i+1} / ${L.length}`};
-  show();ex._reset=()=>{L=shuffle(ZOOM);i=0;show()};
+ ins:'Was ist das? Sag das Wort mit Artikel. Klick „Zoom out“ – dann siehst du mehr. Richtig? Dann bekommst du einen Stern ★. <b>Beispiel:</b> das Fahrrad',
+ html:()=>`<div class="zw"><div class="zbox"><img alt="Foto"></div><div class="zside"><div class="zcnt"></div><button type="button" data-zo>🔍 Zoom out</button><button type="button" class="main" data-zs>Lösung zeigen</button><div class="zans" aria-live="polite"></div><div class="zrf" hidden><button type="button" class="zr" data-zr="1">✓ richtig</button><button type="button" class="zf" data-zr="0">✗ falsch</button></div><button type="button" data-zn>Weiter →</button></div></div><div class="zstars" aria-live="polite"></div><div class="zend" hidden></div>`,
+ wire:ex=>{let L,i,step,res;
+  const PRAISE=r=>r>=1?'Wunderbar! Du bist ein Wörter-Star! 🌟':r>=.75?'Sehr gut! Toll gemacht! 👏':r>=.5?'Gut! Weiter so! 💪':'Nicht schlecht! Spielen wir noch einmal? 🙂';
+  const stars=()=>{const n=res.filter(x=>x===1).length,d=res.filter(x=>x!==null).length;$('.zstars',ex).innerHTML=`<span class="zs-l">Sterne:</span> ${res.map(x=>x===1?'<b class="on">★</b>':x===0?'<b class="no">☆</b>':'<b>☆</b>').join('')} <span class="zs-n">${n} / ${L.length}</span>`;
+   if(d===L.length){const e=$('.zend',ex);e.hidden=false;e.innerHTML=`<b>${PRAISE(n/L.length)}</b><span>${n} von ${L.length} Wörtern richtig ⭐</span>`;ex.classList.add('is-done');navDone();if(exOn(ex))speak(PRAISE(n/L.length).replace(/[^\p{L}\s!.,-]/gu,''),ex)}};
+  const show=()=>{const z=L[i],img=$('.zbox img',ex);step=res[i]===null?0:3;img.style.transition='none';img.src='img/'+z[0]+'.jpg';img.style.transformOrigin=z[2];img.style.transform=`scale(${SC[step]})`;void img.offsetWidth;img.style.transition='';
+   $('.zans',ex).textContent=res[i]===null?'':z[1];$('[data-zo]',ex).disabled=step>=3;$('.zrf',ex).hidden=true;$('.zcnt',ex).textContent=`Foto ${i+1} / ${L.length}`};
+  const next=()=>{const k=res.findIndex((x,j)=>x===null&&j>i);const k2=k>=0?k:res.findIndex(x=>x===null);if(k2>=0){i=k2;show()}};
+  const start=()=>{L=shuffle(ZOOM);i=0;res=L.map(()=>null);$('.zend',ex).hidden=true;show();stars()};
+  start();ex._reset=()=>{ex.classList.remove('is-done');navDone();start()};
   ex.addEventListener('click',e=>{const img=$('.zbox img',ex);
    if(e.target.closest('[data-zo]')){if(step<3){step++;img.style.transform=`scale(${SC[step]})`}if(step>=3)$('[data-zo]',ex).disabled=true;return}
-   if(e.target.closest('[data-zs]')){img.style.transform='scale(1)';step=3;$('[data-zo]',ex).disabled=true;$('.zans',ex).textContent=L[i][1];speak(L[i][1],ex);return}
-   if(e.target.closest('[data-zn]')){i=(i+1)%L.length;show();return}
-   if(e.target.closest('[data-zb]')){i=(i-1+L.length)%L.length;show()}})}});
+   if(e.target.closest('[data-zs]')){img.style.transform='scale(1)';step=3;$('[data-zo]',ex).disabled=true;$('.zans',ex).textContent=L[i][1];speak(L[i][1],ex);if(res[i]===null)$('.zrf',ex).hidden=false;return}
+   const r=e.target.closest('[data-zr]');if(r){if(res[i]!==null)return;res[i]=+r.dataset.zr;$('.zrf',ex).hidden=true;stars();if(res.some(x=>x===null))setTimeout(next,700);return}
+   if(e.target.closest('[data-zn]')){next()}})}});
 
 /* 2 Farben-Memory */
 const FARB=[['grau','#9a9a9a'],['gelb','#f6d32d'],['grün','#4caf50'],['rot','#e53935'],['blau','#2f5fb3'],['schwarz','#222222'],['weiß','#ffffff'],['braun','#8d5a2b']];
@@ -664,19 +680,19 @@ def(4,{title:'Schau das Bild an. Wer ist das? Was macht er?',src:SRC.vb('Ü. 1')
  html:()=>`<div class="bruno"><img src="img/bruno.jpg" alt="Ein Junge in seinem Zimmer. An der Wand steht BRUNO."><div class="bubs"><span class="bubl">Das ist …</span><span class="bubl">Er ist … (10? 11? 12?)</span><span class="bubl">Er kommt aus …</span><span class="bubl">Er spielt …</span></div></div>`});
 
 /* 5 Teil 1: Zimmer */
-const ROOM=[['sessel','der Sessel','der',1],['surfbrett','das Surfbrett','das',0],['fahrrad','das Fahrrad','das',0],['lampe','die Lampe','die',1]];
+const ROOM=[['gitarre','die Gitarre','die',0],['surfbrett','das Surfbrett','das',0],['sessel','der Sessel','der',1],['foto','das Foto','das',0],['sporttasche','die Sporttasche','die',0],['junge','der Junge','der',0],['rucksack','der Rucksack','der',0],['lampe','die Lampe','die',1],['fahrrad','das Fahrrad','das',0],['tshirt','das T-Shirt','das',0],['fussball','der Fußball','der',0],['maedchen','das Mädchen','das',0]];
 const ARTK={der:'der',die:'die',das:'das'};
-def(5,{title:'Was zeigt uns Bruno in seinem Zimmer?',src:SRC.kb('Zwischenstation, Ü. 1'),check:true,
- ins:'a) Sieh Teil 1. Was zeigt Bruno? Klick an. b) Zieh die Wörter zu <b style="color:#1d4f91">der</b>, <b style="color:#c0392b">die</b> oder <b style="color:#1f7a3a">das</b>. <b>Beispiel:</b> der Sessel → der',
- html:()=>`<div class="sub2">a)</div><div class="pickph">${ROOM.map(([f,w,,k])=>`<button type="button" class="ph" data-want="${k}"><img src="img/${f}.jpg" alt=""><span>${w}</span></button>`).join('')}</div>
- <div class="sub2">b)</div><div class="bank">${shuffleNot(ROOM.map(r=>r[1])).map(w=>`<button type="button" class="wchip" data-k="${ROOM.find(r=>r[1]===w)[2]}">${esc(w.split(' ')[1])}</button>`).join('')}</div>
- <div class="baskets art" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['der','die','das'].map(a=>`<div class="bk ${a}"><h4>${a}</h4><div class="drop" data-k="${a}" data-multi="1"></div></div>`).join('')}</div>`,
+def(5,{title:'Was zeigt uns Bruno in seinem Zimmer?',src:SRC.kb('Zwischenstation, Ü. 1'),check:true,sound:true,
+ ins:'a) Sieh Teil 1. Was zeigt Bruno? Klick alle Bilder an. b) Zieh die Wörter zu <b style="color:#1d4f91">der</b>, <b style="color:#c0392b">die</b> oder <b style="color:#1f7a3a">das</b>. <b>Beispiel:</b> der Sessel → der',
+ html:()=>`<div class="t5"><div><div class="sub2">a)</div><div class="pickph">${shuffleNot(ROOM).map(([f,w,,k])=>`<button type="button" class="ph" data-want="${k}"><img src="img/${f}.jpg" alt=""><span>${w}</span></button>`).join('')}</div>
+ </div><div><div class="sub2">b)</div><div class="bank">${shuffleNot(ROOM.map(r=>r[1])).map(w=>`<button type="button" class="wchip" data-k="${ROOM.find(r=>r[1]===w)[2]}">${esc(w.split(' ')[1])}</button>`).join('')}</div>
+ <div class="baskets art" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['der','die','das'].map(a=>`<div class="bk ${a}"><h4>${a}</h4><div class="drop" data-k="${a}" data-multi="1"></div></div>`).join('')}</div></div></div>`,
  klab:ARTK,
  units:ex=>[...$$('.ph',ex),...$$('.drop',ex)],
  checkUnit:(u,show)=>{if(u.classList.contains('ph')){const want=u.dataset.want==='1',got=u.classList.contains('on'),ok=want===got;if(show){if(got)u.classList.add(ok?'right':'wrong');else if(want)u.classList.add('miss')}return ok?[1,1]:[0,1]}return dropCheck(u,show,ARTK)},
  clearUnit:u=>{if(u.classList.contains('ph'))u.classList.remove('right','wrong','miss');else clearDrop(u)},
  hasAnswer:u=>u.classList.contains('ph')?u.classList.contains('on'):!!$('.wchip',u),
- bankAll:true,
+ bankAll:true,praise:true,
  wire:ex=>{ex.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;b.classList.toggle('on');changed(ex,b)})}});
 
 /* 6 Teil 2: T-Shirts */
@@ -827,6 +843,9 @@ function check(ex){const e=EX[ex.dataset.n];let ok=0,all=0;units(ex).forEach(u=>
  if(e.bankAll){$$('.bank .wchip',ex).forEach(c=>{if(c.dataset.k!=='x'){all++;c.classList.add('wrong')}})}
  const r=all?ok/all:0,st=r>=.99?3:r>=.6?2:r>0?1:0;const fb=$('.fb',ex);
  fb.innerHTML=`${r>=.99?'Super! ':''}Punkte: ${ok} / ${all}<span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>${r<.99?'<div style="font-weight:700;font-size:16px;margin-top:4px">Rot = falsch. Grün = richtige Lösung. Drück „Nochmal“ und versuch es noch einmal.</div>':''}`;
+ if(e.praise){const P=r>=.99?'Wunderbar! Du bist ein Wörter-Star! 🌟':r>=.75?'Sehr gut! Toll gemacht! 👏':r>=.5?'Gut! Weiter so! 💪':'Nicht schlecht! Noch einmal? 🙂';
+  fb.innerHTML=`<div class="zstars" style="margin:0 0 4px">${'<b class="on">★</b>'.repeat(ok)}${'<b>☆</b>'.repeat(all-ok)}<span class="zs-n">${ok} / ${all}</span></div><b style="font:600 24px Fredoka,sans-serif;color:var(--ok)">${P}</b>${r<.99?'<div style="font-weight:700;font-size:16px;margin-top:4px">Rot = falsch. Grün = richtige Lösung.</div>':''}`;
+  if(r>=.99&&exOn(ex))speak(P.replace(/[^\p{L}\s!.,-]/gu,''),ex)}
  fb.className='fb show'+(r>=.99?'':' bad');ex.classList.toggle('is-done',r>=.99);navDone()}
 function reset(ex){const e=EX[ex.dataset.n];
  if(ex._reset)ex._reset();
