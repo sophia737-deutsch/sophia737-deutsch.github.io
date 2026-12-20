@@ -248,7 +248,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const icon=id=>'<svg aria-hidden="true"><use href="#icon-'+id+'"/></svg>';
 const levelColor={'A1.1':'#f8d17d','A1.2':'#edb4b3','A2.1':'#b9d0aa','A2.2':'#c2d8e7','B1.1':'#dcc2e4','B1.2':'#e7c9a9'};
 const artColor={'A1.1':'#f7e2b9','A1.2':'#f1d7d3','A2.1':'#dfe4c9','A2.2':'#dbe5ec','B1.1':'#e8e0ec','B1.2':'#f0e0cf'};
-const LINKS=[["online","Урок онлайн"],["pdfS","PDF для учня"],["pdfT","PDF для вчителя"]];
+const LINKS=[["online","Урок онлайн"],["pdfS","PDF для учня"],["pdfT","PDF для вчителя 🔒"]];
 const lekt=b=>{const t=b.toc||[];const r=t.map(([name,title])=>Object.assign({lessons:[]},b.units.find(u=>u.name===name)||{},{name,title}));b.units.forEach(u=>{if(!t.some(x=>x[0]===u.name))r.push(u)});return r};
 // усі розробки одним списком для каталогу
 const materials=[];
