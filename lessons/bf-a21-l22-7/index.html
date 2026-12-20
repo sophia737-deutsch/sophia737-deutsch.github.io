@@ -646,5 +646,6 @@ $('#undo').onclick=()=>{const h=hist.pop();if(!h)return;if(h.t==='add')strokes=s
 $('#clr').onclick=()=>{if(!strokes.length)return;hist.push({t:'clr',s:strokes});strokes=[];redraw()};
 }
 </script>
+<script src="/assets/back.js" defer></script>
 </body>
 </html>
