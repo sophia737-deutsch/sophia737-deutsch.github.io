@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--L:#761B2A;--Ll:#F5F0E8;--ink:#292520;--bg:#FFF7F0;--card:#FFFFFF;--r:20px;
+:root{color-scheme:light;--L:#85475D;--Ll:#F1E4E9;--ink:#292520;--bg:#FFF7F0;--card:#FFFFFF;--r:20px;
 --ok:#247A46;--okb:#E5F5EA;--bad:#B83242;--badb:#FCE8EB;--hint:#946314;--hintb:#FFF4D6;
 --kb:#A65319;--kbb:#FFF0E0;--ab:#285EA8;--abb:#E8F1FF;--zu:#347A53;--zub:#E5F5EA;--navw:118px;--toolw:58px;--top:0px}
 *{box-sizing:border-box;min-width:0}
@@ -74,7 +74,7 @@ main{margin-right:var(--toolw);padding:18px 22px 10px;display:flex;flex-directio
 .btn{min-height:44px;border-radius:14px;padding:8px 18px;font-weight:800;cursor:pointer;border:2px solid var(--L);transition:transform .1s,background .2s}
 .btn:active{transform:scale(.97)}
 .btn.p{background:var(--L);color:#fff}
-.btn.p:hover{background:#5e1521}
+.btn.p:hover{background:#6A394A}
 .btn.s{background:#fff;color:var(--L)}
 .btn.s:hover{background:var(--Ll)}
 .btn.n{background:var(--Ll);color:var(--ink);border-color:var(--Ll)}
@@ -218,7 +218,7 @@ main{margin-right:var(--toolw);padding:18px 22px 10px;display:flex;flex-directio
 /* yt */
 .yt{display:flex;flex-direction:column;align-items:center;gap:10px}
 .ytbtn{display:inline-flex;align-items:center;gap:14px;background:var(--L);color:#fff;text-decoration:none;font-weight:800;font-size:26px;border-radius:18px;padding:18px 30px;min-height:64px}
-.ytbtn:hover{background:#5e1521}
+.ytbtn:hover{background:#6A394A}
 .ytlogo{display:inline-flex;align-items:center;gap:8px;color:#292520;font-weight:700;font-size:16px;text-decoration:none}
 .ytlogo svg{width:34px;height:24px}
 .ytfr{width:min(900px,100%);aspect-ratio:16/9;max-height:calc(100vh - 260px);border:0;border-radius:16px;background:#000}
@@ -317,6 +317,18 @@ main{padding:12px 10px}
 @container (max-width:640px){.mcol.l .mi img{max-height:96px}}
 @container (max-width:700px){.bmap .pic img{height:min(300px,46vh)}.bcol .slot{font-size:15px;line-height:1.15;white-space:normal;text-align:center}.bmap{grid-template-columns:minmax(100px,1fr) auto minmax(100px,1fr)}}
 @container (max-width:460px){.bmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* header fill */
+#hd{background:var(--L);color:#fff;border-bottom:0}
+#hd .top>div:first-child{background:#fff;border-radius:16px;padding:6px 12px;display:inline-block}
+#lsw span{color:#fff;opacity:.9}
+#lsw b{background:#fff;color:var(--L)}
+#lsw i{background:rgba(255,255,255,.22);color:#fff;opacity:.75}
+#hd .ln{background:#fff;color:var(--L)}
+#hd h1{color:#fff}
+#hd .src{color:#fff;opacity:.92}
+#hd .ph{border-color:#fff}
+#hd{box-shadow:inset 0 -6px 0 var(--Ll)}
 
 </style>
 </head>
@@ -470,8 +482,8 @@ section({n:2,title:'Orte: Verbinde Foto und Wort.',src:'✚',check:true,sound:tr
   const Ls=$$('.mcol.l .mi',m),Rs=$$('.mcol.r .mi',m);
   function pt(el,side){const a=m.getBoundingClientRect(),b=$('.dot',el).getBoundingClientRect();return [b.left+b.width/2-a.left,b.top+b.height/2-a.top]}
   ex.draw=()=>{svg.innerHTML='';for(const[l,r]of Object.entries(ex.links)){const L=Ls.find(x=>x.dataset.k===l),Rr=Rs.find(x=>x.dataset.k===r);if(!L||!Rr)continue;const[a,b]=pt(L),[c,d]=pt(Rr);
-    const col=ex.res?(ex.res[l]?'#247A46':'#B83242'):'#761B2A';svg.insertAdjacentHTML('beforeend',`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${d}" r="5" fill="${col}"/>`)}
-    if(tmp)svg.insertAdjacentHTML('beforeend',`<line x1="${tmp[0]}" y1="${tmp[1]}" x2="${tmp[2]}" y2="${tmp[3]}" stroke="#761B2A" stroke-width="3" stroke-dasharray="6 6"/>`)};
+    const col=ex.res?(ex.res[l]?'#247A46':'#B83242'):getComputedStyle(document.documentElement).getPropertyValue('--L').trim();svg.insertAdjacentHTML('beforeend',`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${d}" r="5" fill="${col}"/>`)}
+    if(tmp)svg.insertAdjacentHTML('beforeend',`<line x1="${tmp[0]}" y1="${tmp[1]}" x2="${tmp[2]}" y2="${tmp[3]}" stroke="${getComputedStyle(document.documentElement).getPropertyValue('--L').trim()}" stroke-width="3" stroke-dasharray="6 6"/>`)};
   function link(l,r){for(const k in ex.links)if(ex.links[k]===r)delete ex.links[k];ex.links[l]=r;selL=selR=null;Ls.concat(Rs).forEach(x=>x.classList.remove('sel'));ex.res=null;ex.draw();changed(ex,l===r)}
   Ls.forEach(el=>{const pick=()=>{if(selR){link(el.dataset.k,selR.dataset.k);return}Ls.forEach(x=>x.classList.toggle('sel',x===el));selL=el};
     el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
@@ -575,8 +587,7 @@ section({n:9,title:'Das Ende: Wie ist die Reihenfolge?',src:'✚',check:true,sou
 
 /* 10 KB Ü5 */
 section({n:10,title:'Welches Foto nimmt Pia für den Wettbewerb?',src:'KB S. 22, Ü. 5',check:true,sound:true,ins:'a) Klick das Foto an. b) Warum passen die anderen Fotos nicht? Sprich in deiner Sprache.',
- build(ex){ex.bd.innerHTML=`<div class="pgrid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${['A','B','C','D'].map(k=>`<button type="button" class="pc" data-k="${k}" aria-pressed="false"><img src="img/foto${k}.jpg" alt="Foto ${k}"><span class="lt">${k}</span></button>`).join('')}</div>
- <div class="note" style="margin-top:14px">b) 💬 Чому інші фото не підходять? Тема конкурсу — «Beste Freunde».</div>`;
+ build(ex){ex.bd.innerHTML=`<div class="pgrid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${['A','B','C','D'].map(k=>`<button type="button" class="pc" data-k="${k}" aria-pressed="false"><img src="img/foto${k}.jpg" alt="Foto ${k}"><span class="lt">${k}</span></button>`).join('')}</div>`;
   $$('.pc',ex.bd).forEach(b=>b.onclick=()=>{$$('.pc',ex.bd).forEach(x=>x.setAttribute('aria-pressed',x===b));changed(ex,b.dataset.k==='D')})},
  grade(ex,only){const s=$('.pc[aria-pressed=true]',ex.bd);if(!s){if(!only)$('.pc[data-k=D]',ex.bd).classList.add('miss');return [0,1]}const ok=s.dataset.k==='D';s.classList.add(ok?'okk':'bad');if(!ok&&!only)$('.pc[data-k=D]',ex.bd).classList.add('miss');return [ok?1:0,1]}});
 
@@ -584,16 +595,14 @@ section({n:10,title:'Welches Foto nimmt Pia für den Wettbewerb?',src:'KB S. 22,
 const RF=[{q:'1. Pia möchte beim Fotowettbewerb mitmachen.',k:'r'},{q:'2. Das Thema ist: Bestes Foto.',k:'f',c:['Beste Freunde.','Beste Ferien.','Beste Fotos.'],ck:'Beste Freunde.'}];
 section({n:11,title:'Der ganze Film: Richtig oder falsch? Korrigiere.',src:'KB S. 22, Ü. 1',check:true,sound:true,ins:'Sieh jetzt den ganzen Film. Ist das richtig oder falsch? Korrigiere.',
  build(ex){const pl=player(ex,[T.full]);ex.bd.innerHTML=`<div class="vgrid">${pl.h}<div><div class="rf">${RF.map((o,i)=>`<div class="it" data-i="${i}"><div class="q">${esc(o.q)}</div><div class="row g"><button type="button" class="opt" data-v="r" aria-pressed="false">richtig</button><button type="button" class="opt" data-v="f" aria-pressed="false">falsch</button></div>
-  <div class="corr row">${o.c?`<span style="font-weight:700">Das Thema ist:</span><span class="row gc">${shuf(o.c).map(t=>`<button type="button" class="opt" data-v="${t}" aria-pressed="false">${t}</button>`).join('')}</span>`:'<span class="small">Was ist richtig? Sag es laut.</span>'}</div></div>`).join('')}</div>
-  <div class="note" style="margin-top:14px">💡 Und dein Tipp in Aufgabe 1? Was macht Pia am Anfang?</div><div class="note ok hide sol1">Pia liest im Bett. Ihre beste Freundin heißt Klara.</div></div></div>`;
+  <div class="corr row">${o.c?`<span style="font-weight:700">Das Thema ist:</span><span class="row gc">${shuf(o.c).map(t=>`<button type="button" class="opt" data-v="${t}" aria-pressed="false">${t}</button>`).join('')}</span>`:'<span class="small">Was ist richtig? Sag es laut.</span>'}</div></div>`).join('')}</div></div></div>`;
   pl.init(ex.bd);
   $$('.rf .it',ex.bd).forEach(it=>{single(it,'.g',(g,b)=>{$('.corr',it).classList.toggle('on',b.dataset.v==='f');changed(ex)});const gc=$('.gc',it);if(gc)$$('.opt',gc).forEach(b=>b.onclick=()=>{$$('.opt',gc).forEach(x=>x.setAttribute('aria-pressed',x===b));changed(ex)})})},
- clear(ex){const s=$('.sol1',ex.bd);s&&s.classList.add('hide')},
  grade(ex,only){let r=0;$$('.rf .it',ex.bd).forEach(it=>{const o=RF[+it.dataset.i],s=$('.g [aria-pressed=true]',it);if(!s){if(!only)$('.q',it).insertAdjacentHTML('beforeend',`<span class="fix">→ ${o.k==='r'?'richtig':'falsch: '+o.ck}</span>`);return}
   let ok=s.dataset.v===o.k;s.classList.add(ok?'okk':'bad');
   if(ok&&o.c){const c=$('.gc [aria-pressed=true]',it);if(!c){if(only)return;ok=false;$('.gc',it).insertAdjacentHTML('afterend',`<span class="fix">→ ${o.ck}</span>`)}else{const ok2=c.dataset.v===o.ck;c.classList.add(ok2?'okk':'bad');if(!ok2){ok=false;if(!only)$('.gc',it).insertAdjacentHTML('afterend',`<span class="fix">→ ${o.ck}</span>`)}}}
   if(!s.classList.contains('okk')&&!only)$('.q',it).insertAdjacentHTML('beforeend',`<span class="fix">→ ${o.k==='r'?'richtig':'falsch: '+o.ck}</span>`);
-  if(ok)r++});if(!only)$('.sol1',ex.bd).classList.remove('hide');return [r,2]}});
+  if(ok)r++});return [r,2]}});
 
 /* 12 Sprechen – Karten */
 const CARDS=[['👋','dein Name','Wie heißt du?','Ich heiße Mila.'],['🎂','dein Alter','Wie alt bist du?','Ich bin elf.'],['🏠','dein Wohnort','Wo wohnst du?','Ich wohne in Lwiw.'],['👫','Name: Freund / Freundin','Wie heißt dein bester Freund / deine beste Freundin?','Meine beste Freundin heißt Sofia.'],['🌍','Herkunft','Woher kommt er / sie?','Sie kommt aus der Ukraine.'],['🎈','sein / ihr Alter','Wie alt ist er / sie?','Er ist zwölf.'],['🏫','Klasse','In welche Klasse geht er / sie?','Sie geht in die Klasse 5-B.'],['⚽','Hobbys','Was macht er / sie gern?','Er spielt gern Fußball.'],['🎮','zusammen','Was macht ihr zusammen?','Wir fahren Fahrrad.'],['📍','Orte','Wohin geht ihr zusammen?','Wir gehen ins Kino oder in den Park.'],['😊','deine Meinung','Wie findest du ihn / sie?','Ich finde sie super und lustig.'],['💇','Haare','Wie sind seine / ihre Haare?','Ihre Haare sind braun und lang.'],['📅','Geburtstag','Wann hat er / sie Geburtstag?','Im Mai.'],['🐶','Haustier','Hat er / sie ein Haustier?','Ja, er hat einen Hund.'],['📚','Lieblingsfach','Was ist sein / ihr Lieblingsfach?','Ihr Lieblingsfach ist Deutsch.'],['🍦','Essen','Was isst er / sie gern?','Er isst gern Eis und Pizza.'],['📱','Telefon','Telefoniert ihr oft?','Ja, wir telefonieren jeden Tag.'],['🚲','Weg','Wie kommst du zu ihm / zu ihr?','Ich fahre mit dem Bus.'],['📸','Foto','Hast du ein Foto?','Ja, das sind Sofia und ich.'],['❤️','beste Freunde','Warum ist sie deine beste Freundin?','Sie ist nett und wir lachen viel.']];
@@ -645,12 +654,12 @@ document.addEventListener('fullscreenchange',()=>{Object.values(EX).forEach(ex=>
 #bt{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid #e2d6ca;border-radius:14px;padding:5px;box-shadow:0 3px 12px rgba(0,0,0,.12);font-family:inherit}
 #bt button{width:40px;height:40px;border:2px solid transparent;border-radius:10px;background:#F4EEE8;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;color:#3a3a3a;padding:0}
 #bt button:hover{background:#EADFD3}
-#bt button.on{border-color:#761B2A;background:#F5F0E8}
+#bt button.on{border-color:#85475D;background:#F1E4E9}
 #bt .z{font-size:12px;font-weight:800}
 #bt .sep{height:2px;background:#e2d6ca;margin:2px 4px}
 #bt .cols{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 #bt .cols button{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
-#bt .cols button.on{box-shadow:0 0 0 2px #761B2A}
+#bt .cols button.on{box-shadow:0 0 0 2px #85475D}
 #bt.min>*:not(#btT){display:none}
 #btC{position:fixed;inset:0;z-index:55;pointer-events:none;touch-action:none}
 #btC.act{pointer-events:auto;cursor:crosshair}
