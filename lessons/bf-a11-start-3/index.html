@@ -273,6 +273,7 @@ main{padding:6px 62px 30px 14px;grid-area:m}
 
 footer{border-top:3px solid var(--lk3);margin-top:20px;padding:16px 18px 80px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-weight:800;color:var(--mute)}
 footer .lk{display:flex;gap:10px;flex-wrap:wrap}
+footer .lk a.fl{border:2px solid var(--lk);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--lk)}
 footer .lk span{border:2px solid var(--line);border-radius:999px;padding:4px 14px;opacity:.55}
 #top{position:fixed;right:14px;bottom:14px;z-index:30;border:0;background:var(--lk);color:#fff;border-radius:999px;padding:0 14px;height:46px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.2);display:none}
 #top.show{display:block}
@@ -304,13 +305,20 @@ footer .lk span{border:2px solid var(--line);border-radius:999px;padding:4px 14p
 .sub{margin:6px 0 2px}
 .regel li span{font-size:15px;line-height:1.35}
 @media(max-height:760px){.clk svg{width:50px;height:50px}.items.clocks .it{gap:4px}.ex{margin:8px 0}.regel li b{font-size:16px}.r1 .lt>b{font-size:30px}.lcard{height:110px;width:110px}.lcard b{font-size:44px}}
+.vemb{background:#fff;border:3px solid var(--lk3);border-radius:18px;padding:12px 16px;margin:14px 0;box-shadow:0 2px 10px rgba(60,50,20,.08)}
+.vemb .vh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.vemb .vh .pl{width:44px;height:44px;border-radius:50%;background:var(--lk);display:grid;place-items:center;font-size:22px}.vemb h3{color:var(--lk);font-size:22px}.vemb .vh>span:last-child{color:var(--mute);font-weight:700}
+.vf{position:relative;width:min(100%,calc(62vh * 16 / 9));aspect-ratio:16/9;margin:0 auto;border-radius:12px;overflow:hidden;background:#f3f0e8}
+.vf.ww{aspect-ratio:500/380;width:min(100%,calc(66vh * 500 / 380))}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vl{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:800;font-size:14px;color:var(--mute);text-decoration:none}.vl .yt{width:80px;height:auto}
+.hw .vf.ww{margin-top:8px}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/dcl-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
 <body>
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><span class="l off" title="kommt bald">1</span><span class="l off" title="kommt bald">2</span><span class="l cur" aria-current="page">3</span><span class="l off" title="kommt bald">Test</span></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a class="l" href="../bf-a11-start-1/" target="_top">1</a><span class="l off" title="kommt bald">2</span><span class="l cur" aria-current="page">3</span><span class="l off" title="kommt bald">Test</span></div>
   </div>
 </header>
 <section class="hero">
@@ -330,7 +338,7 @@ footer .lk span{border:2px solid var(--line);border-radius:999px;padding:4px 14p
 
 <footer>
   <span>© Sofiia Baranivska | Deutsch Creator Lab</span>
-  <span class="lk"><span>← Unterricht 2</span><span>Unterricht 4 →</span></span>
+  <span class="lk"><a class="fl" href="../bf-a11-start-1/" target="_top">← Unterricht 1</a><span>Unterricht 4 →</span></span>
 </footer>
 <button id="top" type="button">↑ nach oben</button>
 <div class="toast" id="toast" role="status"></div>
@@ -599,11 +607,16 @@ def(19,{title:'Das kann ich schon',src:SRC.zs(),check:false,again:true,
  ins:'Wie gut kannst du das? Klick ein Gesicht.',
  html:()=>`<div class="refl">${CAN.map(([a,b])=>`<div class="it"><span class="lab">${a}<small style="display:block;color:var(--mute);font-weight:700;font-size:15px">${b}</small></span><span class="smi">${['😀','🙂','😕'].map(s=>`<button type="button">${s}</button>`).join('')}</span></div>`).join('')}</div>
  <div class="hw"><h4>🏠 Hausaufgabe</h4><p style="margin:0;font-weight:800">Lerne die Monate.</p>
- <a class="vcard" href="https://wordwall.net/resource/16632619" target="_blank" rel="noopener"><span class="pl">🎮</span><span><h3>Online spielen ▶</h3><p>Die Monate</p></span><span class="ytw"><b style="color:#1f2a37;font-size:16px">Wordwall</b><small>Öffnet Wordwall ↗</small></span></a></div>`,
+ ${wwCard()}</div>`,
  wire:ex=>{ex.addEventListener('click',e=>{const b=e.target.closest('.smi button');if(!b)return;$$('button',b.parentNode).forEach(x=>x.classList.toggle('on',x===b))});ex._reset=()=>$$('.smi button',ex).forEach(x=>x.classList.remove('on'))}});
 
 const YT=`<svg class="yt" viewBox="0 0 90 20" role="img" aria-label="YouTube"><rect x="0" y="0" width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/><text x="31" y="15.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" letter-spacing="-.5" fill="#282828">YouTube</text></svg>`;
-const VIDEOS={b3:['🕺','Bewegungspause','Steht auf und macht mit!','https://youtu.be/mrObsOY8YLk'],b4:['🎬','Video ansehen ▶','Die Monate','https://youtu.be/eQ7SFs7LjHg']};
+const VIDEOS={b3:['🕺','Bewegungspause','Steht auf und macht mit!','https://youtu.be/mrObsOY8YLk','mrObsOY8YLk'],b4:['🎬','Video ansehen ▶','Die Monate','https://youtu.be/eQ7SFs7LjHg','eQ7SFs7LjHg']};
+/* On claude.ai embedded players are blocked -> link cards. On the teacher's own site -> embedded players. */
+const ONSITE=/^https?:$/.test(location.protocol)&&!/(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$|claude/i.test(location.hostname);
+const WW_URL='https://wordwall.net/resource/16632619';
+const WW_EMBED='';/* Wordwall embed src from Share → Embed */
+function wwCard(){return ONSITE&&WW_EMBED?`<div class="vf ww"><iframe src="${WW_EMBED}" title="Wordwall: Die Monate" allowfullscreen loading="lazy"></iframe></div><a class="vl" href="${WW_URL}" target="_blank" rel="noopener">Wordwall · Öffnet Wordwall ↗</a>`:`<a class="vcard" href="${WW_URL}" target="_blank" rel="noopener"><span class="pl">🎮</span><span><h3>Online spielen ▶</h3><p>Die Monate</p></span><span class="ytw"><b style="color:#1f2a37;font-size:16px">Wordwall</b><small>Öffnet Wordwall ↗</small></span></a>`}
 
 /* ---------- render ---------- */
 const ORDER=[].concat(...BLOCKS.map(b=>b.ex));
@@ -619,7 +632,8 @@ function exHTML(e){
  const btn=`<div class="btns">${e.check?'<button type="button" class="b-check">Prüfen</button>':''}${e.check||e.again?'<button type="button" class="b-again">Nochmal</button>':''}${nextOf(e.n)?'<button type="button" class="b-next">Nächste Aufgabe ↓</button>':''}</div>`;
  return `<article class="ex" id="ex${e.n}" data-n="${e.n}" data-mode="end" data-snd="0"><div class="eh"><div class="t"><span class="num">${e.n}</span><h3>${e.title}</h3></div><div class="tools">${tools}</div></div><p class="ins">${e.ins}</p><div class="body">${body}</div>${e.check?'<div class="fb" aria-live="polite"></div>':''}${btn}</article>`}
 $('#main').innerHTML=BLOCKS.map(b=>`<section class="block" id="${b.id}"><div class="bh"><h2>${b.name}</h2><span>${b.sub}</span></div>${VIDEOS[b.id]&&b.id==='b4'?vcard(VIDEOS[b.id]):''}${b.ex.map(n=>exHTML(EX[n])).join('')}</section>${b.id==='b2'?vcard(VIDEOS.b3):''}`).join('');
-function vcard(v){return `<a class="vcard" href="${v[3]}" target="_blank" rel="noopener"><span class="pl">${v[0]}</span><span><h3>${v[1]}</h3><p>${v[2]}</p></span><span class="ytw">${YT}<small>Öffnet YouTube ↗</small></span></a>`}
+function vcard(v){if(ONSITE&&v[4])return `<div class="vemb"><div class="vh"><span class="pl">${v[0]}</span><h3>${v[1].replace(' ▶','')}</h3><span>${v[2]}</span></div><div class="vf"><iframe src="https://www.youtube.com/embed/${v[4]}" title="${esc(v[2])}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><a class="vl" href="${v[3]}" target="_blank" rel="noopener">${YT} Öffnet YouTube ↗</a></div>`;return vcard0(v)}
+function vcard0(v){return `<a class="vcard" href="${v[3]}" target="_blank" rel="noopener"><span class="pl">${v[0]}</span><span><h3>${v[1]}</h3><p>${v[2]}</p></span><span class="ytw">${YT}<small>Öffnet YouTube ↗</small></span></a>`}
 $('#navrow').insertAdjacentHTML('beforeend',BLOCKS.map(b=>`<div class="grp"><b>${b.name}</b><span class="ns">${b.ex.map(n=>`<a href="#ex${n}" data-nav="${n}">${n}</a>`).join('')}</span></div>`).join(''));
 
 /* ---------- generic: pills ---------- */
