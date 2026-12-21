@@ -448,6 +448,8 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
 }
 #u7k .chip.used{display:none}#u7k{min-height:62px}
 @media(max-width:700px){#u7k .chip{font-size:.8rem;min-height:36px;padding:.05rem .45rem}}
+.ex:not(.sol) .fix{display:none}
+.fb .rest{color:var(--c)}
 
 [hidden]{display:none!important}
 </style>
@@ -547,7 +549,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
   </div>
   <div class="ex" id="u6" data-n="6" data-chk>
     <div class="exh"><span class="num">6</span><h3>Seht Teil 2 und vergleicht</h3><div class="tools"><span class="src kb">KB S. 22 · Ü 2b</span></div></div>
-    <p class="task">Hier sind eure Antworten aus Aufgabe 5. Seht den Film und korrigiert.<span class="bsp">Beispiel: Satz 3 → Bild A</span></p>
+    <p class="task">a) Hier sind eure Antworten aus Aufgabe 5. Seht den Film und korrigiert. b) Beantwortet die Frage.<span class="bsp">Beispiel: Satz 3 → Bild A</span></p>
     <div class="bank" data-reuse id="u6k"></div>
     <button class="btn ghost vbtn" aria-expanded="false">📺 Film ansehen</button>
     <div class="film"><div class="pgw"><div class="c2" id="u6b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster2.jpg" src="media/kleidung_teil2.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 2: Am besten gefällt mir sein Hut</figcaption></figure></div>
@@ -570,7 +572,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
   <h2>Film, Teil 3</h2>
   <div class="ex" id="u8" data-n="8" data-chk>
     <div class="exh"><span class="num">8</span><h3>Oliver fragt, Mark antwortet</h3><div class="tools"><span class="src kb">KB S. 22 · Ü 3</span></div></div>
-    <p class="task">a) Ergänze die Endungen. b) Sieh Teil 3. Was antwortet Mark?<span class="bsp">Beispiel: die blau<b>e</b> Jacke</span></p>
+    <p class="task">a) Ergänze die Endungen. b) Sieh Teil 3. Was antwortet Mark? c) Was ist Marks Tipp?<span class="bsp">Beispiel: die blau<b>e</b> Jacke</span></p>
     <div class="bk2"><div class="bank" data-reuse id="u8k"></div><div class="bank" id="u8a"></div></div>
     <button class="btn ghost vbtn" aria-expanded="false">📺 Film ansehen</button>
     <div class="film"><div class="pgw"><div class="rows" id="u8b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster3.jpg" src="media/kleidung_teil3.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 3</figcaption></figure></div>
@@ -700,7 +702,7 @@ $$('.ex[data-chk]').forEach(ex=>{
   ex.dataset.mode='end';
   $('.tools',ex).insertAdjacentHTML('beforeend',`<div class="seg" role="group" aria-label="Prüfen"><span>Prüfen:</span><button class="mE" aria-pressed="true">am Ende</button><button class="mO" aria-pressed="false">einzeln</button></div>`);
   const last=ex.id==='u11';
-  ex.insertAdjacentHTML('beforeend',`<div class="fb"></div><div class="ctl"><button class="btn pr">Prüfen</button><button class="btn re">Nochmal</button>${last?'<button class="btn nx up2">↑ nach oben</button>':'<button class="btn nx">Nächste Aufgabe ↓</button>'}</div>`);
+  ex.insertAdjacentHTML('beforeend',`<div class="fb"></div><div class="ctl"><button class="btn pr">Prüfen</button><button class="btn lo" hidden>Lösungen</button><button class="btn re">Nochmal</button>${last?'<button class="btn nx up2">↑ nach oben</button>':'<button class="btn nx">Nächste Aufgabe ↓</button>'}</div>`);
   const setM=one=>{ex.dataset.mode=one?'one':'end';$('.mE',ex).setAttribute('aria-pressed',!one);$('.mO',ex).setAttribute('aria-pressed',one);$('.btn.pr',ex).style.display=one?'none':'';if(one&&EX[ex.id])EX[ex.id].items().filter(x=>EX[ex.id].done(x)&&!hasMk(x)).forEach(ans)};
   $('.mE',ex).addEventListener('click',()=>setM(false));$('.mO',ex).addEventListener('click',()=>setM(true));
 });
@@ -716,17 +718,29 @@ const addMk=(el,good)=>{const m=document.createElement('span');m.className='mk '
 const showFb=(ex,ok,tot)=>{const f=$('.fb',ex),r=tot?ok/tot:0;f.innerHTML=`${ok} / ${tot} Punkte<span class="st">${stars(r)}</span>${r>=.9?'Super!':r>=.6?'Gut gemacht!':'Noch einmal üben!'}`;f.classList.add('on')};
 const hasMk=x=>!!($('.mk',x)||(x.classList.contains('slot')&&x.nextElementSibling&&x.nextElementSibling.classList.contains('mk')));
 const mkY=x=>{const m=$('.mk',x)||x.nextElementSibling;return!!m&&m.classList.contains('mk')&&m.classList.contains('y')};
-const total=E=>E.items().reduce((s,x)=>s+(E.w?E.w(x):1),0);
-const finish=(ex,E)=>{const ok=E.score?E.score():E.items().filter(mkY).length;showFb(ex,ok,total(E));navDone(ex.dataset.n,true);if(E.after)E.after()};
-const checkAll=id=>{const ex=$('#'+id),E=EX[id];E.items().forEach(el=>addMk(el,!!E.ck(el)));finish(ex,E)};
-const resetEx=id=>{const ex=$('#'+id);EX[id].r();const f=$('.fb',ex);f.classList.remove('on');f.innerHTML='';navDone(ex.dataset.n,false)};
+/* ---------- Prüfen: only answered items of the parts that were started; right answers only after "Lösungen" ---------- */
+const partOf=(E,x)=>E.part?E.part(x):'a';
+const has=(E,x)=>(E.has||E.done)(x);
+const started=E=>new Set(E.items().filter(x=>has(E,x)).map(x=>partOf(E,x)));
+const inParts=(E,ps)=>E.items().filter(x=>ps.has(partOf(E,x)));
+const wt=(E,x)=>E.w?E.w(x):1;
+const solBtn=(ex,on)=>{$('.btn.lo',ex).hidden=!on};
+const status=(ex,E)=>{const f=$('.fb',ex),ps=started(E),all=E.items(),its=inParts(E,ps);
+  if(!its.length){f.innerHTML='Löse zuerst die Aufgabe. Dann kannst du prüfen.';f.classList.add('on');solBtn(ex,false);return}
+  const ok=E.score?E.score():its.filter(mkY).length,tot=its.reduce((s,x)=>s+wt(E,x),0),open=its.filter(x=>!has(E,x)).length,r=ok/tot;
+  const names=[...new Set(all.map(x=>partOf(E,x)))],multi=names.length>1,rest=names.filter(p=>!ps.has(p));
+  f.innerHTML=(multi?`Teil ${[...ps].sort().join(' + ')}: `:'')+`${ok} / ${tot} Punkte<span class="st">${stars(r)}</span>`+(open?`Noch ${open} offen.`:r===1?'Super!':'Korrigiere die Fehler und prüfe noch einmal.')+(rest.length&&r===1?` <span class="rest">Jetzt Teil ${rest[0]}.</span>`:'');
+  f.classList.add('on');solBtn(ex,ok<tot);navDone(ex.dataset.n,all.every(x=>has(E,x)))};
+const checkAll=id=>{const ex=$('#'+id),E=EX[id];ex.classList.remove('sol');inParts(E,started(E)).forEach(x=>{(E.clr||clr)(x);if(has(E,x))addMk(x,!!E.ck(x))});status(ex,E)};
+const showSol=id=>{const ex=$('#'+id),E=EX[id];inParts(E,started(E)).forEach(x=>{if(!has(E,x)){(E.clr||clr)(x);E.ck(x)}});ex.classList.add('sol');if(E.sol)E.sol();const f=$('.fb',ex);if(ex.dataset.mode==='one'&&!f.classList.contains('on'))status(ex,E);f.append(' Vergleiche mit den Lösungen.');solBtn(ex,false)};
+const resetEx=id=>{const ex=$('#'+id);ex.classList.remove('sol');EX[id].r();const f=$('.fb',ex);f.classList.remove('on');f.innerHTML='';solBtn(ex,false);navDone(ex.dataset.n,false)};
 /* einzeln: called after each answer */
 const ans=el=>{const ex=el.closest('.ex'),E=ex&&EX[ex.id];if(!E)return;
   const item=E.items().find(x=>x===el||x.contains(el));if(!item)return;
-  (E.clr||clr)(item);$('.fb',ex).classList.remove('on');
+  (E.clr||clr)(item);$('.fb',ex).classList.remove('on');solBtn(ex,false);
   if(ex.dataset.mode!=='one'||!E.done(item))return;
   addMk(item,!!E.ck(item));
-  if(E.items().every(hasMk))finish(ex,E)};
+  const its=inParts(E,started(E));if(its.every(hasMk))status(ex,E);else solBtn(ex,its.some(x=>hasMk(x)&&!mkY(x)))};
 
 /* ---------- chips & slots (drag-and-drop + tap fallback) ---------- */
 let sel=null,uid=0;
@@ -751,9 +765,9 @@ const availH=()=>{const nav=$('#nav'),pres=document.body.classList.contains('pre
 const PAGERS=[];
 $$('.pgw').forEach(w=>{let p=0,per=0;const list=w.firstElementChild;
   const show=()=>{const it=[...list.children],n=Math.ceil(it.length/per);p=Math.max(0,Math.min(p,n-1));it.forEach((x,i)=>x.hidden=Math.floor(i/per)!==p);$('.pgC',w).textContent=`Teil ${p+1} / ${n}`;$('.pgP',w).disabled=p===0;$('.pgN',w).disabled=p===n-1};
-  const draw=()=>{const ex=w.closest('.ex'),it=[...list.children];if(!it.length)return;w.classList.remove('paged');it.forEach(x=>x.hidden=false);
+  const draw=()=>{const ex=w.closest('.ex'),it=[...list.children];if(!it.length)return;if(per&&list.querySelector('.slot .chip,.ord.on,.opt[aria-pressed=true]'))return;const mn=innerWidth>900?2:1;w.classList.remove('paged');it.forEach(x=>x.hidden=false);
     if(!ex||!ex.offsetHeight)return;const A=availH();if(ex.offsetHeight<=A){per=it.length;return}
-    w.classList.add('paged');const keep=p;p=0;for(per=it.length-1;per>1;per--){show();if(ex.offsetHeight<=A)break}per=Math.max(1,per);p=keep;show()};
+    w.classList.add('paged');const keep=p;p=0;for(per=it.length-1;per>mn;per--){show();if(ex.offsetHeight<=A)break}per=Math.max(1,Math.min(mn,it.length),per);p=keep;show()};
   $('.pgP',w).addEventListener('click',()=>{p--;show()});$('.pgN',w).addEventListener('click',()=>{p++;show()});
   w._draw=()=>{p=0;draw()};PAGERS.push(draw);new MutationObserver(()=>draw()).observe(list,{childList:true})});
 let pgT=0;const redrawPagers=()=>{clearTimeout(pgT);pgT=setTimeout(()=>PAGERS.forEach(f=>f()),60)};
@@ -810,9 +824,9 @@ $('#u3b').addEventListener('click',e=>{const el=e.target.closest('.ord');if(!el)
 /* ---------- Ü4 Was braucht Oliver? ---------- */
 const S4=[['eine Hose',1],['ein Hemd'],['eine Sommerjacke',1],['einen Hut'],['eine Mütze'],['ein paar coole T-Shirts',1],['Socken'],['Sandalen']];
 EX.u4={r(){$('#u4b').innerHTML=shuf(S4).map(([w,r])=>`<button class="opt" aria-pressed="false"${r?' data-r="1"':''}>${w}</button>`).join('');$('#u4r').hidden=true},
-  items:()=>[$('#u4b')],w:()=>3,done:el=>$$('.opt[aria-pressed=true]',el).length===3,
+  items:()=>[$('#u4b')],has:el=>!!$('.opt[aria-pressed=true]',el),sol:()=>{$('#u4r').hidden=false},w:()=>3,done:el=>$$('.opt[aria-pressed=true]',el).length===3,
   clr:el=>{clr(el);$('#u4r').hidden=true},
-  ck:el=>{EX.u4.clr(el);const on=$$('.opt[aria-pressed=true]',el);on.forEach(b=>b.classList.add(b.dataset.r?'ok':'bad'));el._pts=on.filter(b=>b.dataset.r).length;$('#u4r').hidden=false;return el._pts===3},score:()=>$('#u4b')._pts};
+  ck:el=>{EX.u4.clr(el);const on=$$('.opt[aria-pressed=true]',el);on.forEach(b=>b.classList.add(b.dataset.r?'ok':'bad'));el._pts=on.filter(b=>b.dataset.r).length;$('#u4r').hidden=el._pts!==3;return el._pts===3},score:()=>$('#u4b')._pts};
 $('#u4b').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';if(!on&&$$('#u4b .opt[aria-pressed=true]').length>2)return;b.setAttribute('aria-pressed',!on);ans($('#u4b'))});
 
 /* ---------- Ü5 Vermutungen und Ü6 Vergleich ---------- */
@@ -825,8 +839,8 @@ const copy6=i=>{const a=$(`#u5b .slot[data-i="${i}"]`),b=$(`#u6b .slot[data-i="$
 const start5=()=>{$('#u5b').innerHTML=rows5();S5.forEach((_,i)=>copy6(i));navDone(5,false)};
 start5();$('#u5r').addEventListener('click',start5);
 new MutationObserver(ms=>{const is=new Set(ms.map(m=>m.target.dataset&&m.target.dataset.i).filter(x=>x!=null));is.forEach(copy6);navDone(5,$$('#u5b .slot').every(s=>$('.chip',s)))}).observe($('#u5b'),{childList:true,subtree:true});
-EX.u6={r(){$('#u6b').innerHTML=rows5()+optRow(11,'Bild F: Was gefällt den Leuten am besten?',shuf(['die Bluse','der Rock','der Hund']),'').replace('class="row"','class="row mc"');S5.forEach((_,i)=>copy6(i))},
-  items:()=>$$('#u6b .row'),done:el=>el.classList.contains('mc')?!!$('.opt[aria-pressed=true]',el):!!$('.slot .chip',el),
+EX.u6={r(){$('#u6b').innerHTML=rows5()+optRow(11,'Bild F: Was gefällt den Leuten am besten?',shuf(['die Bluse','der Rock','der Hund']),'').replace('class="row"','class="row mc"').replace('12.','b)');S5.forEach((_,i)=>copy6(i))},
+  items:()=>$$('#u6b .row'),part:x=>x.classList.contains('mc')?'b':'a',done:el=>el.classList.contains('mc')?!!$('.opt[aria-pressed=true]',el):!!$('.slot .chip',el),
   ck:el=>{clr(el);return el.classList.contains('mc')?ckOpt(el,'der Hund'):ckSlot($('.slot',el))}};
 
 /* ---------- Ü7 Körbe ---------- */
@@ -846,7 +860,7 @@ const T8=['Kauf neue Kleidung!','Zieh deine normale Kleidung an!','Zieh die rote
 EX.u8={r(){$('#u8k').innerHTML=shuf(['e','en','es','a']).map(x=>kchip('-'+x,'e')).join('');$('#u8a').innerHTML=shuf(A8).map(x=>kchip(x,'a')).join('');
     const w=(s,e)=>`<span class="w">${s}<span class="slot en" data-k="e" data-a="-${e}"></span></span>`;
     $('#u8b').innerHTML=S8.map(s=>`<div class="q8"><img src="img/${s[9]}.jpg" alt="Oliver, Foto ${s[0]}"><div class="ln"><span class="n" style="font-weight:800;color:var(--c)">${s[0]}</span> <span>${s[1]}</span> ${w(s[2],s[3])} <span>${s[4]}</span> ${w(s[5],s[6])} <span>${s[7]}</span></div><div class="ln"><b>Mark:</b> <span class="slot an" data-k="a" data-a="${esc(A8[s[8]])}"></span></div></div>`).join('')+optRow(3,'Was ist Marks Tipp?',shuf(T8),'').replace('class="row"','class="row q8 mc"').replace('4.','c)')},
-  items:()=>$$('#u8b .slot, #u8b .row'),clr:x=>x.classList.contains('slot')?slotItemClr(x):clr(x),
+  items:()=>$$('#u8b .slot, #u8b .row'),part:x=>x.classList.contains('row')?'c':x.dataset.k==='e'?'a':'b',clr:x=>x.classList.contains('slot')?slotItemClr(x):clr(x),
   done:x=>x.classList.contains('slot')?!!$('.chip',x):!!$('.opt[aria-pressed=true]',x),
   ck:x=>{EX.u8.clr(x);return x.classList.contains('slot')?ckSlot(x):ckOpt(x,T8[1])}};
 
@@ -875,7 +889,7 @@ $('#self').addEventListener('click',e=>{const b=e.target.closest('.stars button'
 /* ---------- register Prüfen/Nochmal ---------- */
 Object.keys(EX).forEach(id=>{EX[id].r();const ex=$('#'+id);
   $('.btn.pr',ex).addEventListener('click',()=>checkAll(id));
-  $('.btn.re',ex).addEventListener('click',()=>resetEx(id))});
+  $('.btn.lo',ex).addEventListener('click',()=>showSol(id));$('.btn.re',ex).addEventListener('click',()=>resetEx(id))});
 /* Diktat einzeln: score by fields */
 $$('.btn.nx').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('up2')){scrollTo({top:0});return}const all=$$('.ex[data-n]'),i=all.indexOf(b.closest('.ex'));const n=all[i+1];if(n)n.scrollIntoView({block:'start'})}));
 
