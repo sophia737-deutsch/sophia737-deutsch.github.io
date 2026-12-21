@@ -85,6 +85,36 @@
 .t-books h3{font-size:clamp(34px,3.6vw,52px)}
 .t-lib{background:var(--wine);color:#fff;grid-row:span 2}.t-lib p:not(.eyebrow){color:#f3dfe0}.t-lib .eyebrow,.t-lib .go{color:var(--gold)}.t-lib h3{font-size:clamp(34px,3.6vw,52px)}
 .t-meth{background:var(--gold)}.t-cre{background:var(--sage)}.t-meth{grid-column:span 2}.t-about{background:var(--lilac)}
+.t-port{background:#fff;border:1.5px solid var(--wine)!important}
+.tiles .t-meth{grid-column:auto}
+.portfolio{margin:14px auto 60px}
+.pf-hero{background:var(--wine);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px)}
+.pf-hero .eyebrow{color:#f3d9c9}
+.pf-hero h2{color:#fff;font-size:clamp(30px,4vw,48px);margin:6px 0 10px}
+.pf-hero p{max-width:760px;color:#fbeee6}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.pf-card{background:#fff;border-radius:20px;padding:22px;border:1px solid var(--line)}
+.pf-card h3{font-size:22px;margin:0 0 8px}
+.pf-card p{color:#4f4942}
+.pf-why{margin-top:22px;background:var(--gold);border-radius:20px;padding:24px}
+.pf-why h3{margin:0 0 8px}
+.pf-why p{max-width:900px}
+.pf-meth{background:#fff;border:1px solid var(--line)}
+.pf-levels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.pf-level{border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;background:var(--sage)}
+.pf-level:nth-child(2){background:var(--lilac)}
+.pf-level b{font:700 44px var(--serif);color:var(--wine);line-height:1;display:block;margin-bottom:6px}
+.pf-level h3{margin:0 0 6px;font-size:24px}
+.pf-level{flex-direction:row!important;align-items:flex-start;gap:18px!important}
+.pf-level>div{display:flex;flex-direction:column;gap:8px}
+.pf-cover{width:130px;border-radius:12px;box-shadow:0 6px 16px #3c201a26;background:#fff}
+.pf-shelf{margin-top:30px}
+.pf-link{display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:center;background:#fff;border:1.5px solid var(--wine);border-radius:20px;padding:16px 22px;color:var(--ink)}
+.pf-link img{width:110px;border-radius:10px;box-shadow:0 4px 12px #3c201a22}
+.pf-link h3{margin:2px 0 4px}
+@media(max-width:760px){.pf-link{grid-template-columns:80px 1fr}.pf-link img{width:80px}.pf-link .go{grid-column:1/-1}.pf-level{flex-direction:column!important}}
+.pf-level .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:760px){.pf-grid,.pf-levels{grid-template-columns:1fr}}
 @media(max-width:1000px){.tiles{grid-template-columns:1fr 1fr}.t-books,.t-lib{grid-row:auto}.t-about{grid-column:auto}}
 @media(max-width:700px){.tiles{grid-template-columns:1fr;grid-auto-rows:auto}.t-meth{grid-column:auto}.tile{padding:20px}}
 
@@ -115,6 +145,7 @@
     <nav id="navigation" aria-label="Головна навігація">
       <a class="active" href="#home">Головна</a>
       <a href="#library">Розробки уроків</a>
+      <a href="#portfolio">Portfolio</a>
       <a href="#methoden">Методичні матеріали</a>
       <a href="#creator">Creator Lab</a>
       <a href="#about">Про проєкт</a>
@@ -149,6 +180,7 @@
 <section class="wrap tiles-sec" aria-label="Розділи сайту">
   <div class="tiles">
     <a class="tile t-lib" href="#library"><p class="eyebrow">Materialbibliothek</p><h3>Розробки уроків</h3><p>Усі підручники (Beste Freunde PLUS, Gute Idee!) з планами Lektionen і каталог розробок із пошуком та фільтрами.</p><span class="go">Відкрити →</span></a>
+    <a class="tile t-port" href="#portfolio"><p class="eyebrow">Europäisches Sprachenportfolio</p><h3>Portfolio</h3><p>Мовне портфоліо для учнів 4–5 класів.</p><span class="go">Відкрити →</span></a>
     <a class="tile t-meth" href="#methoden"><p class="eyebrow">Lehrer-Toolbox · Methoden-Lab</p><h3>Майстерня вчителя</h3><p>Калькулятор переведення балів, методики, уроки без інтернету.</p><span class="go">Відкрити →</span></a>
     <a class="tile t-cre" href="#creator"><p class="eyebrow">Учнями для учнів</p><h3>Creator Lab</h3><p>Учнівські відео, проєкти та пояснення.</p><span class="go">Відкрити →</span></a>
     <a class="tile t-about" href="#about"><p class="eyebrow">Über mich</p><h3>Про проєкт</h3><p>Хто створює ці матеріали.</p><span class="go">Відкрити →</span></a>
@@ -160,6 +192,9 @@
 <section id="books" class="wrap books-sec">
   <div class="section-head"><div><h2>Підручники</h2><p class="section-sub">Оберіть підручник, щоб відкрити план: усі Lektionen і уроки по порядку.</p></div></div>
   <div id="bookShelf"></div>
+</section>
+<section class="wrap pf-shelf"><div class="section-head"><div><h2>Авторські проєкти</h2><p class="section-sub">Мої розробки поза підручниками.</p></div></div>
+  <a class="pf-link" href="#portfolio"><img src="portfolio/a12-cover.jpg" alt="" loading="lazy"><div><p class="eyebrow">Europäisches Sprachenportfolio · 4–5 клас</p><h3>Мовне портфоліо</h3><p class="k">A1.1 · A1.2</p></div><span class="go text-link">Відкрити →</span></a>
 </section>
 <section id="catalog" class="wrap library">
   <div class="section-head">
@@ -185,6 +220,23 @@
         <button class="text-link reset" type="reset">Скинути фільтри</button>
       </form>
     </aside>
+  </div>
+</section>
+</div>
+<div class="page" data-page="portfolio">
+<div class="wrap crumb"><a class="back" href="#home">← Головна</a></div>
+<section class="wrap portfolio" id="portfolio">
+  <div class="pf-hero"><p class="eyebrow">Europäisches Sprachenportfolio · 4–5 клас</p><h2>Моє мовне портфоліо</h2><p>Європейське мовне портфоліо (ЄМП) — це інструмент Ради Європи, який допомагає учням бачити власний поступ у вивченні мов. У нашому портфоліо дві частини: мовного паспорта (які мови я знаю) і мовної біографії (що я вже вмію, «Ich kann …»). «Meine Deutschreise» — моє портфоліо для 4–5 класів: 10 станцій-тем, які учні проходять протягом навчального року і розфарбовують на карті подорожі.</p></div>
+  <div class="pf-grid">
+    <article class="pf-card"><h3>Мовний паспорт</h3><p>Sprachenpass: які мови я знаю і що вже вмію.</p></article>
+    <article class="pf-card"><h3>Мовна біографія</h3><p>Sprachenbiografie: мої цілі, досвід і самооцінка «Ich kann …».</p></article>
+  </div>
+  <div class="pf-why pf-meth"><h3>Методика</h3><p>Мовне портфоліо — це не тест, а щоденник навчання. Учень сам відзначає, що вже вміє («Ich kann …»), малює, пише й розповідає про себе німецькою та бачить, як крок за кроком зростає. Такий підхід розвиває самооцінювання, відповідальність за власне навчання і мотивацію. Він спирається на Загальноєвропейські рекомендації з мовної освіти (рівні A1–C2).</p></div>
+  <div class="pf-why"><h3>Чому саме для 4–5 класів</h3><p>У 4–5 класах діти найкраще вчаться через гру, малювання і власний досвід. Тому «Meine Deutschreise» побудоване як подорож: кожна станція — знайома тема (хобі, школа, друзі, свята), завдання з підказками «Das hilft dir», місце для малюнка чи фото. Наприкінці року в учня лишається власна книжка про його німецьку, якою можна пишатися. Девіз: «Jeder Schritt zählt!»</p></div>
+  <!-- ПРИКЛАДИ: фото робіт від Софії, БЕЗ прізвищ/імен дітей (її правило 2026-12-21) -->
+  <div class="pf-levels">
+    <article class="pf-level"><div><b>A1.1</b><p>Портфоліо для рівня A1.1.</p><span class="wait">у роботі</span></div></article>
+    <article class="pf-level"><img class="pf-cover" src="portfolio/a12-cover.jpg" alt="Обкладинка портфоліо Meine Deutschreise A1.2" loading="lazy"><div><b>A1.2</b><h3>Meine Deutschreise</h3><p>10 станцій-тем на навчальний рік, 24 сторінки для друку.</p><a class="btn primary" href="portfolio/meine-deutschreise-a12.pdf" target="_blank" rel="noopener">Переглянути PDF</a></div></article>
   </div>
 </section>
 </div>
@@ -293,7 +345,7 @@ function shelf(){const groups=[...new Set(books.map(b=>b.group))];
 function plan(b){let n=0;const L=lekt(b);const all=materials.filter(m=>m.b===b&&m.type==='Розробки уроків');
  $('planView').innerHTML=`<a class="back" href="#library">← Розробки уроків</a><div class="plan-head"><div class="cv">${b.img?`<img src="${esc(b.img)}" alt="Обкладинка ${esc(b.title)}">`:''}</div><div><p class="eyebrow">${esc(b.group)}${clsText(b)?' · '+esc(clsText(b)):''}</p><h1>${esc(b.title.replace(' '+b.level,''))} <span>${esc(b.level)}</span></h1><p>${esc(b.author||'')}</p><div class="stats"><div><b>${L.filter(u=>/^(Lektion|Start)/.test(u.name)).length}</b><span>Lektionen</span></div><div><b>${all.length}</b><span>уроків у плані</span></div><div><b>${all.filter(hasPdf).length}</b><span>з PDF</span></div></div></div></div>`+
  L.map(u=>{const empty=!u.lessons.length&&!(u.extra||[]).length;return`<div class="unit${empty?' free':''}"><h3>${esc(u.name)}${u.title?` · <span class="lt">${esc(u.title)}</span>`:''}${empty?'<span class="wait">у роботі</span>':''}</h3>${u.lessons.length?`<ol>${u.lessons.map((l,li)=>{const z=/^(Zwischen|Weihnachten)/.test(u.name);if(!z)n++;return`<li class="l"><span class="n">${z?'':n}</span><div><div class="t">${esc(l.t)}</div><div class="k">${esc(l.k)}</div>${(l.games||[]).length?`<div class="gm">${l.games.map(g=>`<a href="${esc(g.url||'')}" target="_blank" rel="noopener">${esc(g.name)} ↗</a>`).join('')}</div>`:''}</div><div class="act">${extraBtns(u,li)}${linkBtns(l)}</div></li>`}).join('')}</ol>`:''}${(u.extra||[]).length&&!u.lessons.length?`<div class="extra"><h4>Додаткові завдання · ${esc(u.topic||u.name)}</h4><ul>${u.extra.map(l=>`<li><div><div class="t">${esc(l.t)}</div><div class="k">${esc(l.k)}</div></div>${l.online?`<a class="btn primary" href="${esc(l.online)}">Відкрити</a>`:'<span class="wait">у роботі</span>'}</li>`).join('')}</ul></div>`:''}</div>`}).join('')+(L.length?'':'<p class="section-sub">Уроки цього підручника з’являться згодом.</p>')}
-const PAGES=['home','library','methoden','creator','about'];
+const PAGES=['home','library','portfolio','methoden','creator','about'];
 function route(){const id=location.hash.slice(1)||'home';const b=books.find(x=>x.id===id);const pg=b?null:(PAGES.includes(id)?id:'home');
  $('homeView').hidden=!!b;$('planView').hidden=!b;
  document.querySelectorAll('.page').forEach(p=>p.hidden=p.dataset.page!==pg);
