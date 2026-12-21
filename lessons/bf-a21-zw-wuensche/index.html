@@ -262,6 +262,12 @@ body.drawing #draw{pointer-events:auto;cursor:crosshair}
 .pc .btn{padding:0;width:44px}
 @media (prefers-reduced-motion:reduce){.zm img,.card .in{transition:none}}
 @media(min-width:1101px) and (max-width:1500px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+
+/* einzeln: mistake marked, answer not shown, pupil may correct it */
+.opt.wrong,.gap.wrong,.tok.wrong{border-color:var(--bad)!important;background:var(--badbg)!important;color:var(--bad)!important;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.opt.wrong,.gap.wrong,.tok.wrong{animation:none}}
+.zm.full{background:#F3F7F4}.zm.full img{object-fit:contain}
 </style>
 </head>
 <body>
@@ -454,31 +460,31 @@ const R={};
 R.mc=(p,host,ex)=>{const box=h('div','mcl');let rows=[];
  const build=()=>{box.innerHTML='';rows=p.items.map(it=>{const r=h('div','mcr');r.innerHTML=`<span class="mk"></span><span class="q">${esc(it.q)}</span>`;const os=h('div','os');
   const order=shuf(it.o.map((o,i)=>i));let sel=null;const btns=[];
-  order.forEach(i=>{const b=h('button','opt',esc(it.o[i]));b.type='button';b.onclick=()=>{if(r.done)return;sel=i;btns.forEach(x=>x.classList.toggle('sel',x===b));beep('tap');if(ex.single)mark()};btns[i]=b;os.appendChild(b)});
+  order.forEach(i=>{const b=h('button','opt',esc(it.o[i]));b.type='button';b.onclick=()=>{if(r.done)return;sel=i;btns.forEach(x=>{x.classList.remove('wrong');x.classList.toggle('sel',x===b)});const m0=$('.mk',r);m0.textContent='';m0.className='mk';beep('tap');if(ex.single){if(sel===it.a)mark();else{b.classList.add('wrong');m0.textContent='✗';m0.className='mk bad';beep('bad')}}};btns[i]=b;os.appendChild(b)});
   r.appendChild(os);if(it.after)r.appendChild(h('span','q',esc(it.after)));box.appendChild(r);
-  const mark=()=>{if(sel==null)return null;r.done=true;const ok=sel===it.a;btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(i===it.a)b.classList.add('ok');else if(i===sel)b.classList.add('bad')});const m=$('.mk',r);m.textContent=ok?'✓':'✗';m.className='mk '+(ok?'ok':'bad');beep(ok?'ok':'bad');ex.touch();return ok};
+  const mark=()=>{if(sel==null)return null;r.done=true;const ok=sel===it.a;btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel','wrong');if(i===it.a)b.classList.add('ok');else if(i===sel)b.classList.add('bad')});const m=$('.mk',r);m.textContent=ok?'✓':'✗';m.className='mk '+(ok?'ok':'bad');beep(ok?'ok':'bad');ex.touch();return ok};
   return {mark,ok:()=>r.done&&sel===it.a,r,btns,it,get sel(){return sel}}})};
  build();host.appendChild(box);
- return {reset:build,check(){let ok=0;rows.forEach(x=>{if(!x.r.done){if(x.sel==null){x.btns[x.it.a].classList.add('miss');x.r.done=true;x.btns.forEach(b=>b.disabled=true);const m=$('.mk',x.r);m.textContent='✗';m.className='mk bad'}else x.mark()}if(x.ok())ok++});return [ok,rows.length]},count:()=>rows.length}};
+ return {reset:build,check(){let ok=0;rows.forEach(x=>{if(!x.r.done){if(x.sel==null){x.btns[x.it.a].classList.add('miss');x.r.done=true;x.btns.forEach(b=>b.disabled=true);const m=$('.mk',x.r);m.textContent='✗';m.className='mk bad'}else x.mark()}if(x.ok())ok++});return [ok,rows.length]},count:()=>rows.length,started:()=>rows.some(x=>x.sel!=null),allOk:()=>rows.every(x=>x.ok())}};
 
 R.multi=(p,host,ex)=>{const box=h('div','chips');let bt=[],sel;
  const build=()=>{box.innerHTML='';sel=new Set(p.pre!=null?[p.pre]:[]);bt=[];shuf(p.o.map((o,i)=>i)).forEach(i=>{const b=h('button','opt',esc(p.o[i]));b.type='button';bt[i]=b;
   if(i===p.pre){b.classList.add('ok');b.disabled=true;b.title='Beispiel'}
-  b.onclick=()=>{if(b.disabled)return;if(ex.single){sel.add(i);b.disabled=true;const ok=p.a.includes(i);b.classList.add(ok?'ok':'bad');beep(ok?'ok':'bad');ex.touch();return}
+  b.onclick=()=>{if(b.disabled)return;if(ex.single){if(p.a.includes(i)){sel.add(i);b.disabled=true;b.classList.remove('sel');b.classList.add('ok');beep('ok');ex.touch()}else if(sel.has(i)){sel.delete(i);b.classList.remove('wrong')}else{sel.add(i);b.classList.add('wrong');beep('bad')}return}
    sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel',sel.has(i));beep('tap')};box.appendChild(b)})};
  build();host.appendChild(box);
  const tot=p.a.filter(i=>i!==p.pre).length;
- return {reset:build,check(){let ok=0;p.o.forEach((o,i)=>{if(i===p.pre)return;const b=bt[i],s=sel.has(i),c=p.a.includes(i);b.disabled=true;b.classList.remove('sel');
-  if(s&&c){b.classList.add('ok');ok++}else if(s&&!c){b.classList.add('bad');ok--}else if(!s&&c)b.classList.add('miss')});return [Math.max(0,ok),tot]},count:()=>tot}};
+ return {reset:build,check(){let ok=0;p.o.forEach((o,i)=>{if(i===p.pre)return;const b=bt[i],s=sel.has(i),c=p.a.includes(i);b.disabled=true;b.classList.remove('sel','wrong','ok');
+  if(s&&c){b.classList.add('ok');ok++}else if(s&&!c){b.classList.add('bad');ok--}else if(!s&&c)b.classList.add('miss')});return [Math.max(0,ok),tot]},count:()=>tot,started:()=>[...sel].some(i=>i!==p.pre),allOk:()=>p.a.every(i=>sel.has(i))&&[...sel].every(i=>p.a.includes(i)||i===p.pre)}};
 
 R.gap=(p,host,ex)=>{const box=h('div','');let slots=[],toks=[],picked=null;
  const answers=p.layout==='lines'?p.lines.flatMap(l=>[...l.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1])):p.layout==='pics'?p.pics.map(x=>x.a):p.slots.map(s=>s.a);
  const mkGap=(i)=>{const g=h('span','gap');g.tabIndex=0;g.setAttribute('role','button');g.dataset.i=i;g.innerHTML='&nbsp;';g.onclick=()=>{if(g.dataset.lock)return;if(picked){place(picked,i);return}if(slots[i].tok)unplace(i)};g.addEventListener('keydown',e=>{if(e.key==='Enter')g.onclick()});return g};
- const place=(tk,i)=>{const s=slots[i];if(s.g.dataset.lock)return;if(s.tok)unplace(i);if(tk.slot!=null)unplace(tk.slot);s.tok=tk;tk.slot=i;tk.el.classList.add('used');tk.el.classList.remove('sel');picked=null;s.g.textContent=tk.w;s.g.classList.add('full');beep('tap');
-  if(ex.single)markOne(i)};
- const unplace=i=>{const s=slots[i];if(!s.tok)return;s.tok.el.classList.remove('used');s.tok.slot=null;s.tok=null;s.g.innerHTML='&nbsp;';s.g.classList.remove('full')};
+ const place=(tk,i)=>{const s=slots[i];if(s.g.dataset.lock)return;if(s.tok)unplace(i);if(tk.slot!=null)unplace(tk.slot);s.tok=tk;tk.slot=i;tk.el.classList.add('used');tk.el.classList.remove('sel');picked=null;s.g.textContent=tk.w;s.g.classList.add('full');s.g.classList.remove('wrong');beep('tap');
+  if(ex.single){if(tk.w===s.a)markOne(i);else{s.g.classList.add('wrong');beep('bad')}}};
+ const unplace=i=>{const s=slots[i];if(!s.tok)return;s.tok.el.classList.remove('used');s.tok.slot=null;s.tok=null;s.g.innerHTML='&nbsp;';s.g.classList.remove('full','wrong')};
  const markOne=i=>{const s=slots[i];if(!s.tok&&!s.g.dataset.lock){s.g.classList.add('bad');s.g.innerHTML=`<span class="co">${esc(s.a)}</span>`;s.g.dataset.lock=1;return false}
-  if(s.g.dataset.lock)return s.ok;const ok=s.tok.w===s.a;s.ok=ok;s.g.dataset.lock=1;s.g.classList.remove('full');s.g.classList.add(ok?'ok':'bad');
+  if(s.g.dataset.lock)return s.ok;const ok=s.tok.w===s.a;s.ok=ok;s.g.dataset.lock=1;s.g.classList.remove('full','wrong');s.g.classList.add(ok?'ok':'bad');
   if(!ok)s.g.innerHTML=`<span class="wr">${esc(s.tok.w)}</span><span class="co">${esc(s.a)}</span>`;if(s.cap)s.cap.textContent=s.capT;beep(ok?'ok':'bad');ex.touch();return ok};
  const build=()=>{box.innerHTML='';picked=null;const bank=h('div','bank');bank.setAttribute('aria-label','Wörter');
   toks=shuf(p.bank).map(w=>{const el=h('button','tok',esc(w));el.type='button';const tk={w,el,slot:null};
@@ -489,7 +495,7 @@ R.gap=(p,host,ex)=>{const box=h('div','');let slots=[],toks=[],picked=null;
   else{const ph=h('div','photo');ph.innerHTML=`<img src="${IMG[p.img]}" alt="Foto">`;p.slots.forEach((s,i)=>{const g=mkGap(i);g.style.left=s.x+'%';slots[i]={g,a:s.a};ph.appendChild(g)});box.appendChild(ph)}
  };
  build();host.appendChild(box);
- return {reset:build,check(){let ok=0;slots.forEach((s,i)=>{if(markOne(i))ok++});return [ok,slots.length]},count:()=>answers.length}};
+ return {reset:build,check(){let ok=0;slots.forEach((s,i)=>{if(markOne(i))ok++});return [ok,slots.length]},count:()=>answers.length,started:()=>slots.some(x=>x.tok),allOk:()=>slots.every(x=>x.g.dataset.lock&&x.ok)}};
 
 R.match=(p,host,ex)=>{const box=h('div','mt');let L=[],Rr=[],links,sel=null,svg;
  const draw=()=>{svg.innerHTML='';const br=box.getBoundingClientRect();links.forEach((ri,li)=>{if(ri==null)return;const a=L[li].getBoundingClientRect(),b=Rr.find(x=>+x.dataset.i===ri).getBoundingClientRect();
@@ -505,7 +511,7 @@ R.match=(p,host,ex)=>{const box=h('div','mt');let L=[],Rr=[],links,sel=null,svg;
  return {reset:build,check(){let ok=0;box.classList.add('checked');svg.innerHTML='';
   p.l.forEach((t,i)=>{const b=Rr.find(x=>+x.dataset.i===i);b.style.gridRow=i+1;const good=links[i]===i;if(good)ok++;
    L[i].classList.add(good?'ok':'bad');b.classList.add('ok');if(!good&&links[i]!=null)L[i].innerHTML=esc(t)+`<span class="wr">${esc(p.r[links[i]])}</span>`;L[i].disabled=b.disabled=true});
-  beep(ok===p.l.length?'ok':'bad');return [ok,p.l.length]},count:()=>p.l.length,redraw:draw}};
+  beep(ok===p.l.length?'ok':'bad');return [ok,p.l.length]},count:()=>p.l.length,redraw:draw,started:()=>links.some(x=>x!=null)}};
 
 R.order=(p,host,ex)=>{const box=h('div','');const list=h('div','ord');box.appendChild(list);if(p.note)box.appendChild(h('p','task',`<span class="bsp">${esc(p.note)}</span>`));let cards=[];
  const nums=()=>{$$('.oi',list).forEach((c,k)=>$('.n',c).textContent=(k+1)+'.')};
@@ -517,18 +523,18 @@ R.order=(p,host,ex)=>{const box=h('div','');const list=h('div','ord');box.append
     dragify(c,{dropSel:'.oi:not(.fix)',onDrop(t){const all=$$('.oi',list);all.indexOf(c)<all.indexOf(t)?list.insertBefore(c,t.nextSibling):list.insertBefore(c,t);nums();beep('tap')}})}
    list.appendChild(c);return c});nums()};
  build();host.appendChild(box);
- return {reset:build,check(){let ok=0,tot=0;$$('.oi',list).forEach((c,k)=>{const i=+c.dataset.i;$$('.ab',c).forEach(b=>b.remove());if(c.classList.contains('fix'))return;tot++;const g=i===k;if(g)ok++;c.classList.add(g?'ok':'bad');if(!g)c.appendChild(h('span','cn','→ '+(i+1)+'.'))});beep(ok===tot?'ok':'bad');return [ok,tot]},count:()=>p.items.length-(p.fix||0)}};
+ return {reset:build,check(){let ok=0,tot=0;$$('.oi',list).forEach((c,k)=>{const i=+c.dataset.i;$$('.ab',c).forEach(b=>b.remove());if(c.classList.contains('fix'))return;tot++;const g=i===k;if(g)ok++;c.classList.add(g?'ok':'bad');if(!g)c.appendChild(h('span','cn','→ '+(i+1)+'.'))});beep(ok===tot?'ok':'bad');return [ok,tot]},count:()=>p.items.length-(p.fix||0),started:()=>true}};
 
 R.sort=(p,host,ex)=>{const box=h('div','');let picked=null,cards=[];
  const build=()=>{box.innerHTML='';picked=null;const bank=h('div','bank');const bins=h('div','bins');
   const bx=p.bins.map((n,i)=>{const b=h('div','bin');b.dataset.i=i;b.innerHTML=`<h4>${esc(n)}</h4>`;b.onclick=e=>{if(picked&&!e.target.closest('.tok')){put(picked,i)}};bins.appendChild(b);return b});
-  const put=(c,i)=>{if(c.lock)return;bx[i].appendChild(c.el);c.at=i;c.el.classList.remove('sel');picked=null;beep('tap');if(ex.single)markOne(c)};
+  const put=(c,i)=>{if(c.lock)return;bx[i].appendChild(c.el);c.at=i;c.el.classList.remove('sel','wrong');picked=null;beep('tap');if(ex.single){if(c.at===c.a)markOne(c);else{c.el.classList.add('wrong');beep('bad')}}};
   cards=shuf(p.cards).map(([t,s,a])=>{const el=h('button','tok',esc(t)+(s?`<small>${esc(s)}</small>`:''));el.type='button';const c={el,a,at:null,t};
    dragify(el,{dropSel:'.bin',onClick(){if(c.lock)return;picked=picked===c?null:c;cards.forEach(x=>x.el.classList.toggle('sel',x===picked))},onDrop(d){put(c,+d.dataset.i)}});bank.appendChild(el);return c});
   box.append(bank,bins)};
- const markOne=c=>{if(c.lock)return c.ok;c.lock=true;c.ok=c.at===c.a;c.el.classList.add(c.ok?'ok':'bad');if(!c.ok)c.el.insertAdjacentHTML('beforeend',`<span class="co">→ ${esc(p.bins[c.a])}</span>`);beep(c.ok?'ok':'bad');ex.touch();return c.ok};
+ const markOne=c=>{if(c.lock)return c.ok;c.lock=true;c.ok=c.at===c.a;c.el.classList.remove('wrong');c.el.classList.add(c.ok?'ok':'bad');if(!c.ok)c.el.insertAdjacentHTML('beforeend',`<span class="co">→ ${esc(p.bins[c.a])}</span>`);beep(c.ok?'ok':'bad');ex.touch();return c.ok};
  build();host.appendChild(box);
- return {reset:build,check(){let ok=0;cards.forEach(c=>{if(markOne(c))ok++});return [ok,cards.length]},count:()=>p.cards.length}};
+ return {reset:build,check(){let ok=0;cards.forEach(c=>{if(markOne(c))ok++});return [ok,cards.length]},count:()=>p.cards.length,started:()=>cards.some(c=>c.at!=null),allOk:()=>cards.every(c=>c.lock&&c.ok)}};
 
 R.speak=(p,host)=>{const d=h('div','spk');d.innerHTML=`<div class="bubwrap"><img src="${IMG.oliver}" alt="Oliver"><span class="bub">Ich will …</span></div>
  <div class="rm"><b>So kannst du sprechen:</b><br>A: Was will Oliver werden?<br>B: Ich glaube, Oliver will …<br>A: Ja, das glaube ich auch. / Nein, ich glaube, er will …</div>`;host.appendChild(d);return null};
@@ -548,15 +554,15 @@ R.deck=(p,host,ex)=>{const d=h('div','deck');let ord=p.cards.map((c,i)=>i),k=0;
 R.zoom=(p,host,ex)=>{const d=h('div','zw');let k=0,st;const Z=[4,2.5,1.6,1];
  d.innerHTML=`<div class="zm"><img alt="Foto"></div><div class="zc"><button class="btn n zo" type="button">🔍 Zoom −</button><span class="zl"></span></div><div class="mcr zr"><span class="mk"></span><div class="os"></div></div><div class="dn"><button class="btn n zp" type="button">← Zurück</button><span class="cnt"></span><button class="btn nx zn" type="button">Weiter →</button></div>`;
  const img=$('img',d),os=$('.os',d),mk=$('.mk',d);
- const show=()=>{const it=p.items[k],s=st[k];img.src=IMG[it.img];img.style.transformOrigin=it.x+'% '+it.y+'%';img.style.transform='scale('+Z[s.z]+')';$('.zl',d).textContent='Stufe '+(s.z+1)+' / '+Z.length;$('.zo',d).disabled=s.z>=Z.length-1;
-  os.innerHTML='';s.ord.forEach(i=>{const b=h('button','opt',esc(it.o[i]));b.type='button';if(s.sel!=null){b.disabled=true;if(i===it.a)b.classList.add('ok');else if(i===s.sel)b.classList.add('bad')}
-   b.onclick=()=>{if(s.sel!=null)return;s.sel=i;s.z=Z.length-1;beep(i===it.a?'ok':'bad');ex.touch();show()};os.appendChild(b)});
-  mk.textContent=s.sel==null?'':(s.sel===it.a?'✓':'✗');mk.className='mk '+(s.sel==null?'':s.sel===it.a?'ok':'bad');
+ const show=()=>{const it=p.items[k],s=st[k];img.src=IMG[it.img];img.style.transformOrigin=it.x+'% '+it.y+'%';const fin=s.sel!=null||s.rev;$('.zm',d).classList.toggle('full',fin||s.z>=Z.length-1);img.style.transform=fin?'none':'scale('+Z[s.z]+')';$('.zl',d).textContent='Stufe '+(s.z+1)+' / '+Z.length;$('.zo',d).disabled=s.z>=Z.length-1;
+  os.innerHTML='';s.ord.forEach(i=>{const b=h('button','opt',esc(it.o[i]));b.type='button';if(fin){b.disabled=true;if(i===it.a)b.classList.add(s.sel===i?'ok':'miss');else if(s.bad.has(i))b.classList.add('bad')}else if(s.bad.has(i)){b.disabled=true;b.classList.add('wrong')}
+   b.onclick=()=>{if(fin||s.bad.has(i))return;if(i===it.a){s.sel=i;s.z=Z.length-1;beep('ok');show();ex.touch()}else{s.bad.add(i);beep('bad');show()}};os.appendChild(b)});
+  const st2=s.sel!=null?'ok':(s.rev||s.bad.size)?'bad':'';mk.textContent=st2==='ok'?'✓':st2?'✗':'';mk.className='mk '+st2;
   $('.cnt',d).textContent=(k+1)+' / '+p.items.length;$('.zp',d).disabled=k===0;$('.zn',d).disabled=k===p.items.length-1};
  $('.zo',d).onclick=()=>{const s=st[k];if(s.z<Z.length-1){s.z++;beep('tap');show()}};
  $('.zp',d).onclick=()=>{if(k>0){k--;show()}};$('.zn',d).onclick=()=>{if(k<p.items.length-1){k++;show()}};
- const build=()=>{k=0;st=p.items.map(it=>({z:0,sel:null,ord:shuf(it.o.map((o,i)=>i))}));show()};build();host.appendChild(d);
- return {reset:build,check(){let ok=0;st.forEach((s,i)=>{if(s.sel===p.items[i].a)ok++});return [ok,p.items.length]},count:()=>p.items.length}};
+ const build=()=>{k=0;st=p.items.map(it=>({z:0,sel:null,rev:false,bad:new Set(),ord:shuf(it.o.map((o,i)=>i))}));show()};build();host.appendChild(d);
+ return {reset:build,check(){let ok=0;st.forEach((s,i)=>{if(s.sel===p.items[i].a)ok++;if(s.sel==null){s.rev=true;s.z=Z.length-1}});show();return [ok,p.items.length]},count:()=>p.items.length,started:()=>st.some(s=>s.sel!=null||s.bad.size),allOk:()=>st.every(s=>s.sel!=null)}};
 
 R.poll=(p,host,ex)=>{const d=h('div','');d.innerHTML=`<div class="rm" style="margin-bottom:10px"><b>Sag es so:</b> ${esc(p.help)}</div>`;const g=h('div','poll');
  p.cards.forEach(([e,t])=>{const c=h('div','pc');let n=0;c.innerHTML=`<span class="em">${e}</span><span class="ph">${esc(t)}</span><div class="pv"><button class="btn n mi2" type="button" aria-label="minus">−</button><span class="pn">Ja: 0</span><button class="btn p pl2" type="button" aria-label="plus">+</button></div>`;
@@ -587,13 +593,13 @@ function buildEx(E){const s=h('section','ex');s.id='ex'+E.no;const checkable=E.p
  const singleOk=E.parts.some(p=>['mc','gap','multi','sort'].includes(p.type));
  const tags=E.tags.map(([c,t])=>`<span class="tag ${c}">${esc(t)}</span>`).join('');
  s.innerHTML=`<div class="exh"><h3><span class="no">${E.no}</span>${esc(E.t)}</h3><div class="meta">${tags}${checkable&&singleOk?'<span class="mode"><span>Prüfen:</span><button type="button" class="on" data-m="end">am Ende</button><button type="button" data-m="one">einzeln</button></span>':''}${E.deck?'<button class="tog sndt" type="button">🔇 Ton aus</button>':''}</div></div>`;
- const ex={single:false,touch(){},no:E.no};const ctl=[];
+ const ex={single:false,cur:0,touch(){},no:E.no};const ctl=[];
  let body=s;if(E.video){const c=h('div','cols');c.appendChild(videoBox(E.video));body=h('div','');c.appendChild(body);s.appendChild(c)}
  if(E.gram)body.appendChild(gramCard());
- E.parts.forEach(p=>{const pw=h('div','part');pw.innerHTML=(p.pl?`<p class="pl">${p.pl})</p>`:'')+`<p class="task">${esc(p.task)}</p>`;body.appendChild(pw);const c=R[p.type](p,pw,ex);if(c)ctl.push(c)});
+ E.parts.forEach(p=>{const pw=h('div','part');pw.innerHTML=(p.pl?`<p class="pl">${p.pl})</p>`:'')+`<p class="task">${esc(p.task)}</p>`;body.appendChild(pw);const c=R[p.type](p,pw,ex);if(c){c.pi=E.parts.indexOf(p);ctl.push(c)}});
  if(E.parts.length===1&&!E.video)$$('.part',s).forEach(x=>x.style.margin='4px 0');
  if(E.steps){const ps=$$('.part',body);const bar=h('div','steps');let cur=0;
-  const go=i=>{cur=i;ps.forEach((p,k)=>p.hidden=k!==i);$$('button',bar).forEach((b,k)=>b.classList.toggle('on',k===i));ctl.forEach(c=>c.redraw&&c.redraw())};
+  const go=i=>{cur=i;ex.cur=i;ps.forEach((p,k)=>p.hidden=k!==i);$$('button',bar).forEach((b,k)=>b.classList.toggle('on',k===i));ctl.forEach(c=>c.redraw&&c.redraw())};
   ps.forEach((p,k)=>{const b=h('button','opt',(E.parts[k].pl||k+1)+')');b.type='button';b.onclick=()=>go(k);bar.appendChild(b);
    if(k<ps.length-1){const w=h('button','btn nx','Weiter → '+(E.parts[k+1].pl||k+2)+')');w.type='button';w.onclick=()=>go(k+1);p.appendChild(w)}
    if(k>0){const z=h('button','btn up','← Zurück');z.type='button';z.style.marginLeft='8px';z.onclick=()=>go(k-1);p.appendChild(z)}});
@@ -603,11 +609,18 @@ function buildEx(E){const s=h('section','ex');s.id='ex'+E.no;const checkable=E.p
  foot.insertAdjacentHTML('beforeend',`${E.no<EX.length?'<button class="btn nx" type="button">Nächste Aufgabe ↓</button>':''}<button class="btn up" type="button">↑ nach oben</button><span class="res" aria-live="polite"></span>`);
  s.appendChild(foot);
  const res=$('.res',foot);
- let answered=0;ex.touch=()=>{answered++;if(ex.single){const tot=ctl.reduce((a,c)=>a+c.count(),0);if(answered>=tot)done()}};
  const done=()=>{STATE[E.no]=true;navUpdate()};
+ /* Prüfen checks only the part(s) worked on (a, then b …); einzeln marks mistakes but never shows the answer */
+ const chk=ctl.filter(c=>c.check);let got=new Map();const lbl=c=>{const pl=E.parts[c.pi].pl;return pl?pl+')':''};
+ const showRes=()=>{let ok=0,t=0;got.forEach(([a,b])=>{ok+=a;t+=b});
+  if(got.size===chk.length){res.innerHTML=`${ok} / ${t} Punkte <span class="st">${stars(ok/t)}</span>`;res.classList.toggle('ok',ok===t);$('.ck',foot).disabled=true;done();return}
+  res.innerHTML=[...got].map(([c,[a,b]])=>`${lbl(c)} ${a} / ${b}`).join(' · ')+' Punkte';res.classList.remove('ok')};
+ ex.touch=()=>{if(!ex.single)return;chk.forEach(c=>{if(!got.has(c)&&c.allOk&&c.allOk())got.set(c,[c.count(),c.count()])});if(got.size)showRes()};
  if(checkable){const ck=$('.ck',foot);
-  ck.onclick=()=>{let ok=0,tot=0;ctl.forEach(c=>{const [a,b]=c.check(true);ok+=a;tot+=b});res.innerHTML=`${ok} / ${tot} Punkte <span class="st">${stars(ok/tot)}</span>`;res.classList.toggle('ok',ok===tot);ck.disabled=true;beep(ok===tot?'ok':'bad');done()};
-  $('.rs',foot).onclick=()=>{ctl.forEach(c=>c.reset());res.innerHTML='';res.classList.remove('ok');ck.disabled=false;answered=0};
+  ck.onclick=()=>{const open=chk.filter(c=>!got.has(c));if(!open.length)return;
+   let tg=E.steps?open.filter(c=>c.pi===ex.cur):open.filter(c=>c.started&&c.started());if(!tg.length)tg=open;
+   let ok=0,t=0;tg.forEach(c=>{const r=c.check(true);got.set(c,r);ok+=r[0];t+=r[1]});beep(ok===t?'ok':'bad');showRes()};
+  $('.rs',foot).onclick=()=>{ctl.forEach(c=>c.reset());res.innerHTML='';res.classList.remove('ok');ck.disabled=false;got=new Map()};
   $$('.mode button',s).forEach(b=>b.onclick=()=>{$$('.mode button',s).forEach(x=>x.classList.toggle('on',x===b));ex.single=b.dataset.m==='one';$('.rs',foot).click()})}
  if(E.deck||E.parts[0].type==='poll'){ex.touch=done}
  const nx=$('.nx',foot);if(nx)nx.onclick=()=>{const n=E.no+1;document.getElementById('ex'+n).scrollIntoView({behavior:'smooth'});setCur(n)};
