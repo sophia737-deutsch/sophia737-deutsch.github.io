@@ -384,6 +384,14 @@ main{background:transparent}
 .card .fa.fr{background:#fff;background-image:radial-gradient(circle at 12% 18%,var(--Ll) 0 6px,transparent 7px),radial-gradient(circle at 88% 80%,var(--Ll) 0 8px,transparent 9px)}
 /* footer credits */
 .cred{font-size:12px;font-weight:500;color:var(--soft);padding:6px clamp(12px,2.4vw,32px) 14px;background:#fff;position:relative;z-index:1}
+/* einzeln: mistake marked, answer not shown, pupil may correct it */
+.opt.wrong,.ch.wrong,.gap.wrong,.cs.wrong{border-color:var(--bad)!important;background:var(--badbg)!important;color:var(--bad)!important;animation:shk .35s}
+.oslot.wrong{border-style:solid;border-color:var(--bad);background:var(--badbg)}
+@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.opt.wrong,.ch.wrong,.gap.wrong,.cs.wrong{animation:none}}
+details.more{margin-top:10px;border:2px solid var(--Ll);border-radius:14px;padding:8px 14px;background:#fff}
+details.more summary{cursor:pointer;font-weight:700;color:var(--L);min-height:32px;display:flex;align-items:center}
+details.more p{margin:8px 0 4px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -485,10 +493,11 @@ const EX=[
   {q:'… sehen den Stern.',o:['Maria und Josef','Jesus','der Engel','die Hirten','die drei Könige'],a:4},
   {q:'… bringen Geschenke.',o:['Maria und Josef','Jesus','der Engel','die Hirten','die drei Könige'],a:4}]}]},
 {no:6,t:'O Tannenbaum',tags:Z,
- parts:[{task:'Sieh das Video an und ergänze das Lied. Dann singt zusammen!',bsp:'Wörter: die Tanne = ein Weihnachtsbaum · das Blatt, Blätter · grünen = grün sein · es schneit = Schnee kommt',type:'song',yt:'27JleM39TPY',
-  bank:['Tannenbaum','grün','nicht','Sommerzeit','Winter','schneit','kein','Frühling','regnet'],
-  lines:['O [[Tannenbaum]], o Tannenbaum,','wie [[grün]] sind deine Blätter!','Du grünst [[nicht]] nur zur [[Sommerzeit]],','nein, auch im [[Winter]], wenn es [[schneit]].','O Tannenbaum, o Tannenbaum,','wie grün sind deine Blätter!'],
-  note:'zur Sommerzeit = zu + der → zur (wie zum Geburtstag, L21)'}]},
+ parts:[{task:'Sieh das Video an und ergänze das Lied. Dann singt zusammen!',bsp:'Wörter: die Tanne = ein Weihnachtsbaum · das Blatt, Blätter · treu = immer gleich (вірний) · grünen = grün sein · es schneit = Schnee kommt',type:'song',yt:'27JleM39TPY',
+  bank:['Tannenbaum','treu','nicht','Sommerszeit','Winter','schneit','kein','Frühling','regnet'],
+  lines:['O [[Tannenbaum]], o Tannenbaum,','wie [[treu]] sind deine Blätter!','Du grünst [[nicht]] nur zur [[Sommerszeit]],','nein, auch im [[Winter]], wenn es [[schneit]].','O Tannenbaum, o Tannenbaum,','wie treu sind deine Blätter!'],
+  more:[['O Tannenbaum, o Tannenbaum,','du kannst mir sehr gefallen!','Wie oft hat schon zur Weihnachtszeit','ein Baum von dir mich hocherfreut!','O Tannenbaum, o Tannenbaum,','du kannst mir sehr gefallen!'],['O Tannenbaum, o Tannenbaum,','dein Kleid will mich was lehren:','Die Hoffnung und Beständigkeit','gibt Trost und Kraft zu jeder Zeit.','O Tannenbaum, o Tannenbaum,','das will dein Kleid mich lehren.']],
+  note:'zur Sommerszeit = zu + der → zur (wie zum Geburtstag, L21)'}]},
 {no:7,t:'Wo ist was?',tags:Z19,
  parts:[{task:'Sieh das Bild an. Wähle das Verb und den Artikel.',bsp:'Beispiel: Der Weihnachtsbaum steht in dem (= im) Zimmer.',type:'sel',img:'zimmer',items:[
   'Die Geschenke {{liegen|liegt|hängen}} unter {{dem|der|den}} Weihnachtsbaum.',
@@ -583,16 +592,17 @@ const R={};
 R.code=(p,host,ex)=>{const w=h('div','code');let slots=[],sel=0;
  const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
  const build=()=>{w.innerHTML='';slots=[];sel=0;const row=h('div','cwords');
-  p.words.forEach((wd,wi)=>{const g=h('div','cword');[...wd].forEach(ch=>{const c=h('div','cc');const n=AB.indexOf(ch)+1;c.innerHTML=`<span class="cn">${n}</span>`;const s=btn('cs','');s.setAttribute('aria-label','Buchstabe Nummer '+n);const o={s,ch,v:'',wi};s.onclick=()=>{if(o.done)return;if(o.v){o.v='';s.textContent=''}sel=slots.indexOf(o);mark()};c.appendChild(s);g.appendChild(c);slots.push(o)});
+  p.words.forEach((wd,wi)=>{const g=h('div','cword');[...wd].forEach(ch=>{const c=h('div','cc');const n=AB.indexOf(ch)+1;c.innerHTML=`<span class="cn">${n}</span>`;const s=btn('cs','');s.setAttribute('aria-label','Buchstabe Nummer '+n);const o={s,ch,v:'',wi};s.onclick=()=>{if(o.done)return;if(o.v){o.v='';s.textContent='';s.classList.remove('wrong')}sel=slots.indexOf(o);mark()};c.appendChild(s);g.appendChild(c);slots.push(o)});
    if(wi===p.words.length-1)g.appendChild(h('span','cend',p.end||''));row.appendChild(g)});
   const kb=h('div','ckb');[...AB].forEach(L=>kb.appendChild(btn('ck',L,()=>put(L))));kb.appendChild(btn('ck del','⌫',()=>{const k=[...slots].reverse().find(o=>o.v&&!o.done);if(k){k.v='';k.s.textContent='';sel=slots.indexOf(k);mark()}}));
   w.append(row,kb);const af=h('p','after rm',`💬 ${esc(p.after)}`);af.hidden=true;w.appendChild(af);mark()};
  const mark=()=>slots.forEach((o,i)=>o.s.classList.toggle('sel',i===sel&&!o.done));
- const put=L=>{if(sel<0||sel>=slots.length)return;const o=slots[sel];if(o.done)return;o.v=L;o.s.textContent=L;beep('tap');let n=slots.findIndex((x,i)=>i>sel&&!x.v);if(n<0)n=slots.findIndex(x=>!x.v);sel=n;mark();
-  if(ex.single&&slots.filter(x=>x.wi===o.wi).every(x=>x.v))markWord(o.wi)};
- const markWord=wi=>{const ss=slots.filter(x=>x.wi===wi);if(ss[0].done)return ss[0].ok;const ok=ss.every(x=>x.v===x.ch);ss.forEach(x=>{x.done=true;x.ok=ok;x.s.disabled=true;x.s.classList.remove('sel');x.s.classList.add(x.v===x.ch?'ok':'bad');if(x.v!==x.ch)x.s.innerHTML=`${x.v?`<s>${x.v}</s>`:''}<b>${x.ch}</b>`});beep(ok?'ok':'bad');ex.touch();if(slots.every(x=>x.done))$('.after',w).hidden=false;return ok};
+ const put=L=>{if(sel<0||sel>=slots.length)return;const o=slots[sel];if(o.done)return;o.v=L;o.s.textContent=L;o.s.classList.remove('wrong');beep('tap');let n=slots.findIndex((x,i)=>i>sel&&!x.v);if(n<0)n=slots.findIndex(x=>!x.v);sel=n;mark();
+  if(ex.single&&slots.filter(x=>x.wi===o.wi).every(x=>x.v))softWord(o.wi)};
+ const softWord=wi=>{const ss=slots.filter(x=>x.wi===wi);if(ss.every(x=>x.v===x.ch))return markWord(wi);ss.forEach(x=>x.s.classList.toggle('wrong',x.v!==x.ch));beep('bad')};
+ const markWord=wi=>{const ss=slots.filter(x=>x.wi===wi);if(ss[0].done)return ss[0].ok;const ok=ss.every(x=>x.v===x.ch);ss.forEach(x=>{x.done=true;x.ok=ok;x.s.disabled=true;x.s.classList.remove('sel','wrong');x.s.classList.add(x.v===x.ch?'ok':'bad');if(x.v!==x.ch)x.s.innerHTML=`${x.v?`<s>${x.v}</s>`:''}<b>${x.ch}</b>`});beep(ok?'ok':'bad');ex.touch();if(slots.every(x=>x.done))$('.after',w).hidden=false;return ok};
  build();host.appendChild(w);
- return {reset:build,check(){let ok=0;p.words.forEach((x,i)=>{if(markWord(i))ok++});$('.after',w).hidden=false;return [ok,p.words.length]},count:()=>p.words.length}};
+ return {reset:build,check(){let ok=0;p.words.forEach((x,i)=>{if(markWord(i))ok++});$('.after',w).hidden=false;return [ok,p.words.length]},count:()=>p.words.length,started:()=>slots.some(o=>o.v),allOk:()=>slots.every(o=>o.done&&o.ok)}};
 
 /* 2 · Adventskalender (doors -> big card) */
 R.advent=(p,host,ex)=>{const w=h('div','adv');let opened,order,cur=0;const ov=h('div','ovl');ov.hidden=true;document.body.appendChild(ov);
@@ -610,12 +620,13 @@ R.advent=(p,host,ex)=>{const w=h('div','adv');let opened,order,cur=0;const ov=h(
 /* multiple choice rows (shared by many exercises) */
 R.mc=(p,host,ex)=>{const w=h('div',p.fs?'fsbox':'');let rows=[];
  const build=()=>{w.innerHTML='';rows=p.items.map(it=>{const r=h('div','mcr');r.innerHTML=`<span class="mk"></span><span class="q">${esc(it.q)}</span>`;const os=h('div','os');const o={r,it,sel:null,done:false,bs:[]};
-  (p.fixed?[...it.o.keys()]:shufIdx(it.o.length)).forEach(i=>{const b=btn('opt',esc(it.o[i]),()=>{if(o.done)return;o.sel=i;o.bs.forEach(x=>x&&x.classList.toggle('sel',x===b));beep('tap');if(ex.single)mark(o)});o.bs[i]=b;os.appendChild(b)});
+  (p.fixed?[...it.o.keys()]:shufIdx(it.o.length)).forEach(i=>{const b=btn('opt',esc(it.o[i]),()=>{if(o.done)return;o.sel=i;o.bs.forEach(x=>x&&x.classList.remove('wrong'));o.bs.forEach(x=>x&&x.classList.toggle('sel',x===b));beep('tap');if(ex.single)soft(o)});o.bs[i]=b;os.appendChild(b)});
   r.appendChild(os);w.appendChild(r);return o})};
- const mark=o=>{if(o.done)return o.ok;o.done=true;o.ok=o.sel===o.it.a;o.bs.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(i===o.it.a)b.classList.add(o.sel==null?'miss':'ok');else if(i===o.sel)b.classList.add('bad')});
+ const soft=o=>{if(o.sel===o.it.a)return mark(o);o.bs[o.sel].classList.add('wrong');const m=$('.mk',o.r);m.textContent='✗';m.className='mk bad';beep('bad')};
+ const mark=o=>{if(o.done)return o.ok;o.done=true;o.ok=o.sel===o.it.a;o.bs.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel','wrong');if(i===o.it.a)b.classList.add(o.sel==null?'miss':'ok');else if(i===o.sel)b.classList.add('bad')});
   const m=$('.mk',o.r);m.textContent=o.ok?'✓':'✗';m.className='mk '+(o.ok?'ok':'bad');if(o.it.why)o.r.appendChild(h('span','why','→ '+esc(o.it.why)));beep(o.ok?'ok':'bad');ex.touch();return o.ok};
  build();host.appendChild(w);
- return {reset:build,check(){let ok=0;rows.forEach(o=>{if(mark(o))ok++});return [ok,rows.length]},count:()=>rows.length}};
+ return {reset:build,check(){let ok=0;rows.forEach(o=>{if(mark(o))ok++});return [ok,rows.length]},count:()=>rows.length,started:()=>rows.some(o=>o.sel!=null),allOk:()=>rows.every(o=>o.done&&o.ok)}};
 
 R.info=(p,host)=>{const d=h('div',p.after?'after':'',p.html);if(p.after)d.hidden=true;host.appendChild(d);return null};
 
@@ -623,18 +634,19 @@ R.info=(p,host)=>{const d=h('div',p.after?'after':'',p.html);if(p.after)d.hidden
 R.assign=(p,host,ex)=>{const w=h('div','asg');let rows=[];
  const build=()=>{w.innerHTML='';const pics=h('div','apics');p.pics.forEach((k,i)=>{const f=h('figure','');f.innerHTML=`<img src="${im(k)}" alt="Bild ${i+1}"><figcaption>${i+1}</figcaption>`;pics.appendChild(f)});
   const list=h('div','atexts');rows=p.items.map(([L,t,a])=>{const r=h('div','arow');r.innerHTML=`<div class="at"><span class="al">${L}</span><span class="mk"></span>${esc(t)}</div>`;const os=h('div','anum');const o={r,a,sel:null,done:false,bs:[]};
-   p.pics.forEach((k,i)=>{const n=i+1;const b=btn('opt nn',String(n),()=>{if(o.done)return;o.sel=o.sel===n?null:n;sync();beep('tap');if(ex.single&&o.sel)mark(o)});b.setAttribute('aria-label','Bild '+n);o.bs[n]=b;os.appendChild(b)});
+   p.pics.forEach((k,i)=>{const n=i+1;const b=btn('opt nn',String(n),()=>{if(o.done)return;o.sel=o.sel===n?null:n;sync();beep('tap');if(ex.single&&o.sel)soft(o)});b.setAttribute('aria-label','Bild '+n);o.bs[n]=b;os.appendChild(b)});
    r.appendChild(os);list.appendChild(r);return o});
   const per=p.per||4,np=Math.ceil(rows.length/per);if(np>1){const bar=h('div','steps apg');bar.innerHTML='<span class="stl">Texte:</span>';const bs=[];
    const go=k=>{rows.forEach((o,i)=>o.r.hidden=Math.floor(i/per)!==k);bs.forEach((b,i)=>b.classList.toggle('on',i===k));nb.disabled=k===np-1;pb.disabled=k===0;cur=k};let cur=0;
    for(let k=0;k<np;k++){const a=rows[k*per],z=rows[Math.min(rows.length,(k+1)*per)-1];bs.push(btn('opt',`${p.items[k*per][0]}–${p.items[Math.min(rows.length,(k+1)*per)-1][0]}`,()=>go(k)))}
    const pb=btn('btn up','← Zurück',()=>go(cur-1)),nb=btn('btn nx','Weiter →',()=>go(cur+1));bar.append(...bs);const sp=h('span','');sp.style.flex='1';bar.append(sp,pb,nb);list.prepend(bar);go(0)}
   w.append(list,pics);sync()};
- const sync=()=>{const used=new Set(rows.map(o=>o.sel).filter(Boolean));rows.forEach(o=>{if(o.done)return;o.bs.forEach((b,n)=>{if(!b)return;b.classList.toggle('sel',o.sel===n);b.classList.toggle('taken',used.has(n)&&o.sel!==n);b.disabled=used.has(n)&&o.sel!==n})})};
- const mark=o=>{if(o.done)return o.ok;o.done=true;o.ok=o.sel===o.a;o.bs.forEach((b,n)=>{if(!b)return;b.disabled=true;b.classList.remove('sel','taken');if(n===o.a)b.classList.add(o.sel==null?'miss':'ok');else if(n===o.sel)b.classList.add('bad');else b.classList.add('dim')});
+ const sync=()=>{const used=new Set(rows.map(o=>o.sel).filter(Boolean));rows.forEach(o=>{if(o.done)return;const m=$('.mk',o.r);if(m){m.textContent='';m.className='mk'}o.bs.forEach((b,n)=>{if(!b)return;b.classList.remove('wrong');b.classList.toggle('sel',o.sel===n);b.classList.toggle('taken',used.has(n)&&o.sel!==n);b.disabled=used.has(n)&&o.sel!==n})})};
+ const soft=o=>{if(o.sel===o.a){mark(o);sync();return}o.bs[o.sel].classList.add('wrong');const m=$('.mk',o.r);m.textContent='✗';m.className='mk bad';beep('bad')};
+ const mark=o=>{if(o.done)return o.ok;o.done=true;o.ok=o.sel===o.a;o.bs.forEach((b,n)=>{if(!b)return;b.disabled=true;b.classList.remove('sel','taken','wrong');if(n===o.a)b.classList.add(o.sel==null?'miss':'ok');else if(n===o.sel)b.classList.add('bad');else b.classList.add('dim')});
   const m=$('.mk',o.r);m.textContent=o.ok?'✓':'✗';m.className='mk '+(o.ok?'ok':'bad');beep(o.ok?'ok':'bad');ex.touch();return o.ok};
  build();host.appendChild(w);
- return {reset:build,check(){let ok=0;rows.forEach(o=>{if(mark(o))ok++});return [ok,rows.length]},count:()=>rows.length}};
+ return {reset:build,check(){let ok=0;rows.forEach(o=>{if(mark(o))ok++});return [ok,rows.length]},count:()=>rows.length,started:()=>rows.some(o=>o.sel),allOk:()=>rows.every(o=>o.done&&o.ok)}};
 
 /* 5a · story with picture glossary */
 R.story=(p,host)=>{const d=h('div','story');d.innerHTML=`<div class="glp">${p.gloss.map(([k,de,ua])=>`<figure><img src="${im(k)}" alt="${esc(de)}"><figcaption><b>${esc(de)}</b><span>${esc(ua)}</span></figcaption></figure>`).join('')}</div><div class="txt"><h4>Die Weihnachtsgeschichte</h4><ol>${p.text.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`;host.appendChild(d);return null};
@@ -644,12 +656,14 @@ R.order=(p,host,ex)=>{const w=h('div','ord');let slots,cards,done;
  const build=()=>{w.innerHTML='';done=false;const sl=h('div','oslots'),pool=h('div','opool');
   slots=p.items.map((x,i)=>{const s=h('div','oslot');s.innerHTML=`<span class="on">${i+1}</span>`;s.dataset.i=i;sl.appendChild(s);return {s,c:null}});
   cards=shufIdx(p.items.length).map(i=>{const [k,cap]=p.items[i];const c=h('button','ocard');c.type='button';c.innerHTML=`<img src="${im(k)}" alt=""><span>${esc(cap)}</span>`;const o={c,i,at:null};
-   dragify(c,{dropSel:'.oslot,.opool',onClick:()=>{if(done)return;if(o.at!=null)back(o);else{const k2=slots.findIndex(s=>!s.c);if(k2>=0)place(o,k2)}},onDrop:d=>{if(done)return;if(d.classList.contains('opool')){if(o.at!=null)back(o);return}const k2=+d.dataset.i;if(slots[k2].c&&slots[k2].c!==o){const other=slots[k2].c;if(o.at!=null)place(other,o.at);else back(other)}place(o,k2)}});pool.appendChild(c);return o});
+   dragify(c,{dropSel:'.oslot,.opool',onClick:()=>{if(done||o.lock)return;if(o.at!=null)back(o);else{const k2=slots.findIndex(s=>!s.c);if(k2>=0)place(o,k2)}},onDrop:d=>{if(done||o.lock)return;if(d.classList.contains('opool')){if(o.at!=null)back(o);return}const k2=+d.dataset.i;if(slots[k2].c&&slots[k2].c.lock)return;if(slots[k2].c&&slots[k2].c!==o){const other=slots[k2].c;if(o.at!=null)place(other,o.at);else back(other)}place(o,k2)}});pool.appendChild(c);return o});
   w.append(sl,pool)};
- const place=(o,k)=>{if(o.at!=null)slots[o.at].c=null;o.at=k;slots[k].c=o;slots[k].s.appendChild(o.c);beep('tap');if(ex.single&&slots.every(s=>s.c))check()};
- const back=o=>{if(o.at!=null)slots[o.at].c=null;o.at=null;$('.opool',w).appendChild(o.c);beep('tap')};
- const check=()=>{if(done)return [slots.filter(s=>s.c&&s.c.i===+s.s.dataset.i).length,slots.length];done=true;let ok=0;slots.forEach((s,k)=>{const good=s.c&&s.c.i===k;if(good)ok++;s.s.classList.add(good?'ok':'bad');if(!good)s.s.appendChild(h('div','co','→ '+esc(p.items[k][1])))});cards.forEach(o=>o.c.disabled=true);beep(ok===slots.length?'ok':'bad');ex.touch();return [ok,slots.length]};
- build();host.appendChild(w);return {reset:build,check,count:()=>p.items.length}};
+ const place=(o,k)=>{if(o.at!=null)slots[o.at].c=null;o.at=k;slots[k].c=o;slots[k].s.appendChild(o.c);beep('tap');clr();if(ex.single&&slots.every(s=>s.c))soft()};
+ const clr=()=>slots.forEach(s=>{if(!(s.c&&s.c.lock))s.s.classList.remove('wrong')});
+ const soft=()=>{let all=true;slots.forEach((s,k)=>{const good=s.c&&s.c.i===k;if(good){s.c.lock=true;s.c.c.disabled=true;s.s.classList.add('ok')}else{all=false;s.s.classList.add('wrong')}});if(all){done=true;beep('ok');ex.touch()}else beep('bad')};
+ const back=o=>{if(o.at!=null)slots[o.at].c=null;o.at=null;$('.opool',w).appendChild(o.c);beep('tap');clr()};
+ const check=()=>{if(done)return [slots.filter(s=>s.c&&s.c.i===+s.s.dataset.i).length,slots.length];done=true;let ok=0;slots.forEach((s,k)=>{const good=s.c&&s.c.i===k;if(good)ok++;s.s.classList.remove('wrong','ok');s.s.classList.add(good?'ok':'bad');if(!good)s.s.appendChild(h('div','co','→ '+esc(p.items[k][1])))});cards.forEach(o=>o.c.disabled=true);beep(ok===slots.length?'ok':'bad');ex.touch();return [ok,slots.length]};
+ build();host.appendChild(w);return {reset:build,check,count:()=>p.items.length,started:()=>slots.some(s=>s.c),allOk:()=>slots.every((s,k)=>s.c&&s.c.i===k&&s.c.lock)}};
 
 /* gaps with a word bank (one use each; used words are crossed out) */
 function gapText(p,host,ex,wrap){let gaps=[],toks=[],selTok=null;
@@ -661,10 +675,10 @@ function gapText(p,host,ex,wrap){let gaps=[],toks=[],selTok=null;
   lines.forEach(line=>{const ln=h(p.card?'p':'div','ln');segs(line).forEach((s,k)=>{if(k%2===0){ln.appendChild(document.createTextNode(s));return}
    const el=btn('gap','');el.setAttribute('aria-label','Lücke');const g={el,a:s,t:null,done:false};el.onclick=()=>{if(g.done)return;if(g.t){unfill(g);return}gaps.forEach(x=>{x.pick=x===g;x.el.classList.toggle('pick',x===g)})};gaps.push(g);ln.appendChild(el)});body.appendChild(ln)});
   wrap.append(bank,body)};
- const fill=(g,o)=>{if(g.done||o.g)return;if(g.t)unfill(g);g.t=o;o.g=g;g.pick=false;g.el.classList.remove('pick');g.el.textContent=o.wd;g.el.classList.add('full');o.b.classList.add('used');o.b.disabled=true;selTok=null;toks.forEach(t=>t.b.classList.remove('sel'));beep('tap');if(ex.single)mark(g)};
- const unfill=g=>{const o=g.t;if(!o)return;o.g=null;o.b.classList.remove('used');o.b.disabled=false;g.t=null;g.el.textContent='';g.el.classList.remove('full')};
- const mark=g=>{if(g.done)return g.ok;g.done=true;const v=g.t?g.t.wd:'';g.ok=v===g.a;g.el.classList.add(g.ok?'ok':'bad');g.el.disabled=true;if(!g.ok)g.el.innerHTML=`${v?`<span class="wr">${esc(v)}</span>`:''}<span class="co">${esc(g.a)}</span>`;beep(g.ok?'ok':'bad');ex.touch();return g.ok};
- build();return {reset:build,check(){let ok=0;gaps.forEach(g=>{if(mark(g))ok++});toks.forEach(t=>t.b.disabled=true);return [ok,gaps.length]},count:()=>gaps.length}}
+ const fill=(g,o)=>{if(g.done||o.g)return;if(g.t)unfill(g);g.t=o;o.g=g;g.pick=false;g.el.classList.remove('pick');g.el.textContent=o.wd;g.el.classList.add('full');o.b.classList.add('used');o.b.disabled=true;selTok=null;toks.forEach(t=>t.b.classList.remove('sel'));beep('tap');if(ex.single){if(o.wd===g.a)mark(g);else{g.el.classList.add('wrong');beep('bad')}}};
+ const unfill=g=>{const o=g.t;if(!o)return;o.g=null;o.b.classList.remove('used');o.b.disabled=false;g.t=null;g.el.textContent='';g.el.classList.remove('full','wrong')};
+ const mark=g=>{if(g.done)return g.ok;g.done=true;const v=g.t?g.t.wd:'';g.ok=v===g.a;g.el.classList.remove('wrong');g.el.classList.add(g.ok?'ok':'bad');g.el.disabled=true;if(!g.ok)g.el.innerHTML=`${v?`<span class="wr">${esc(v)}</span>`:''}<span class="co">${esc(g.a)}</span>`;beep(g.ok?'ok':'bad');ex.touch();return g.ok};
+ build();return {reset:build,check(){let ok=0;gaps.forEach(g=>{if(mark(g))ok++});toks.forEach(t=>t.b.disabled=true);return [ok,gaps.length]},count:()=>gaps.length,started:()=>gaps.some(g=>g.t),allOk:()=>gaps.every(g=>g.done&&g.ok)}}
 R.gaps=(p,host,ex)=>{const w=h('div','');host.appendChild(w);return gapText(p,host,ex,w)};
 
 /* 6 · song: video (site: iframe / elsewhere: link card) + gap lyrics */
@@ -674,17 +688,17 @@ function videoBox(id){const url='https://www.youtube.com/watch?v='+id;const yt='
  if(ONSITE)d.innerHTML=`<div class="vfr"><iframe src="https://www.youtube.com/embed/${id}" title="O Tannenbaum – Video" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><a class="vsm" href="${url}" target="_blank" rel="noopener noreferrer">${yt} Öffnet YouTube ↗</a>`;
  else d.innerHTML=`<a class="vbig" href="${url}" target="_blank" rel="noopener noreferrer">${yt}<span><b>Video ansehen ▶</b><small>Öffnet YouTube ↗</small></span></a>`;
  return d}
-R.song=(p,host,ex)=>{const c=h('div','cols song');const l=h('div','');l.appendChild(videoBox(p.yt));l.appendChild(h('div','rm',`<b>Achtung:</b> ${esc(p.note)}`));const r=h('div','');c.append(l,r);host.appendChild(c);return gapText(p,host,ex,r)};
+R.song=(p,host,ex)=>{const c=h('div','cols song');const l=h('div','');l.appendChild(videoBox(p.yt));l.appendChild(h('div','rm',`<b>Achtung:</b> ${esc(p.note)}`));if(p.more){const d=h('details','more');d.innerHTML=`<summary>🎵 Strophe 2 und 3 – zum Mitsingen</summary>`+p.more.map(v=>`<p>${v.map(esc).join('<br>')}</p>`).join('');l.appendChild(d)}const r=h('div','');c.append(l,r);host.appendChild(c);return gapText(p,host,ex,r)};
 
 /* 7 · picture + sentences with two inline choice groups */
 R.sel=(p,host,ex)=>{const c=h('div','cols selc');const L=h('div','');L.innerHTML=`<figure class="zim"><img src="${im(p.img)}" alt="Weihnachtszimmer"></figure>${p.card||''}`;const w=h('div','sels');c.append(L,w);host.appendChild(c);let groups=[];
  const build=()=>{w.innerHTML='';groups=[];p.items.forEach((s,k)=>{const r=h('div','selr');r.innerHTML=`<span class="n">${k+1}.</span>`;const ln=h('div','sl');
   s.split(/\{\{(.+?)\}\}/).forEach((seg,j)=>{if(j%2===0){if(seg)ln.appendChild(h('span','tx',esc(seg)));return}
    const opts=seg.split('|');const g={opts,sel:null,done:false,bs:[],el:h('span','cg')};
-   shufIdx(opts.length).forEach(i=>{const b=btn('ch',esc(opts[i]),()=>{if(g.done)return;g.sel=i;g.bs.forEach(x=>x&&x.classList.toggle('sel',x===b));g.el.classList.add('picked');beep('tap');if(ex.single)mark(g)});g.bs[i]=b;g.el.appendChild(b)});
+   shufIdx(opts.length).forEach(i=>{const b=btn('ch',esc(opts[i]),()=>{if(g.done)return;g.sel=i;g.bs.forEach(x=>x&&x.classList.remove('wrong'));g.bs.forEach(x=>x&&x.classList.toggle('sel',x===b));g.el.classList.add('picked');beep('tap');if(ex.single){if(g.sel===0)mark(g);else{b.classList.add('wrong');beep('bad')}}});g.bs[i]=b;g.el.appendChild(b)});
    ln.appendChild(g.el);groups.push(g)});r.appendChild(ln);w.appendChild(r)})};
- const mark=g=>{if(g.done)return g.ok;g.done=true;g.ok=g.sel===0;g.bs.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(i===0)b.classList.add(g.sel==null?'miss':'ok');else if(i===g.sel)b.classList.add('bad');else b.classList.add('dim')});beep(g.ok?'ok':'bad');ex.touch();return g.ok};
- build();return {reset:build,check(){let ok=0;groups.forEach(g=>{if(mark(g))ok++});return [ok,groups.length]},count:()=>groups.length}};
+ const mark=g=>{if(g.done)return g.ok;g.done=true;g.ok=g.sel===0;g.bs.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel','wrong');if(i===0)b.classList.add(g.sel==null?'miss':'ok');else if(i===g.sel)b.classList.add('bad');else b.classList.add('dim')});beep(g.ok?'ok':'bad');ex.touch();return g.ok};
+ build();return {reset:build,check(){let ok=0;groups.forEach(g=>{if(mark(g))ok++});return [ok,groups.length]},count:()=>groups.length,started:()=>groups.some(g=>g.sel!=null),allOk:()=>groups.every(g=>g.done&&g.ok)}};
 
 /* 9 · speaking deck */
 R.deck=(p,host,ex)=>{const w=h('div','deck');let ord=[...p.items.keys()],i=0;
@@ -708,14 +722,14 @@ function buildPage(){const main=$('#main'),nav=$('#navn');
 function buildEx(E){const s=h('section','ex');s.id='ex'+E.no;
  const tags=E.tags.map(([c,t])=>`<span class="tag ${c}">${esc(t)}</span>`).join('');
  s.innerHTML=`<div class="exh"><h3><span class="no"><span>${E.no}</span></span>${esc(E.t)}</h3><div class="meta">${tags}</div></div>`;
- const ex={single:false,no:E.no,touch(){},done(){STATE[E.no]=true;navUpdate()}};const ctl=[];
- const parts=[];E.parts.forEach(p=>{const pw=h('div','part'+(p.fs?' fsp':''));pw.innerHTML=(p.pl?`<p class="pl">${p.pl==='★'?'★':p.pl+')'}</p>`:'')+(p.task?`<p class="task">${esc(p.task)}${p.bsp?`<span class="bsp">${esc(p.bsp)}</span>`:''}</p>`:'');s.appendChild(pw);parts.push(pw);const c=R[p.type](p,pw,ex);if(c)ctl.push(c)});
+ let cur=0;const ex={single:false,cur:0,no:E.no,touch(){},done(){STATE[E.no]=true;navUpdate()}};const ctl=[];
+ const parts=[];E.parts.forEach(p=>{const pw=h('div','part'+(p.fs?' fsp':''));pw.innerHTML=(p.pl?`<p class="pl">${p.pl==='★'?'★':p.pl+')'}</p>`:'')+(p.task?`<p class="task">${esc(p.task)}${p.bsp?`<span class="bsp">${esc(p.bsp)}</span>`:''}</p>`:'');s.appendChild(pw);parts.push(pw);const c=R[p.type](p,pw,ex);if(c){c.pi=parts.length-1;ctl.push(c)}});
  const chk=ctl.filter(c=>c.check);const checkable=chk.length>0;
  if(checkable)$('.meta',s).insertAdjacentHTML('beforeend','<span class="mode"><span>Prüfen:</span><button type="button" class="on" data-m="end">am Ende</button><button type="button" data-m="one">einzeln</button></span>');
  if(E.snd)$('.meta',s).insertAdjacentHTML('beforeend','<button class="tog sndt" type="button" aria-pressed="false">🔇 Ton aus</button>');
  if(E.steps){const bar=h('div','steps');bar.innerHTML='<span class="stl">Schritt:</span>';
-  let cur=0;const zb=btn('btn up','← Zurück',()=>go(cur-1)),wb=btn('btn nx','Weiter →',()=>go(cur+1));
-  const go=i=>{if(i<0||i>=parts.length)return;cur=i;parts.forEach((p,k)=>p.hidden=k!==i);$$('.opt',bar).forEach((b,k)=>b.classList.toggle('on',k===i));zb.disabled=i===0;wb.disabled=i===parts.length-1;wb.textContent=i<parts.length-1?'Weiter → '+(E.parts[i+1].pl||i+2)+')':'Weiter →'};
+  const zb=btn('btn up','← Zurück',()=>go(cur-1)),wb=btn('btn nx','Weiter →',()=>go(cur+1));
+  const go=i=>{if(i<0||i>=parts.length)return;cur=i;ex.cur=i;parts.forEach((p,k)=>p.hidden=k!==i);$$('.opt',bar).forEach((b,k)=>b.classList.toggle('on',k===i));zb.disabled=i===0;wb.disabled=i===parts.length-1;wb.textContent=i<parts.length-1?'Weiter → '+(E.parts[i+1].pl||i+2)+')':'Weiter →'};
   parts.forEach((p,k)=>{bar.appendChild(btn('opt',(E.parts[k].pl||k+1)+')',()=>go(k)));const pl=$('.pl',p);if(pl)pl.remove()});
   const sp=h('span','');sp.style.flex='1';bar.append(sp,zb,wb);s.insertBefore(bar,parts[0]);go(0)}
  const foot=h('div','foot');
@@ -723,13 +737,20 @@ function buildEx(E){const s=h('section','ex');s.id='ex'+E.no;
  else if(ctl.length)foot.innerHTML=`<button class="btn n rs" type="button">Nochmal</button>`;
  foot.insertAdjacentHTML('beforeend',`<button class="btn nx nxa" type="button">Nächste Aufgabe ↓</button><button class="btn up top" type="button">↑ nach oben</button><span class="res" aria-live="polite"></span>`);
  s.appendChild(foot);const res=$('.res',foot);
- let answered=0;const tot=()=>chk.reduce((a,c)=>a+c.count(),0);
  const finish=(ok,t)=>{res.innerHTML=`${ok} / ${t} Punkte <span class="st">${stars(ok/t)}</span>`;res.classList.toggle('ok',ok===t);$$('.after',s).forEach(x=>x.hidden=false);ex.done();if(ok===t&&typeof FEST!=='undefined')FEST.win($('.ck',foot)||res)};
- ex.touch=()=>{answered++;if(ex.single&&answered>=tot()){const ck=$('.ck',foot);if(ck&&!ck.disabled){ck.disabled=true;let ok=0,t=0;chk.forEach(c=>{const [a,b]=c.check();ok+=a;t+=b});finish(ok,t)}}};
+ /* Prüfen checks only the part(s) the pupils worked on (a, then b …); einzeln marks mistakes but never shows the answer */
+ let got=new Map();const lbl=c=>{const pl=E.parts[c.pi].pl;return pl?(pl==='★'?'★':pl+')'):''};
+ const showRes=()=>{let ok=0,t=0;got.forEach(([a,b])=>{ok+=a;t+=b});const all=got.size===chk.length;
+  if(all){$('.ck',foot).disabled=true;finish(ok,t);return}
+  res.innerHTML=[...got].map(([c,[a,b]])=>`${lbl(c)} ${a} / ${b}`).join(' · ')+' Punkte';res.classList.remove('ok')};
+ const runCheck=targets=>{let ok=0,t=0;targets.forEach(c=>{const r=c.check();got.set(c,r);ok+=r[0];t+=r[1]});beep(ok===t?'ok':'bad');showRes()};
+ ex.touch=()=>{if(!ex.single)return;chk.forEach(c=>{if(!got.has(c)&&c.allOk&&c.allOk())got.set(c,[c.count(),c.count()])});if(got.size)showRes()};
  if(checkable){const ck=$('.ck',foot);
-  ck.onclick=()=>{let ok=0,t=0;chk.forEach(c=>{const [a,b]=c.check();ok+=a;t+=b});ck.disabled=true;beep(ok===t?'ok':'bad');finish(ok,t)};
+  ck.onclick=()=>{const open=chk.filter(c=>!got.has(c));if(!open.length)return;
+   let tg=E.steps?open.filter(c=>c.pi===ex.cur):open.filter(c=>c.started&&c.started());
+   if(!tg.length)tg=E.steps?open.filter(c=>c.pi===ex.cur):[];if(!tg.length)tg=open;runCheck(tg)};
   $$('.mode button',s).forEach(b=>b.onclick=()=>{$$('.mode button',s).forEach(x=>x.classList.toggle('on',x===b));ex.single=b.dataset.m==='one';$('.rs',foot).click()})}
- const rs=$('.rs',foot);if(rs)rs.onclick=()=>{ctl.forEach(c=>c.reset());res.innerHTML='';res.classList.remove('ok');const ck=$('.ck',foot);if(ck)ck.disabled=false;answered=0;$$('.after',s).forEach(x=>x.hidden=true)};
+ const rs=$('.rs',foot);if(rs)rs.onclick=()=>{ctl.forEach(c=>c.reset());res.innerHTML='';res.classList.remove('ok');const ck=$('.ck',foot);if(ck)ck.disabled=false;got=new Map();$$('.after',s).forEach(x=>x.hidden=true)};
  $('.nxa',foot).onclick=()=>{const t=document.getElementById(E.no<EX.length?'ex'+(E.no+1):'kann');t.scrollIntoView({behavior:'smooth'});if(E.no<EX.length)setCur(E.no+1)};
  $('.top',foot).onclick=()=>scrollTo({top:0,behavior:'smooth'});
  return s}
