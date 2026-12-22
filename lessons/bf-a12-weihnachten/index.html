@@ -912,7 +912,7 @@ html{overflow-x:clip}
   </div>
   <div class="ex" id="w13" data-n="13">
     <div class="exh"><span class="num">13</span><h3>Der Schneemann ist krank</h3><div class="tools"><span class="src zu">✚ Zusatz</span></div></div>
-    <p class="task">Lies und mal die Bilder an.<span class="bsp">Beispiel: „Seine Nase ist orange.“ → Tipp auf Orange und dann auf die Nase.</span></p>
+    <p class="task">Lies und mal die Bilder aus.<span class="bsp">Beispiel: „Seine Nase ist orange.“ → Tipp auf Orange und dann auf die Nase.</span></p>
     <div class="pal" id="pal" role="group" aria-label="Farben"></div>
     <div class="mg" id="mg"></div>
     <p class="task">★ <b>Für Schnelle:</b> Erzähl die Geschichte.</p>
@@ -921,7 +921,7 @@ html{overflow-x:clip}
 </section>
 <section class="block" id="ha"><h2>Hausaufgabe</h2><div class="ha"><h3>Schreib an den Weihnachtsmann</h3>
   <p><b>Schreib 5 Sätze.</b></p>
-  <p><i>Muster: Lieber Weihnachtsmann! Ich heiße Olja. Ich sammle Sterne und bastle gern. Nächste Woche fahre ich mit dem Zug zu meiner Oma nach Lwiw. Ich möchte ein Skateboard. Wie geht es dir? Viele Grüße, deine Olja</i></p></div></section>
+  <p><i>Muster:<br>Lieber Weihnachtsmann!<br>Ich heiße Olja. Ich sammle Sterne und bastle gern. Nächste Woche fahre ich mit dem Zug zu meiner Oma nach Lwiw. Ich möchte ein Skateboard. Wie geht es dir?<br>Viele Grüße<br>Deine Olja</i></p></div></section>
 </main>
 </div>
 
@@ -1232,7 +1232,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('.deco[data-d=kid
 $('#fx').addEventListener('click',()=>{fxOn=!fxOn;document.body.classList.toggle('nofx',!fxOn);$('#fx').setAttribute('aria-pressed',fxOn);$('#fx').textContent=fxOn?'❄ Effekte an':'❄ Effekte aus';$$('.deco').forEach(d=>{fxIO.unobserve(d);clearInterval(d._t);d._v=false;d.classList.remove('run');if(fxOn)fxIO.observe(d)})});
 
 /* ---------- 13 Malgeschichte: Fläche antippen = ausmalen ---------- */
-const T13=['Der Schneemann hat Kopfschmerzen, deshalb kann er nicht tanzen. Seine Nase ist orange.','Nico und Kati fahren mit dem Bus zum Schneemann. Der Bus ist rot.','Sie haben ein Geschenk und Plätzchen. Das Geschenk ist blau.','Jetzt tut der Kopf nicht weh. Alle tanzen! Der Weihnachtsbaum ist grün, und der Stern ist gelb.'];
+const T13=['Der Schneemann hat Kopfschmerzen, deshalb kann er nicht tanzen. Seine Nase ist orange.','Nico und Kati fahren mit dem Bus zum Schneemann. Der Bus ist rot.','Sie haben ein Geschenk und Plätzchen. Das Geschenk ist blau.','Jetzt tut der Kopf nicht mehr weh. Alle tanzen! Der Weihnachtsbaum ist grün, und der Stern ist gelb.'];
 const F13=[['rot','#E5484D'],['orange','#FF9430'],['gelb','#FFD93B'],['grün','#4CB063'],['blau','#4C8DEB'],['lila','#A06BD6'],['rosa','#FFA6C1'],['braun','#A9714B'],['grau','#B9BDC4'],['schwarz','#55555C'],['weiß','#FFFFFF']];
 {let col=0,hist=[];const P=[];
 $('#pal').innerHTML=F13.map((f,i)=>`<button data-i="${i}" aria-pressed="${!i}" aria-label="${f[0]}"><i style="background:${f[1]}"></i><span>${f[0]}</span></button>`).join('');
