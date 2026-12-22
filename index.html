@@ -316,7 +316,7 @@ books.forEach(b=>{let n=0;lekt(b).forEach(u=>{
 })});
 // Додаткові матеріали (не до підручників; її рішення 22.12): окремий блок на сторінці #methoden, НЕ в каталозі розробок уроків
 const PROJ={id:'proj',title:'Авторський проєкт',level:'',classes:[]};
-const extras=[{t:'Lies! Читай німецькою',k:'Тренажер для читання',online:'projects/lies/',img:'projects/lies/cover.jpg',badge:'Lesen',links:[['online','Тренажер онлайн'],['pdfT','PDF для вчителя · методика']],d:'Онлайн-зошит: алфавіт, правила читання крок за кроком, скоромовки й перші тексти. Прогрес зберігається в браузері.',added:"2026-12-22"},
+const extras=[{t:'Lies! Читай німецькою',k:'Тренажер для читання',online:'projects/lies/',img:'projects/lies/cover.jpg',badge:'Lesen',links:[['online','Тренажер онлайн'],['pdfS','Зошит для друку (PDF)'],['pdfT','Методичний посібник для вчителя (PDF)']],pdfS:'projects/lies/lies-zoshyt.pdf',pdfT:'projects/lies/lies-posibnyk.pdf',d:'Онлайн-зошит: алфавіт, правила читання крок за кроком, скоромовки й перші тексти. Прогрес зберігається в браузері.',added:"2026-12-22"},
  {t:'Мовне портфоліо',k:'Europäisches Sprachenportfolio',online:'#portfolio',img:'portfolio/a12-cover.jpg',badge:'A1.1–A1.2',levels:['A1.1','A1.2'],d:'Мовне портфоліо для 4–5 класу: Meine Deutsch-Galaxie (A1.1) і Meine Deutschreise (A1.2).',added:"2026-12-21"}
 ].map((l,i)=>Object.assign({},l,{id:'proj|'+i,b:PROJ,topic:'Додаткові матеріали',lname:'Додаткові матеріали',type:'Додаткові матеріали'}));
 materials.forEach((m,i)=>m.order=i);
