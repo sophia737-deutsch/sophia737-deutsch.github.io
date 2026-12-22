@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stunde 1 · Reise nach Hamburg</title>
+<meta name="claude:search" content="Interaktive Deutschstunde Beste Freunde B1.1, Lektion 40, Stunde 1: neue Wörter Reise nach Hamburg (Wortschatz S. 43–44). Karteikarten, Wörter verbinden, das richtige Wort wählen, Koffer packen der die das, Postkarte aus Hamburg, Ticket-Anagramm, Erzähl von deiner Reise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--c:#1f6fa6;--cl:#dcecf6;
+--bg:#eaf5fd;--card:#FFFFFF;--ink:#14243a;--mut:#56667b;--line:#d3dfeb;
+--ok:#16804a;--okbg:#e3f5ea;--bad:#c81f3c;--badbg:#fde7eb;--hint:#946314;--hintbg:#FFF4D6;
+--kb:#A65319;--kbbg:#FFF0E0;--ab:#285EA8;--abbg:#E8F1FF;--zu:#347A53;--zubg:#E5F5EA;
+--dis:#F0F0F0;--disT:#777777;--r:12px;--nav:212px;--hd:Fredoka,'Segoe UI',Arial,sans-serif;--tx:Nunito,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{font-size:104.2%;scroll-behavior:smooth;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 var(--tx);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--hd);font-weight:600;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.45rem 1rem;border-radius:10px;border:2px solid var(--c);background:#fff;color:var(--c);font-weight:700;text-decoration:none;transition:transform .08s,box-shadow .15s,background .15s}
+.btn:hover{box-shadow:0 2px 8px rgba(20,36,58,.12)}
+.btn:active{transform:translateY(1px)}
+.btn.pr{background:var(--c);color:#fff}
+.btn.nx{background:var(--cl);border-color:var(--cl);color:var(--ink)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn[disabled]{background:var(--dis)!important;border-color:var(--dis)!important;color:var(--disT)!important;cursor:not-allowed;box-shadow:none}
+.seg{flex:0 1 auto;max-width:100%;flex-wrap:wrap;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.85rem;align-items:stretch}
+.seg span{padding:0 .55rem;display:flex;align-items:center;color:var(--mut);font-weight:600}
+.seg button{border:0;background:#fff;padding:.25rem .65rem;font-weight:700;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--c);color:#fff}
+.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.25rem .65rem;font-size:.85rem;font-weight:700;min-height:38px}
+.tog[aria-pressed=true]{border-color:var(--c);color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+
+/* ---------- header (Lektion colour) ---------- */
+.top{background:var(--c);color:#fff;position:relative;overflow:hidden}
+.top .wrap{max-width:1680px;margin:0 auto;padding:.7rem max(2vw,14px) 1rem;position:relative}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand .logo{height:58px;width:auto;background:#fff;border-radius:12px;padding:6px 12px;box-sizing:content-box}
+.units{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.units a,.units span{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 .55rem;border-radius:10px;font-weight:700;font-family:var(--hd);text-decoration:none;border:1px solid #fff;background:#fff;color:var(--ink)}
+.units a:hover{background:var(--cl)}
+.units .cur{background:#fff;color:var(--c);border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.units .lab{border:0;background:none;color:#fff;opacity:.9;font-family:var(--tx);font-weight:600;padding:0 .2rem;min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;margin-top:.8rem}
+.kick{margin:0;color:#fff;opacity:.92;font-weight:600;font-family:var(--hd);font-size:1rem;letter-spacing:.01em}
+.hero h1{margin:.15rem 0 .3rem;font-size:32.5px;color:#fff}
+.hero .sub{margin:0 0 .6rem;color:#fff;opacity:.88}
+.goal{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:0;padding:0;list-style:none}
+.goal li{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.2rem .8rem;font-weight:600;font-size:.9rem}
+.goal li b{color:#fff}
+.hero .vis{width:230px;height:150px;border-radius:var(--r);border:3px solid #fff;background:#f3f9fe;overflow:hidden}
+.hero .vis svg{width:100%;height:100%;display:block}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .vis{display:none}.hero h1{font-size:27px}.brand .logo{height:46px}}
+
+/* ---------- layout ---------- */
+.lay{display:grid;grid-template-columns:var(--nav) minmax(0,1fr);max-width:1680px;margin:0 auto}
+#nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1rem .6rem 1rem max(1vw,10px);border-right:1px solid var(--line);background:var(--bg)}
+#nav .nrow{display:flex;flex-direction:column;gap:.75rem}
+#snd{width:100%}
+.nb{display:block}
+.nb>a{display:block;font-family:var(--hd);font-weight:600;font-size:.9rem;text-decoration:none;color:var(--ink);margin-bottom:.3rem}
+.nb .nums{display:flex;flex-wrap:wrap;gap:.3rem}
+.nb .nums a{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:600;font-family:var(--hd);text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);position:relative}
+.nb .nums a.cur{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 0 0 3px var(--cl),0 0 0 5px var(--c)}
+.nb .nums a.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.nb .nums a.done::after{content:"✓";position:absolute;right:2px;top:-1px;font-size:.65rem}
+.nb .nums a.done.cur{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.nb>a.solo{margin:0}
+main{padding:1rem max(2vw,14px) 2rem;padding-right:max(4.5rem,2vw)}
+@media(max-width:900px){
+ .lay{grid-template-columns:1fr}
+ #nav{position:sticky;top:0;z-index:30;height:auto;overflow:visible;padding:0;border-right:0;border-bottom:1px solid var(--line);background:#fff;box-shadow:0 2px 6px rgba(20,36,58,.06)}
+ #nav .nrow{flex-direction:row;align-items:center;gap:.5rem;overflow-x:auto;padding:.35rem .6rem;scrollbar-width:none;white-space:nowrap}
+ #nav .nrow::-webkit-scrollbar{display:none}
+ #snd{width:auto;flex:none}
+ .nb{display:flex;align-items:center;gap:.3rem;flex:none;padding-left:.5rem;border-left:1px solid var(--line)}
+ .nb>a{margin:0;font-size:.8rem}
+ .nb .nums{flex-wrap:nowrap}
+ main{padding:.8rem 10px 2rem}
+ .ex{scroll-margin-top:70px}
+}
+
+/* ---------- blocks & exercises ---------- */
+.block>h2{font-size:1.25rem;margin:1.2rem 0 .6rem;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.ex{background:var(--card);border-radius:var(--r);box-shadow:0 2px 10px rgba(20,36,58,.07);padding:1rem 1.2rem 1.1rem;margin:0 0 1.2rem;scroll-margin-top:12px;border:1px solid var(--line)}
+.ex.cur{border-color:var(--c)}
+.exh{display:flex;align-items:center;gap:.5rem .7rem;flex-wrap:wrap}
+.num{width:2.4rem;height:2.4rem;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--hd);font-weight:600;font-size:1.15rem;flex:none}
+.exh h3{margin:0;font-size:22.5px;flex:1 1 14rem}
+.exh .tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-left:auto}
+.src{font-size:.8rem;font-weight:700;border-radius:8px;padding:.25rem .6rem;white-space:nowrap}
+.src.kb{color:var(--kb);background:var(--kbbg)}.src.ab{color:var(--ab);background:var(--abbg)}.src.zu{color:var(--zu);background:var(--zubg)}
+@media(max-width:700px){.exh h3{flex-basis:calc(100% - 3.5rem);font-size:19.5px}.exh .tools{margin-left:0;width:100%}}
+.task{margin:.5rem 0 .8rem;font-weight:600}
+.task .bsp{display:block;font-weight:500;color:var(--mut);font-size:.92rem}
+.ctl{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.ctl .nx{margin-left:auto}
+.ctl .btn{flex:none}
+.fb{display:none;margin-top:.8rem;padding:.6rem .9rem;border-radius:10px;background:var(--cl);font-weight:700}
+.fb.on{display:block}
+.fb .st{color:#C08A1E;letter-spacing:.1em;font-size:1.2rem;margin:0 .4rem}
+.fb .rest{color:var(--c)}
+.say{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;min-width:36px;min-height:36px;font-size:.95rem;vertical-align:middle}
+.snd-on .say{display:inline-block}
+.mk{font-weight:800;margin-left:.35rem}
+.mk.y{color:var(--ok)}.mk.n{color:var(--bad)}
+.fix{color:var(--ok);font-weight:800;margin-left:.35rem;background:var(--okbg);border-radius:6px;padding:0 .3rem}
+.ex:not(.sol) .fix{display:none}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ok)}
+.bad{border-color:var(--bad)!important;background:var(--badbg)!important;color:var(--bad)}
+.opt.bad,.slot.bad .chip,.bsk .chip.bad>.w,.tk.bad .ans .tile,.lf.bad>span{text-decoration:line-through}
+/* Lösungen: dashed green = right answer that the pupil did not give */
+.ex.sol .fix,.lsk{display:inline-block;border:2px dashed var(--ok);border-radius:8px;background:#fff;color:var(--ok);font-weight:800;padding:.05rem .5rem;line-height:1.5}
+.ex.sol .fix.dup{display:none}
+.ex.sol .lsg{border:2px dashed var(--ok)!important;background:#fff;color:var(--ok)}
+.fb .lsk{margin-left:.3rem}
+.slot.ok,.slot.bad{border-style:solid}
+
+/* chips & slots */
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.6rem;border:2px dashed var(--line);border-radius:var(--r);background:#f7fbfe;margin-bottom:.9rem}
+.chip{display:inline-flex;align-items:center;background:#fff;border:1px solid #b9cadb;border-radius:10px;padding:.2rem .75rem;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;min-height:44px}
+.chip:hover{border-color:var(--c)}
+.chip.sel{background:var(--cl);border:2px solid var(--c)}
+.chip.used{text-decoration:line-through;color:#9fb0c2;background:#f2f6fa;border-style:dashed;cursor:default;pointer-events:none}
+.dragghost{position:fixed;z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:6.5rem;min-height:44px;border:2px dashed #aebfd1;border-radius:10px;padding:0 .2rem;vertical-align:middle;cursor:pointer;background:#fff}
+.slot.over{border-color:var(--c);background:var(--cl)}
+.slot .chip{border:0;background:none;min-height:0;padding:.1rem .4rem;cursor:pointer;touch-action:auto}
+.opt{border:1px solid #b9cadb;background:#fff;border-radius:10px;padding:.2rem .8rem;font-weight:700;min-height:44px;margin:.15rem}
+.opt:hover{border-color:var(--c)}
+.opt[aria-pressed=true]{background:var(--cl);border:2px solid var(--c)}
+.rows{display:grid;gap:.5rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .35rem;line-height:1.5}
+.row .n{font-weight:800;color:var(--c);min-width:1.7rem;font-family:var(--hd)}
+.c2{display:grid;grid-template-columns:1fr;gap:.35rem 1.4rem}
+@media(min-width:1000px){.c2{grid-template-columns:1fr 1fr}}
+.c2 .row{border-bottom:1px solid var(--line);padding:.15rem 0}
+.sub3{font-family:var(--hd);font-size:1.1rem;margin:0 0 .4rem;color:var(--c)}
+.dtop{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
+
+.q4{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .5rem;padding-left:2.05rem!important;position:relative}
+.q4 .n{position:absolute;left:0;top:.35rem}
+.q4 .qs{margin:0;line-height:1.45;flex:0 1 auto}
+.q4 .qo{flex:0 0 auto;max-width:100%}
+.q4 .gp{display:inline-block;min-width:4.5rem;border-bottom:2px solid var(--c);color:var(--c);font-weight:800;text-align:center;padding:0 .2rem}
+.q4 .qo{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .2rem}
+.q4 .qo .opt{margin:0}
+/* Ü1 flip cards */
+.card{max-width:40rem;margin:0 auto;perspective:1200px;cursor:pointer}
+.cin{position:relative;min-height:min(17rem,46vh);transition:transform .5s;transform-style:preserve-3d}
+.card.flip .cin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border:2px solid var(--line);border-radius:18px;display:grid;place-items:center;text-align:center;padding:1rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;font-family:var(--hd);font-size:clamp(1.7rem,4.4vw,2.6rem);font-weight:600;overflow:hidden;line-height:1.2}
+.face.b{transform:rotateY(180deg);background:var(--cl);border-color:var(--c)}
+.face>div{max-width:100%;overflow-wrap:break-word}
+.face small{display:block;font-family:var(--tx);font-size:1rem;color:var(--mut);font-weight:600;margin-top:.4rem;line-height:1.4}
+.face .lang{position:absolute;left:.8rem;top:.5rem;font:700 .72rem var(--tx);letter-spacing:.08em;color:var(--mut)}
+.face .note{display:inline-block;margin-top:.4rem;font:700 .9rem var(--tx);color:var(--hint);background:var(--hintbg);border-radius:8px;padding:.1rem .5rem}
+.cnav{display:flex;justify-content:center;gap:.5rem;align-items:center;margin-top:.8rem;flex-wrap:wrap}
+.cnav .btn{white-space:nowrap}
+.cnt{font-weight:700;color:var(--mut);min-width:4rem;text-align:center}
+.tip{text-align:center;min-height:1.6em;font-size:1.05rem;margin:.6rem 0 0;color:var(--ink)}
+.kcnt{text-align:center;margin:.5rem 0 0;font-weight:700;color:var(--mut)}
+.a-der{color:#2E6DB4}.a-die{color:#C0392B}.a-das{color:#1E7D4F}
+
+/* Ü2, Ü3 arrows */
+.mgrid{display:grid;grid-template-columns:1fr;gap:1rem 2.2rem}
+@media(min-width:1250px){.mgrid{grid-template-columns:1fr 1fr}}
+.ar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(34px,4vw,64px);touch-action:pan-y}
+.arsv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.al{display:grid;gap:.4rem;align-content:start}
+.lf,.rt{border:1px solid #b9cadb;background:#fff;border-radius:10px;min-height:44px;padding:.25rem .7rem;font-weight:700;text-align:left;line-height:1.3;overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.lf{display:flex;gap:.5rem;align-items:center;touch-action:none}
+.lf:hover,.rt:hover{border-color:var(--c)}.lf.sel{background:var(--cl);border:2px solid var(--c)}
+.lf .mk{margin-left:auto}
+@media(max-width:700px){.lf>span,.rt{overflow-wrap:anywhere}.lf{flex-wrap:wrap;gap:0 .3rem}.lf,.rt{font-size:.88rem;padding:.25rem .4rem}.ar{gap:30px}.al{gap:.35rem}}
+
+/* Ü5 baskets */
+.bsks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.bsk{border:2px dashed #aebfd1;border-radius:var(--r);min-height:9rem;padding:.5rem;cursor:pointer;background:#fff;display:flex;flex-direction:column;gap:.35rem;align-items:stretch;min-width:0}
+.bsk h4{margin:0;text-align:center;font-size:1.25rem}
+.bsk.over{border-color:var(--c);background:var(--cl)}
+.bsk .bin{display:flex;flex-wrap:wrap;gap:.35rem;align-content:flex-start}
+.bsk .chip{cursor:pointer;touch-action:auto;flex-wrap:wrap;line-height:1.3;white-space:normal;min-width:0;overflow-wrap:anywhere;gap:0 .2rem}
+#u5k .chip.used{display:none}#u5k .mk{display:none}#u5k{min-height:62px}
+@media(max-width:700px){.bsks{gap:.3rem}.bsk{min-height:5.5rem;padding:.25rem}.bsk h4{font-size:1rem}.bsk .chip{font-size:.8rem;padding:.15rem .35rem;min-height:36px}#u5k .chip{font-size:.85rem;min-height:36px;padding:.05rem .45rem}}
+
+/* Ü6 postcard */
+.pk{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:1.2rem;border:2px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;background:#fffdf8}
+.pk .txt{line-height:2.7;font-size:1.05rem;margin:0}
+.pk .stp{border-left:2px dashed var(--line);padding-left:1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;color:var(--mut);font-weight:700;font-size:.9rem;text-align:center}
+.pk .stp svg{width:100px;height:auto}
+@media(max-width:800px){.pk{grid-template-columns:1fr}.pk .stp{display:none}.pk .txt{line-height:2.5}}
+
+/* Ü7 tickets */
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:.6rem}
+.tk{border:1px solid var(--line);border-radius:12px;padding:.45rem .7rem .55rem;background:#fff;border-left:6px solid var(--c)}
+.tk.ok,.tk.bad{color:inherit}
+.tk .h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.tk .uk{font-weight:700}.tk .uk b{font-family:var(--hd);color:var(--c);margin-right:.2rem}
+.tk .ln{font:600 .8rem var(--hd);color:var(--mut);letter-spacing:.03em;white-space:nowrap}
+.tk .ans{min-height:44px;border-bottom:2px solid #aebfd1;display:flex;flex-wrap:wrap;gap:.25rem;padding:.2rem 0;margin-bottom:.35rem}
+.tk.ok .ans{border-color:var(--ok)}.tk.bad .ans{border-color:var(--bad)}
+.tk .pool{display:flex;flex-wrap:wrap;gap:.25rem;min-height:38px}
+.tile{border:1px solid #b9cadb;background:#fff;border-radius:10px;padding:.1rem .4rem;font-weight:800;min-height:44px;min-width:2.3rem;font-family:var(--hd);font-size:1.05rem}
+.tile:hover{border-color:var(--c)}
+.tk .fix{display:none;margin:.3rem 0 0}
+.ex.sol .tk.bad .fix{display:inline-block}.ex.sol .tk:not(.bad) .fix{display:none}
+
+/* Ü8 */
+.words{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .8rem}
+.wd{border:2px solid var(--c);background:#fff;border-radius:10px;padding:.3rem .9rem;font-weight:700;min-height:44px;font-size:1.1rem}
+.wd.done{background:var(--okbg);border-color:var(--ok);color:var(--ok);text-decoration:line-through}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:.5rem;margin:0;padding:0;list-style:none}
+.help li{background:#f7fbfe;border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem}
+
+/* Hausaufgabe */
+.ha{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:0 0 1.2rem;padding:1rem 1.2rem}
+.ha h3{margin:0 0 .4rem;font-size:22.5px;color:var(--c)}
+.ha p{margin:.3rem 0}
+
+/* footer */
+.foot{border-top:6px solid var(--c);background:#fff;margin-top:1rem}
+.foot .wrap{max-width:1680px;margin:0 auto;padding:1rem max(2vw,14px) 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.foot .cp{color:var(--mut);font-weight:600}
+
+/* tools */
+#tb{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+#tbb{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:1.35rem;box-shadow:0 2px 8px rgba(20,36,58,.14)}
+#tbb[aria-expanded=true]{border-color:var(--c)}
+#tp{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 4px 18px rgba(20,36,58,.16);width:13.8rem}
+#tp.on{display:block}
+#tp .r{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.45rem}
+#tp button{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 .5rem;font-weight:700;font-size:.85rem}
+#tp button[aria-pressed=true]{border:2px solid var(--c);background:var(--cl)}
+#tp .cl{width:34px;min-height:34px!important;border-radius:50%;padding:0}
+#tp h4{margin:.1rem 0 .3rem;font-size:.75rem;color:var(--mut);font-family:var(--tx)}
+@media(max-width:900px){#tb{top:auto;bottom:70px;transform:none}#tbb{width:44px;height:44px}}
+#cv{position:fixed;inset:0;z-index:35;pointer-events:none;touch-action:none}
+#cv.act{pointer-events:auto}
+#up{position:fixed;right:10px;bottom:14px;z-index:40;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:1.2rem;font-weight:800;box-shadow:0 2px 8px rgba(20,36,58,.14)}
+
+/* presentation / fullscreen mode */
+.fsb{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:38px;padding:.25rem .65rem;font-size:.85rem;font-weight:700}
+.fsb:hover{border-color:var(--c);color:var(--c)}
+#pbar{display:none}
+body.pres .top,body.pres #nav,body.pres .foot,body.pres .block>h2,body.pres #up,body.pres .ex .ctl .nx{display:none!important}
+body.pres .lay{grid-template-columns:1fr;max-width:none}
+body.pres main{padding:1rem 4.5rem 5.5rem 1.2rem}
+body.pres .ex{display:none;margin:0}
+body.pres .ex.pcur{display:block;min-height:calc(100vh - 6.5rem)}
+body.pres .block{display:none}
+body.pres .block.pcur{display:block}
+body.pres .fsb{display:none}
+body.pres #pbar{display:flex;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:45;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.4rem .5rem;box-shadow:0 4px 18px rgba(20,36,58,.16)}
+#pbar .cnt{min-width:5rem}
+@media(max-width:700px){body.pres main{padding:.6rem .6rem 5.5rem}#pbar .lbl{display:none}}
+
+/* fit to screen */
+@media(max-height:820px){.ex{padding:.75rem 1rem .85rem}.task{margin:.35rem 0 .55rem}.ctl{margin-top:.7rem}.cin{min-height:min(15rem,38vh)}}
+@media(max-width:700px){
+ .exh .seg span{display:none}
+ .fsb .fl{display:none}
+ .task .bsp{font-size:.85rem}
+ .ex{padding:.7rem .75rem .8rem}
+ .cin{min-height:min(13rem,34vh)}
+ .face{font-size:clamp(1.4rem,7vw,2rem);padding:.6rem}
+ .bank{padding:.4rem;gap:.3rem;margin-bottom:.6rem}
+ .chip{padding:.15rem .55rem}
+ .ctl{margin-top:.6rem}
+ .exh .tools{gap:.25rem}.exh .tools .src,.exh .tools .tog,.exh .tools .fsb,.exh .tools .seg button{padding-left:.42rem;padding-right:.42rem}
+}
+@media(max-width:900px){.ctl .nx{margin-right:46px}}
+
+/* sizes (standard 22.12): menu, titles */
+#nav .nb>a{font-size:13.5px;margin-bottom:.2rem}
+#nav .nb .nums a{font-size:15px}
+#nav #snd{font-size:12.5px;min-height:34px;padding:.15rem .5rem}
+@media(min-width:901px){
+ :root{--nav:178px}
+ #nav{padding:.8rem .5rem .8rem 12px}#nav .nrow{gap:.6rem}
+ #nav .nb .nums{gap:5px}#nav .nb .nums a{width:33px;height:33px;border-radius:8px}
+ #nav .nb .nums a.cur{box-shadow:0 0 0 2px var(--cl),0 0 0 3.5px var(--c)}
+}
+@media(max-width:900px){#nav .nb>a{margin:0;font-size:12px}#nav .nb .nums a{width:36px;height:36px;font-size:14px}}
+@media(min-width:901px) and (pointer:fine){.pk .txt{line-height:2.45}.ex .btn,.opt,.slot,.chip,.tile,.lf,.rt,.wd,.tk .ans{min-height:38px}}
+
+/* frames: a frame always grows with its words, nothing leaves it */
+.slot,.chip,.tile,.opt,.fix,.lf,.rt{max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.slot{height:auto}
+.slot .chip{white-space:normal;line-height:1.35;min-height:0;text-align:center}
+.bank .chip{white-space:normal;line-height:1.3}
+/* sticky word banks */
+#u5k,#u6k{position:sticky;top:var(--nt,0);z-index:6;box-shadow:0 6px 10px -8px rgba(20,36,58,.35)}
+body.pres #u5k,body.pres #u6k{top:0}
+@media(max-width:900px){.ex{scroll-margin-top:70px}}
+[hidden]{display:none!important}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/dcl-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <div class="brand">
+    <img class="logo" src="assets/logo-dcl.png" alt="Deutsch Creator Lab by Sofiia Baranivska" width="2172" height="724">
+    <nav class="units" aria-label="Unterricht">
+      <span class="lab">Lektion 40 · Unterricht</span>
+      <span class="cur" aria-current="page">1</span>
+      <a target="_self" href="../bf-b11-l40-2/">2</a><a target="_self" href="../bf-b11-l40-3/">3</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="kick">Stunde 1 · Lektion 40 · AB S. 43–44</p>
+      <h1>Reise nach Hamburg</h1>
+      <p class="sub">Beste Freunde B1.1 · Neue Wörter</p>
+      <ul class="goal">
+        <li><b>Ich kann</b> neue Wörter zum Thema Reise verstehen.</li>
+        <li><b>Ich kann</b> der, die oder das richtig wählen.</li>
+      </ul>
+    </div>
+    <div class="vis" aria-hidden="true"><svg viewBox="0 0 230 150"><rect width="230" height="150" fill="#f3f9fe"/><circle cx="185" cy="34" r="16" fill="#ffd77a"/><g fill="#9fb9d1"><rect x="18" y="52" width="8" height="58"/><path d="M8 52h70v6H8z"/><path d="M70 58v20" stroke="#9fb9d1" stroke-width="2.5"/><rect x="62" y="78" width="16" height="10" rx="2"/></g><path d="M40 98h150l-14 22H54z" fill="#d7263d"/><rect x="70" y="80" width="84" height="18" rx="3" fill="#fff" stroke="#13355a" stroke-width="2"/><g fill="#2a7fb8"><circle cx="86" cy="89" r="3"/><circle cx="100" cy="89" r="3"/><circle cx="114" cy="89" r="3"/><circle cx="128" cy="89" r="3"/><circle cx="142" cy="89" r="3"/></g><rect x="100" y="62" width="12" height="18" fill="#13355a"/><rect x="118" y="66" width="10" height="14" fill="#13355a"/><path d="M0 118q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0V150H0z" fill="#4c8fc4"/><path d="M0 132q14-7 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0V150H0z" fill="#2a7fb8"/></svg></div>
+  </div>
+</div></header>
+
+<div class="lay">
+<aside id="nav" aria-label="Aufgaben"><div class="nrow">
+  <button class="tog" id="snd" aria-pressed="false" title="Ton für die ganze Stunde">🔇 Ton aus</button>
+  <div class="nb"><a href="#b1">Wortschatz</a><div class="nums"><a href="#u1" data-n="1">1</a></div></div><div class="nb"><a href="#b2">Üben</a><div class="nums"><a href="#u2" data-n="2">2</a><a href="#u3" data-n="3">3</a><a href="#u4" data-n="4">4</a></div></div><div class="nb"><a href="#b3">Festigen</a><div class="nums"><a href="#u5" data-n="5">5</a><a href="#u6" data-n="6">6</a><a href="#u7" data-n="7">7</a></div></div><div class="nb"><a href="#b4">Sprechen</a><div class="nums"><a href="#u8" data-n="8">8</a></div></div><div class="nb"><a class="solo" href="#ha">Hausaufgabe</a></div>
+</div></aside>
+<main>
+<section class="block" id="b1">
+  <h2>Wortschatz</h2>
+  <div class="ex" id="u1" data-n="1" data-snd>
+    <div class="exh"><span class="num">1</span><h3>Karteikarten: Reise nach Hamburg</h3><div class="tools"><span class="src ab">AB S. 43–44</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Klick auf die Karte und dreh sie um. Kennst du das Wort?<span class="bsp">Beispiel: der Hafen → порт, гавань</span></p>
+    <div class="dtop"><div class="seg" role="group" aria-label="Richtung"><button id="wDe" aria-pressed="true">Deutsch → Українська</button><button id="wUk" aria-pressed="false">Українська → Deutsch</button></div><button class="btn ghost" id="wMix">Mischen</button><button class="tog" id="wOnly" aria-pressed="false">Nur „Noch üben“</button></div>
+    <div class="card" id="wcard" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="cin"><div class="face a" id="wfa"></div><div class="face b" id="wfb"></div></div></div>
+    <p id="wTip" class="tip"></p>
+    <div class="cnav"><button class="btn ghost" id="wPrev">← Zurück</button><button class="btn ghost" id="wTipB">Tipp</button><button class="say" id="wSay" data-t="" aria-label="Vorlesen">🔊</button><span class="cnt" id="wCnt"></span><button class="btn ghost" id="wLearn">↻ Noch üben</button><button class="btn ghost" id="wKnow">✓ Kann ich</button><button class="btn pr" id="wNext">Weiter →</button></div>
+    <p class="kcnt" id="wK"></p>
+    <div class="ctl"><button class="btn nx">Nächste Aufgabe ↓</button></div>
+  </div>
+</section>
+<section class="block" id="b2">
+  <h2>Üben</h2>
+  <div class="ex" id="u2" data-n="2" data-snd data-chk>
+    <div class="exh"><span class="num">2</span><h3>Verbinde: Wörter von Seite 43</h3><div class="tools"><span class="src zu">✚ Zusatz</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Verbinde das Wort mit der Übersetzung. Tippe links und dann rechts oder zieh einen Pfeil.<span class="bsp">Beispiel: der Hafen → порт, гавань</span></p>
+    <div class="mgrid" id="u2b"></div>
+  </div>
+  <div class="ex" id="u3" data-n="3" data-snd data-chk>
+    <div class="exh"><span class="num">3</span><h3>Verbinde: Wörter von Seite 44</h3><div class="tools"><span class="src zu">✚ Zusatz</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Verbinde das Wort mit der Übersetzung. Tippe links und dann rechts oder zieh einen Pfeil.<span class="bsp">Beispiel: selten → рідко</span></p>
+    <div class="mgrid" id="u3b"></div>
+  </div>
+  <div class="ex" id="u4" data-n="4" data-chk>
+    <div class="exh"><span class="num">4</span><h3>Wähle das richtige Wort</h3><div class="tools"><span class="src zu">✚ Zusatz</span></div></div>
+    <p class="task">Welches Wort passt? Wähle.<span class="bsp">Beispiel: Hamburg <b>liegt</b> an der Nordsee.</span></p>
+    <div class="rows c2" id="u4b"></div>
+  </div>
+</section>
+<section class="block" id="b3">
+  <h2>Festigen</h2>
+  <div class="ex" id="u5" data-n="5" data-chk>
+    <div class="exh"><span class="num">5</span><h3>Koffer packen: der, die oder das?</h3><div class="tools"><span class="src zu">✚ Zusatz</span></div></div>
+    <p class="task">Pack die Wörter in den richtigen Koffer. Tippe auf das Wort und dann auf den Koffer oder zieh es.<span class="bsp">Beispiel: Hafen → der</span></p>
+    <div class="bank" id="u5k"></div>
+    <div class="bsks" id="u5b"></div>
+  </div>
+  <div class="ex" id="u6" data-n="6" data-chk>
+    <div class="exh"><span class="num">6</span><h3>Postkarte aus Hamburg</h3><div class="tools"><span class="src zu">✚ Zusatz</span></div></div>
+    <p class="task">Ergänze die Postkarte. Zwei Wörter passen nicht.<span class="bsp">Beispiel: Das Wetter ist <b>wunderschön</b>!</span></p>
+    <div class="bank" id="u6k"></div>
+    <div class="pk"><p class="txt" id="u6b"></p><div class="stp" aria-hidden="true"><svg viewBox="0 0 100 120"><rect x="4" y="4" width="92" height="112" rx="6" fill="#fff" stroke="#2a7fb8" stroke-width="3" stroke-dasharray="6 4"/><path d="M14 92h72l-8 12H22z" fill="#d7263d"/><rect x="30" y="78" width="40" height="14" rx="2" fill="#13355a"/><path d="M8 104q10-6 21 0t21 0 21 0 21 0V112H8z" fill="#4c8fc4"/><circle cx="74" cy="28" r="10" fill="#ffd77a"/><text x="50" y="60" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" fill="#13355a">HAMBURG</text></svg><span>An Lena<br>Musterstraße 5<br>Kyjiw</span></div></div>
+  </div>
+  <div class="ex" id="u7" data-n="7" data-chk>
+    <div class="exh"><span class="num">7</span><h3>Ticket-Anagramm</h3><div class="tools"><span class="src zu">✚ Zusatz</span></div></div>
+    <p class="task">Bring die Buchstaben in die richtige Reihenfolge. Tippe auf die Buchstaben.<span class="bsp">Beispiel: N F H A E → HAFEN</span></p>
+    <div class="tks" id="u7b"></div>
+  </div>
+</section>
+<section class="block" id="b4">
+  <h2>Sprechen</h2>
+  <div class="ex" id="u8" data-n="8">
+    <div class="exh"><span class="num">8</span><h3>Erzähl von deiner Reise</h3><div class="tools"><span class="src zu">✚ Zusatz</span></div></div>
+    <p class="task">Erzähl von deiner Reise. Benutze die Wörter. Tippe auf ein Wort, wenn du es benutzt hast.<span class="bsp">Beispiel: Wir haben den <b>Hafen</b> besichtigt. Die Hafenrundfahrt war <b>wunderschön</b>.</span></p>
+    <div class="words" id="u8b"></div>
+    <ul class="help"><li>Letzten Sommer war ich in …</li><li>Wir haben … besichtigt.</li><li>Am Abend haben wir …</li><li>Ich war begeistert von …</li><li>Bevor wir nach Hause gefahren sind, …</li><li>Schließlich …</li></ul>
+    <div class="ctl"><button class="btn ghost" id="u8n">🎲 Neue Wörter</button><button class="btn nx up2">↑ nach oben</button></div>
+  </div>
+</section>
+
+<section class="block" id="ha"><h2>Hausaufgabe</h2><div class="ha"><h3>Lerne die Wörter</h3>
+  <p><b>Lerne die Wörter von AB S. 43 mit Artikel und Plural.</b></p>
+  <p>In der nächsten Stunde spielen wir mit diesen Wörtern Memory.</p></div></section>
+</main>
+</div>
+
+<footer class="foot"><div class="wrap">
+  <span class="cp">© Sofiia Baranivska | Deutsch Creator Lab</span>
+  <a target="_self" class="btn" href="../bf-b11-l40-2/">Unterricht 2 →</a>
+</div></footer>
+
+<canvas id="cv"></canvas>
+<div id="tb">
+  <button id="tbb" aria-label="Werkzeuge" aria-expanded="false" title="Werkzeuge">🛠</button>
+  <div id="tp">
+    <h4>Größe</h4>
+    <div class="r"><button id="zM">A−</button><button id="z0">100%</button><button id="zP">A+</button></div>
+    <h4>Werkzeug</h4>
+    <div class="r"><button data-tool="point" aria-pressed="true">👆 Zeigen</button><button data-tool="pen" aria-pressed="false">✏️ Stift</button><button data-tool="mark" aria-pressed="false">🖍 Marker</button><button data-tool="erase" aria-pressed="false">🧽 Gummi</button></div>
+    <div class="r" id="cols"></div>
+    <div class="r"><button id="dUndo">↶ Rückgängig</button><button id="dClr">Alles löschen</button></div>
+  </div>
+</div>
+<button id="up" aria-label="Nach oben" title="nach oben">↑</button>
+<div id="pbar" role="toolbar" aria-label="Präsentation"><button class="btn ghost" id="pPrev">← <span class="lbl">Aufgabe</span></button><span class="cnt" id="pCnt"></span><button class="btn pr" id="pNext"><span class="lbl">Aufgabe</span> →</button><button class="btn ghost" id="pX" title="Vollbild beenden (Esc)">✕ <span class="lbl">Beenden</span></button></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mixT=a=>{if(new Set(a).size<2)return[...a];let s;do s=shuf(a);while(s.join()===a.join());return s};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- words AB S. 43–44: article, word, plural/forms, Ukrainian, example, note ---------- */
+const W=[
+['die','Nordsee','(nur Sg.)','Північне море','Hamburg liegt nicht weit von der Nordsee.'],
+['die','Ostsee','(nur Sg.)','Балтійське море','Rostock liegt an der Ostsee.'],
+['der','See','-n','озеро','der See = ein See, z. B. der Bodensee','der See = озеро · die See = море'],
+['die','See','(nur Sg.)','море','die See = ein Meer, z. B. die Nordsee','der See = озеро · die See = море'],
+['','liegen an/in + Dativ','','бути розташованим біля / в','Hamburg liegt an der Nordsee.'],
+['die','Mitte','-n','середина, центр','Luzern liegt in der Mitte der Schweiz.'],
+['das','Kostüm','-e','(карнавальний) костюм','Im Musical trägt der Schauspieler ein Löwenkostüm.'],
+['das','Gebäude','-','будівля','Die Hamburger Elbphilharmonie ist ein modernes Gebäude.'],
+['die','Maschine','-n','машина, апарат','Wir brauchen eine neue Kaffeemaschine. Unsere alte ist leider kaputt.'],
+['der','Motor','-en','двигун, мотор','Dieses Sportauto fährt 310 km/h. Es hat einen sehr starken Motor.'],
+['der','Hafen','¨','порт, гавань','Kennst du den Hamburger Hafen? – Ja, der ist toll!'],
+['die','Rundfahrt','-en','екскурсійна поїздка (по колу)','Die Hafenrundfahrt dauert eine Stunde.'],
+['die','Hafenrundfahrt','-en','екскурсія портом (на кораблику)','Hafen + Rundfahrt = die Hafenrundfahrt'],
+['','besichtigen','','оглядати (пам’ятки)','In Hamburg haben wir viele Sehenswürdigkeiten besichtigt.'],
+['','genießen','du genießt, er genoss, hat genossen','насолоджуватися','Bei diesem tollen Wetter haben wir die Hafenrundfahrt richtig genossen.'],
+['das','Musical','-s','мюзикл','Am Abend sehen wir ein Musical.'],
+['der','Rekord','-e','рекорд','Miroslav Klose schoss bei Weltmeisterschaften 16 Tore. Das ist der aktuelle Weltrekord.'],
+['der','Zuschauer','-','глядач','Das Fußballstadion hat Platz für 75.000 Zuschauer.'],
+['die','Zuschauerin','-nen','глядачка','Die Zuschauerin ist begeistert.'],
+['','begeistert sein von + Dativ','','бути в захваті від','Die Zuschauer sind begeistert von dem Film.'],
+['die','Kraft','¨-e','сила','Ich muss eine Pause machen. Ich habe keine Kraft mehr.'],
+['der','Wagen','-','автомобіль','Der neue Wagen meines Vaters hat einen Elektromotor.'],
+['','funktionieren','','працювати, функціонувати (про техніку)','Mein Smartphone ist kaputt. Es funktioniert nicht mehr.'],
+['','insgesamt','','загалом, усього','In meiner Klasse sind wir 14 Jungen und 12 Mädchen. Also insgesamt 26 Schüler.'],
+['der','Mitarbeiter','-','співробітник','Wie groß ist die Firma? – Nicht sehr groß. Sie hat nur 25 Mitarbeiter.'],
+['die','Mitarbeiterin','-nen','співробітниця','Die Mitarbeiterin im Hafen ist sehr nett.'],
+['','selten','','рідко','immer → oft → selten → nie'],
+['der','Gruß','¨-e','привіт, вітання','Liebe Grüße, deine Carla'],
+['','rauchen','','палити (курити)','Hier darf man nicht rauchen.'],
+['das','WC','-s','туалет','Entschuldigung, wo ist das WC?'],
+['','arbeitslos','','безробітний','arbeitslos = ohne Arbeit'],
+['das','Jahrhundert','-e','століття','Die Sankt-Michaelis-Kirche in Hamburg ist aus dem 17. Jahrhundert.'],
+['','beweisen','er bewies, hat bewiesen','доводити','Mädchen können nicht Fußball spielen. – Quatsch! Ich werde dir das Gegenteil beweisen.'],
+['','bevor','','перед тим як','Bevor ich abends ins Bett gehe, putze ich meine Zähne.'],
+['','steigen','er stieg, ist gestiegen','сідати (на велосипед), підніматися','Er steigt auf sein Fahrrad und fährt weg.'],
+['','wunderschön','','дуже гарний, чудовий','wunderschön = besonders schön'],
+['','bewundern','','захоплюватися','Sebastian ist sehr stark. Ich bewundere seine Kraft.'],
+['','schätzen','','оцінювати приблизно, гадати','Wie viele Personen passen auf dieses Schiff? – Ich schätze ca. 3000.'],
+['','schließlich','','зрештою, врешті-решт','Meine Eltern waren zuerst dagegen, aber schließlich durfte ich doch auf die Party gehen.'],
+['','sich unterhalten','er unterhält sich, unterhielt sich, hat sich unterhalten','розмовляти','Im Hafen haben wir uns mit einem echten Schiffskapitän unterhalten.'],
+['','gleichzeitig','','одночасно','Kannst du gleichzeitig lesen und Musik hören? – Klar, kein Problem.'],
+['die','Sehenswürdigkeit','-en','пам’ятка (визначне місце)','In Hamburg gibt es viele Sehenswürdigkeiten.'],
+['das','Gegenteil','-e','протилежність','Ich werde dir das Gegenteil beweisen.']
+];
+const art=w=>w[0]?`<span class="a-${w[0]}">${w[0]}</span> `:'';
+const sayT=w=>(w[0]?w[0]+' ':'')+w[1].replace(/\s*\+.*$/,'');
+
+/* ---------- sound ---------- */
+let gSnd=false,deVoice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();deVoice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('de'))||null}catch(e){}};
+try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;if(deVoice)u.voice=deVoice;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+let actx=null;
+const tone=(f,t0,d,type,g)=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),v=actx.createGain(),s=actx.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,s);v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g||.12,s+.02);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(actx.destination);o.start(s);o.stop(s+d+.05)}catch(e){}};
+const blip=(f=660,d=.05)=>tone(f,0,d,'sine',.08);
+/* ship horn + bells when all is right, soft low tone when there are mistakes (only with Ton an) */
+const sOk=()=>{tone(147,0,.5,'triangle',.18);tone(523,.5,.15);tone(659,.63,.15);tone(784,.76,.32)};
+const sBad=()=>{tone(240,0,.3,'sine',.12);tone(180,.28,.45,'sine',.11)};
+const sndOn=ex=>ex&&ex.classList.contains('snd-on');
+const setTog=(ex,on)=>{ex.classList.toggle('snd-on',on);const b=$('.snd-t',ex);if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'Ton an':'Ton aus'}};
+$$('.snd-t').forEach(b=>b.addEventListener('click',()=>{const ex=b.closest('.ex');setTog(ex,!sndOn(ex));if(!sndOn(ex))try{speechSynthesis.cancel()}catch(e){}}));
+$('#snd').addEventListener('click',()=>{gSnd=!gSnd;const b=$('#snd');b.setAttribute('aria-pressed',gSnd);b.textContent=gSnd?'🔊 Ton an':'🔇 Ton aus';$$('.ex[data-snd]').forEach(ex=>setTog(ex,gSnd));if(!gSnd)try{speechSynthesis.cancel()}catch(e){}});
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b&&sndOn(b.closest('.ex')))speak(b.dataset.t)});
+
+/* ---------- exercise frame: Prüfen mode, buttons, feedback ---------- */
+const EX={};
+$$('.ex[data-chk]').forEach(ex=>{
+  ex.dataset.mode='end';
+  $('.tools',ex).insertAdjacentHTML('beforeend',`<div class="seg" role="group" aria-label="Prüfen"><span>Prüfen:</span><button class="mE" aria-pressed="true">am Ende</button><button class="mO" aria-pressed="false">einzeln</button></div>`);
+  ex.insertAdjacentHTML('beforeend',`<div class="fb" aria-live="polite"></div><div class="ctl"><button class="btn pr">Prüfen</button><button class="btn lo" hidden>Lösungen</button><button class="btn re">Nochmal</button><button class="btn nx">Nächste Aufgabe ↓</button></div>`);
+  const setM=one=>{ex.dataset.mode=one?'one':'end';$('.mE',ex).setAttribute('aria-pressed',!one);$('.mO',ex).setAttribute('aria-pressed',one);$('.btn.pr',ex).style.display=one?'none':'';if(one&&EX[ex.id])EX[ex.id].items().filter(x=>EX[ex.id].done(x)&&!hasMk(x)).forEach(ans)};
+  $('.mE',ex).addEventListener('click',()=>setM(false));$('.mO',ex).addEventListener('click',()=>setM(true));
+});
+const stars=r=>r>=.9?'★★★':r>=.6?'★★☆':r>0?'★☆☆':'☆☆☆';
+const navDone=(n,on)=>{const a=$(`#nav a[data-n="${n}"]`);if(a)a.classList.toggle('done',on)};
+const clr=el=>{$$('.fix,.mk',el).forEach(x=>x.remove());[el,...$$('.ok,.bad,.lsg',el)].forEach(x=>x.classList.remove('ok','bad','lsg'))};
+const addMk=(el,good)=>{const m=document.createElement('span');m.className='mk '+(good?'y':'n');m.textContent=good?'✓':'✗';const mc=$('.mkc',el);if(mc){mc.appendChild(m);return}(el.classList.contains('slot')?el.parentNode.insertBefore(m,el.nextSibling):el.appendChild(m))};
+const hasMk=x=>!!($('.mk',x)||(x.classList.contains('slot')&&x.nextElementSibling&&x.nextElementSibling.classList.contains('mk')));
+const mkY=x=>{const m=$('.mk',x)||x.nextElementSibling;return!!m&&m.classList.contains('mk')&&m.classList.contains('y')};
+/* Prüfen: only answered items of the parts that were started; right answers only after "Lösungen" */
+const partOf=(E,x)=>E.part?E.part(x):'a';
+const has=(E,x)=>(E.has||E.done)(x);
+const started=E=>new Set(E.items().filter(x=>has(E,x)).map(x=>partOf(E,x)));
+const inParts=(E,ps)=>E.items().filter(x=>ps.has(partOf(E,x)));
+const solBtn=(ex,on)=>{$('.btn.lo',ex).hidden=!on};
+const status=(ex,E,quiet)=>{const f=$('.fb',ex),ps=started(E),all=E.items(),its=inParts(E,ps);
+  if(!its.length){f.innerHTML='Löse zuerst die Aufgabe. Dann kannst du prüfen.';f.classList.add('on');solBtn(ex,false);return}
+  const ok=its.filter(mkY).length,tot=its.length,open=its.filter(x=>!has(E,x)).length,r=ok/tot;
+  const names=[...new Set(all.map(x=>partOf(E,x)))],multi=names.length>1,rest=names.filter(p=>!ps.has(p));
+  f.innerHTML=(multi?`Teil ${[...ps].sort().join(' + ')}: `:'')+`${ok} / ${tot} Punkte<span class="st">${stars(r)}</span>`+(open?`Noch ${open} offen.`:r===1?'Ja, alles richtig, super gemacht!':'Korrigiere die Fehler und prüfe noch einmal.')+(rest.length&&r===1&&!open?` <span class="rest">Jetzt Teil ${rest[0]}.</span>`:'');
+  f.classList.add('on');solBtn(ex,ok<tot-open);navDone(ex.dataset.n,all.every(x=>has(E,x)));
+  if(gSnd&&!quiet){if(r===1&&!open)sOk();else if(ok<tot-open)sBad()}};
+const checkAll=id=>{const ex=$('#'+id),E=EX[id];ex.classList.remove('sol');inParts(E,started(E)).forEach(x=>{(E.clr||clr)(x);if(has(E,x))addMk(x,!!E.ck(x))});status(ex,E);if(E.after)E.after()};
+/* Lösungen: the right option itself gets a dashed green frame; own wrong answer stays red */
+const markSol=x=>{const f=$('.fix',x);if(!f)return;const o=$$('.opt',x).find(b=>b.dataset.v===f.textContent);if(o&&o.offsetParent){o.classList.add('lsg');f.classList.add('dup')}};
+const showSol=id=>{const ex=$('#'+id),E=EX[id];inParts(E,started(E)).forEach(x=>{if(!has(E,x)||!hasMk(x)){(E.clr||clr)(x);const g=E.ck(x);if(has(E,x))addMk(x,!!g)}});ex.classList.add('sol');E.items().forEach(markSol);if(E.sol)E.sol();const f=$('.fb',ex);if(ex.dataset.mode==='one'&&!f.classList.contains('on'))status(ex,E,true);f.innerHTML=f.innerHTML.replace('Korrigiere die Fehler und prüfe noch einmal.','');f.insertAdjacentHTML('beforeend',' <span class="lsk">Lösung</span> Vergleiche.');solBtn(ex,false)};
+const resetEx=id=>{const ex=$('#'+id);ex.classList.remove('sol');EX[id].r();const f=$('.fb',ex);f.classList.remove('on');f.innerHTML='';solBtn(ex,false);navDone(ex.dataset.n,false)};
+/* einzeln: called after each answer */
+const ans=el=>{const ex=el.closest('.ex'),E=ex&&EX[ex.id];if(!E)return;
+  const item=E.items().find(x=>x===el||x.contains(el));if(!item)return;
+  ex.classList.remove('sol');(E.clr||clr)(item);$('.fb',ex).classList.remove('on');solBtn(ex,false);
+  if(ex.dataset.mode!=='one'||!E.done(item)){if(E.after)E.after();return}
+  addMk(item,!!E.ck(item));if(E.after)E.after();
+  const its=inParts(E,started(E));if(its.filter(x=>has(E,x)).every(hasMk)&&its.every(x=>has(E,x)))status(ex,E);else solBtn(ex,its.some(x=>hasMk(x)&&!mkY(x)))};
+
+/* ---------- chips & slots (drag-and-drop + tap fallback) ---------- */
+let sel=null,uid=0;
+const chip=(v,a)=>`<span class="chip" data-v="${esc(v)}"${a?` data-a="${a}"`:''} data-id="c${++uid}">${esc(v)}</span>`;
+const unsel=()=>{$$('.chip.sel').forEach(x=>x.classList.remove('sel'));sel=null};
+const freeSlot=s=>{const c=$('.chip',s);if(!c)return;const src=$(`.bank .chip[data-id="${c.dataset.id}"]`);if(src)src.classList.remove('used');c.remove()};
+const toBasket=(c,b)=>{const n=document.createElement('span');n.className='chip';n.dataset.id=c.dataset.id;n.innerHTML=`<span class="w">${esc(c.dataset.v)}</span>`;$('.bin',b).appendChild(n);c.classList.add('used');c.dataset.b=b.dataset.a;unsel();ans(c)};
+const offBasket=n=>{const src=$(`#u5k .chip[data-id="${n.dataset.id}"]`);n.remove();if(src){src.classList.remove('used');delete src.dataset.b;ans(src)}};
+const place=(c,s)=>{if(!c.closest('.bank'))return;if(s.classList.contains('bsk')){toBasket(c,s);return}freeSlot(s);const n=c.cloneNode(true);n.classList.remove('sel','used');s.appendChild(n);c.classList.add('used');unsel();ans(s)};
+let drag=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.bank .chip');if(!c||c.classList.contains('used'))return;drag={c,x:e.clientX,y:e.clientY,g:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.g=drag.c.cloneNode(true);drag.g.classList.add('dragghost');document.body.appendChild(drag.g)}
+  if(drag.g){drag.g.style.left=(e.clientX-24)+'px';drag.g.style.top=(e.clientY-22)+'px';$$('.slot.over,.bsk.over').forEach(x=>x.classList.remove('over'));const el=document.elementFromPoint(e.clientX,e.clientY),s=el&&el.closest('.slot,.bsk');if(s)s.classList.add('over');e.preventDefault()}},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;$$('.slot.over,.bsk.over').forEach(x=>x.classList.remove('over'));
+  if(d.g){d.g.remove();const el=document.elementFromPoint(e.clientX,e.clientY);const s=el&&el.closest('.slot,.bsk');if(s&&s.closest('.ex')===d.c.closest('.ex'))place(d.c,s);return}
+  if(d.c.classList.contains('sel'))unsel();else{unsel();d.c.classList.add('sel');sel=d.c}});
+document.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null});
+document.addEventListener('click',e=>{const s=e.target.closest('.slot,.bsk');if(!s)return;if(sel&&sel.closest('.ex')===s.closest('.ex')){place(sel,s);return}if(s.classList.contains('bsk')){const c=e.target.closest('.chip');if(c)offBasket(c);return}if($('.chip',s)){freeSlot(s);slotItemClr(s);ans(s)}});
+const ckSlot=s=>{const c=$('.chip',s),a=s.dataset.a.split('|'),ok=!!c&&a.includes(c.dataset.v);s.classList.add(ok?'ok':'bad');if(!ok)s.insertAdjacentHTML('afterend',`<span class="fix">${esc(a[0])}</span>`);return ok};
+const slotItemClr=s=>{let n=s.nextElementSibling;while(n&&(n.classList.contains('fix')||n.classList.contains('mk'))){const k=n.nextElementSibling;n.remove();n=k}s.classList.remove('ok','bad')};
+
+/* ---------- Ü1 Karteikarten ---------- */
+let wl=W.map((_,i)=>i),wi=0,wuk=false,wonly=false;const seen=new Set(),known=new Set();
+const wList=()=>wonly?wl.filter(i=>!known.has(i)):wl;
+const wSayUpd=()=>{const deVisible=!wuk||$('#wcard').classList.contains('flip');$('#wSay').style.visibility=deVisible?'':'hidden'};
+const wShow=()=>{const L=wList();$('#wcard').classList.remove('flip');$('#wTip').textContent='';
+  $('#wK').textContent=`Kann ich: ${known.size} von ${W.length}`;
+  if(!L.length){$('#wfa').innerHTML='<div>Super!<small>Du kannst alle Wörter.</small></div>';$('#wfb').innerHTML='<div>Super!</div>';$('#wCnt').textContent='';return}
+  wi=Math.max(0,Math.min(wi,L.length-1));const i=L[wi],w=W[i];seen.add(i);if(seen.size===W.length)navDone(1,true);
+  const deH=`<span class="lang">DEUTSCH</span><div>${art(w)}${esc(w[1])}${w[2]?`<small>${esc(w[2])}</small>`:''}</div>`;
+  const ukH=`<span class="lang">УКРАЇНСЬКА</span><div>${esc(w[3])}</div>`;
+  const deB=`<span class="lang">DEUTSCH</span><div>${art(w)}${esc(w[1])}<small>${esc(w[4])}</small>${w[5]?`<span class="note">${esc(w[5])}</span>`:''}</div>`;
+  const ukB=`<span class="lang">УКРАЇНСЬКА</span><div>${esc(w[3])}<small>${esc(w[4])}</small>${w[5]?`<span class="note">${esc(w[5])}</span>`:''}</div>`;
+  $('#wfa').innerHTML=wuk?ukH:deH;$('#wfb').innerHTML=wuk?deB:ukB;$('#wCnt').textContent=`${wi+1} / ${L.length}`;
+  $('#wSay').dataset.t=sayT(w);wSayUpd()};
+const wFlip=()=>{$('#wcard').classList.toggle('flip');wSayUpd();if(sndOn($('#u1')))blip(440,.06)};
+$('#wTipB').addEventListener('click',()=>{const L=wList();if(!L.length)return;const w=W[L[wi]],front=wuk&&!$('#wcard').classList.contains('flip');const b=w[1].replace(/\s*\+.*$/,'');$('#wTip').textContent=front?(w[0]?w[0]+' ':'')+b.replace(/\S/g,(c,k)=>k===0||b[k-1]===' '?c:'_').replace(/_/g,' _'):w[4]});
+$('#wcard').addEventListener('click',wFlip);
+$('#wcard').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();wFlip()}});
+$('#wNext').addEventListener('click',()=>{const n=Math.max(1,wList().length);wi=(wi+1)%n;wShow()});
+$('#wPrev').addEventListener('click',()=>{const n=Math.max(1,wList().length);wi=(wi-1+n)%n;wShow()});
+$('#wMix').addEventListener('click',()=>{wl=shuf(wl);wi=0;wShow()});
+$('#wKnow').addEventListener('click',()=>{const L=wList();if(!L.length)return;known.add(L[wi]);if(!wonly)wi=(wi+1)%L.length;wShow()});
+$('#wLearn').addEventListener('click',()=>{const L=wList();if(!L.length)return;known.delete(L[wi]);wi=(wi+1)%L.length;wShow()});
+$('#wOnly').addEventListener('click',()=>{wonly=!wonly;$('#wOnly').setAttribute('aria-pressed',wonly);wi=0;wShow()});
+const wDir=u=>{wuk=u;$('#wDe').setAttribute('aria-pressed',!u);$('#wUk').setAttribute('aria-pressed',u);wShow()};
+$('#wDe').addEventListener('click',()=>wDir(false));$('#wUk').addEventListener('click',()=>wDir(true));
+wShow();
+
+/* ---------- Ü2, Ü3 Verbinden mit Pfeilen (parts a and b) ---------- */
+const LCOL=['#386FB4','#8056B3','#A84F17','#176F66','#A93D73','#805A14'];
+const range=(a,b)=>Array.from({length:b-a},(_,k)=>a+k);
+const MSETS={u2:{a:range(0,11),b:range(11,23)},u3:{a:range(23,33),b:range(33,43)}};
+let lsel=null,ld=null;
+const lines=ar=>{const sv=$('.arsv',ar),o=ar.getBoundingClientRect(),sol=ar.closest('.ex').classList.contains('sol');let h='';
+  const pt=(el,l)=>{const r=el.getBoundingClientRect();return[(l?r.right:r.left)-o.left,r.top+r.height/2-o.top]};
+  const seg=(a,b,c,d,op)=>{const n=Math.atan2(b[1]-a[1],b[0]-a[0]),x=t=>b[0]-11*Math.cos(n+t),y=t=>b[1]-11*Math.sin(n+t);return`<path${op?` opacity="${op}"`:''} d="M${a}L${b}M${[x(.45),y(.45)]}L${b}L${[x(-.45),y(-.45)]}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"${d?' stroke-dasharray="6 6"':''}/>`};
+  const R=$$('.rt',ar);
+  $$('.lf',ar).forEach((l,k)=>{const r=R.find(x=>x.dataset.i===l.dataset.m);if(!r)return;const c=l.classList.contains('ok')?'#16804a':l.classList.contains('bad')?'#c81f3c':LCOL[k%6];const bad=sol&&l.classList.contains('bad');h+=seg(pt(l,true),pt(r,false),c,false,bad?'.35':'');if(bad)h+=seg(pt(l,true),pt(R.find(x=>x.dataset.i===l.dataset.i),false),'#16804a',true)});
+  if(ld&&ld.on&&ld.ar===ar)h+=seg(pt(ld.l,true),[ld.x-o.left,ld.y-o.top],'#1f6fa6',true);
+  sv.innerHTML=h};
+const allLines=()=>$$('.ar').forEach(lines);
+const link=(l,r)=>{const ar=l.closest('.ar');$$('.lf',ar).forEach(x=>{if(x!==l&&x.dataset.m===r.dataset.i){x.dataset.m='';clr(x)}});l.dataset.m=r.dataset.i;lsel=null;$$('.lf.sel').forEach(x=>x.classList.remove('sel'));const ex=l.closest('.ex');if(sndOn(ex))blip(520);ans(l);lines(ar)};
+const align=ar=>{const box=$('.R',ar),by={};$$('.rt',ar).forEach(r=>by[r.dataset.i]=r);$$('.lf',ar).forEach(l=>box.appendChild(by[l.dataset.i]))};
+Object.keys(MSETS).forEach(id=>{const S=MSETS[id],box=$('#'+id+'b');
+  EX[id]={r(){lsel=null;box.innerHTML=Object.keys(S).map(p=>`<div class="mpart" data-p="${p}"><h4 class="sub3">${p})</h4><div class="ar"><svg class="arsv" aria-hidden="true"></svg><div class="al L">${shuf(S[p]).map(i=>`<button class="lf" data-i="${i}" data-m=""><span>${art(W[i])}${esc(W[i][1])}</span></button>`).join('')}</div><div class="al R">${shuf(S[p]).map(i=>`<button class="rt" data-i="${i}">${esc(W[i][3])}</button>`).join('')}</div></div></div>`).join('');setTimeout(allLines)},
+    items:()=>$$('.lf',box),part:el=>el.closest('.mpart').dataset.p,done:el=>el.dataset.m!=='',clr:el=>{clr(el);setTimeout(allLines)},
+    ck:el=>{clr(el);const g=el.dataset.m===el.dataset.i;el.classList.add(g?'ok':'bad');return g},
+    after:()=>setTimeout(()=>{$$('.ar',box).forEach(ar=>{const L=$$('.lf',ar);if(L.length&&L.every(l=>l.dataset.m===l.dataset.i&&l.classList.contains('ok')))align(ar)});allLines()}),
+    sol:()=>{$$('.ar',box).forEach(ar=>{if($$('.lf',ar).some(l=>l.dataset.m))align(ar)});allLines()}};
+  box.addEventListener('pointerdown',e=>{const l=e.target.closest('.lf');if(l)ld={l,ar:l.closest('.ar'),x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,on:false}});
+  box.addEventListener('click',e=>{if(dragged)return;const l=e.target.closest('.lf'),r=e.target.closest('.rt');
+    if(l){const was=lsel===l;$$('.lf.sel').forEach(x=>x.classList.remove('sel'));lsel=was?null:l;if(lsel){l.classList.add('sel');if(sndOn(l.closest('.ex')))speak(sayT(W[l.dataset.i]))}}
+    else if(r&&lsel&&lsel.closest('.ar')===r.closest('.ar'))link(lsel,r)});
+  new ResizeObserver(()=>$$('.ar',box).forEach(lines)).observe(box)});
+document.addEventListener('pointermove',e=>{if(!ld)return;ld.x=e.clientX;ld.y=e.clientY;if(Math.hypot(ld.x-ld.x0,ld.y-ld.y0)>8)ld.on=true;if(ld.on)lines(ld.ar)});
+let dragged=false;
+document.addEventListener('pointerup',e=>{if(!ld)return;const d=ld;ld=null;if(!d.on)return;dragged=true;setTimeout(()=>dragged=false);const t=document.elementFromPoint(e.clientX,e.clientY),r=t&&t.closest('.rt');if(r&&r.closest('.ar')===d.ar)link(d.l,r);else lines(d.ar)});
+document.addEventListener('pointercancel',()=>{if(ld){const a=ld.ar;ld=null;lines(a)}});
+addEventListener('resize',allLines);
+
+/* ---------- Ü4 Wähle ---------- */
+const Q=[
+['Hamburg','liegt',['steigt','raucht'],'an der Nordsee.'],
+['Luzern liegt in der','Mitte',['Kraft','Maschine'],'der Schweiz.'],
+['Die Elbphilharmonie ist ein modernes','Gebäude',['Kostüm','Jahrhundert'],'.'],
+['Unsere alte ist kaputt. Wir brauchen eine neue','Kaffeemaschine',['Kaffeemotor','Kaffeewagen'],'.'],
+['Das Sportauto fährt 310 km/h. Es hat einen starken','Motor',['Hafen','Gruß'],'.'],
+['Kennst du den Hamburger','Hafen',['Rekord','Zuschauer'],'?'],
+['In Hamburg haben wir viele Sehenswürdigkeiten','besichtigt',['bewiesen','geraucht'],'.'],
+['Bei dem tollen Wetter haben wir die Hafenrundfahrt richtig','genossen',['gestiegen','geschätzt'],'.'],
+['Das Fußballstadion hat Platz für 75.000','Zuschauer',['Mitarbeiter','Jahrhunderte'],'.'],
+['Ich muss eine Pause machen. Ich habe keine','Kraft',['Mitte','Rundfahrt'],'mehr.'],
+['Mein Smartphone ist kaputt. Es','funktioniert',['bewundert','schätzt'],'nicht mehr.'],
+['14 Jungen und 12 Mädchen, also','insgesamt',['selten','gleichzeitig'],'26 Schüler.'],
+['','Bevor',['Schließlich','Insgesamt'],'ich ins Bett gehe, putze ich meine Zähne.'],
+['Er','steigt',['liegt','raucht'],'auf sein Fahrrad und fährt weg.'],
+['Meine Eltern waren dagegen, aber','schließlich',['gleichzeitig','selten'],'durfte ich auf die Party gehen.'],
+['Kannst du','gleichzeitig',['bevor','arbeitslos'],'lesen und Musik hören?']
+];
+const optRow=(i,pre,opts,post)=>`<div class="row q4" data-i="${i}"><span class="n">${i+1}.</span><p class="qs">${esc(pre)} <span class="gp">…</span> ${esc(post)}</p><div class="qo">${opts.map(o=>`<button class="opt" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}<span class="mkc"></span></div></div>`;
+const ckOpt=(el,right)=>{const b=$('.opt[aria-pressed=true]',el),g=!!b&&b.dataset.v===right;if(b)b.classList.add(g?'ok':'bad');if(!g)$('.qo',el).insertAdjacentHTML('beforeend',`<span class="fix">${esc(right)}</span>`);return g};
+const picked=el=>$('.opt[aria-pressed=true]',el);
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const row=b.closest('.row');if(!row)return;$$('.opt',row).forEach(o=>o.setAttribute('aria-pressed',o===b));const g=$('.gp',row);if(g)g.textContent=b.dataset.v;ans(row)});
+EX.u4={r(){$('#u4b').innerHTML=Q.map((q,i)=>optRow(i,q[0],shuf([q[1],...q[2]]),q[3])).join('')},
+  items:()=>$$('#u4b .row'),done:el=>!!picked(el),ck:el=>{clr(el);return ckOpt(el,Q[el.dataset.i][1])}};
+
+/* ---------- Ü5 Koffer packen ---------- */
+const N5=W.map((w,i)=>i).filter(i=>W[i][0]&&i!==2&&i!==3);
+const bClone=x=>$(`#u5b .chip[data-id="${x.dataset.id}"]`);
+const clr5=x=>{clr(x);const n=bClone(x);if(n)clr(n)};
+EX.u5={r(){$('#u5k').innerHTML=shuf(N5).map(i=>chip(W[i][1],W[i][0])).join('');$('#u5b').innerHTML=['der','die','das'].map(a=>`<div class="bsk" data-a="${a}" role="button" aria-label="Koffer ${a}"><h4 class="a-${a}">🧳 ${a}</h4><div class="bin"></div></div>`).join('')},
+  items:()=>$$('#u5k .chip'),done:x=>x.classList.contains('used'),clr:clr5,
+  ck:x=>{const n=bClone(x);if(!n)return false;clr(n);const g=x.dataset.b===x.dataset.a;n.classList.add(g?'ok':'bad');addMk(n,g);if(!g)n.insertAdjacentHTML('beforeend',`<span class="fix">${x.dataset.a}</span>`);return g}};
+
+/* ---------- Ü6 Postkarte ---------- */
+const PT='Liebe Lena,<br>ich bin gerade in Hamburg und das Wetter ist {0}! Gestern haben wir eine {1} gemacht. Auf dem Schiff haben wir uns mit einem echten Kapitän {2}. Danach haben wir die Elbphilharmonie {3}. Das ist ein sehr modernes {4}. Am Abend waren wir im {5}. Die {6} waren total {7}. Der Löwe hatte ein tolles {8}! {9} waren wir sehr müde, aber ich habe den Tag richtig {10}.<br>Liebe {11}<br>deine Mia';
+const PA=['wunderschön','Hafenrundfahrt','unterhalten','besichtigt','Gebäude','Musical','Zuschauer','begeistert','Kostüm','Schließlich','genossen','Grüße'];
+EX.u6={r(){$('#u6k').innerHTML=shuf([...PA,'selten','gestiegen']).map(v=>chip(v)).join('');$('#u6b').innerHTML=PT.replace(/\{(\d+)\}/g,(_,g)=>`<span class="slot" data-a="${esc(PA[g])}" aria-label="Lücke ${+g+1}"></span>`)},
+  items:()=>$$('#u6b .slot'),clr:slotItemClr,done:s=>!!$('.chip',s),ck:s=>{slotItemClr(s);return ckSlot(s)}};
+
+/* ---------- Ü7 Ticket-Anagramm ---------- */
+const AW=[['HAFEN','порт, гавань'],['MOTOR','двигун'],['KRAFT','сила'],['WAGEN','автомобіль'],['REKORD','рекорд'],['KOSTÜM','костюм'],['GEBÄUDE','будівля'],['MUSICAL','мюзикл'],['SELTEN','рідко'],['BEVOR','перед тим як']];
+EX.u7={r(){$('#u7b').innerHTML=AW.map(([w,uk],t)=>`<div class="tk" data-i="${t}"><div class="h"><span class="uk"><b>${t+1}</b> ${esc(uk)}</span><span class="ln">${w.length} Buchstaben<span class="mkc"></span></span></div><div class="ans" aria-label="Antwort ${t+1}"></div><div class="pool">${mixT([...w]).map(c=>`<button class="tile">${c}</button>`).join('')}</div><span class="fix">${w}</span></div>`).join('')},
+  items:()=>$$('#u7b .tk'),has:el=>!!$('.ans .tile',el),done:el=>!$('.pool .tile',el),
+  clr:el=>{$$('.mk',el).forEach(x=>x.remove());el.classList.remove('ok','bad')},
+  ck:el=>{el.classList.remove('ok','bad');const g=$$('.ans .tile',el).map(t=>t.textContent).join('')===AW[el.dataset.i][0];el.classList.add(g?'ok':'bad');return g}};
+$('#u7b').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const tk=t.closest('.tk');$(t.parentNode.classList.contains('ans')?'.pool':'.ans',tk).appendChild(t);ans(tk)});
+
+/* ---------- Ü8 Erzähl ---------- */
+const S8=[0,5,7,10,11,12,13,14,15,17,19,20,23,26,27,31,33,35,36,38,39,40,41];
+const w8=()=>{$('#u8b').innerHTML=shuf(S8).slice(0,5).map(i=>`<button class="wd" aria-pressed="false">${art(W[i])}${esc(W[i][1])}</button>`).join('')};
+$('#u8b').addEventListener('click',e=>{const b=e.target.closest('.wd');if(!b)return;b.classList.toggle('done');b.setAttribute('aria-pressed',b.classList.contains('done'));if($$('#u8b .wd').every(x=>x.classList.contains('done')))navDone(8,true)});
+$('#u8n').addEventListener('click',w8);w8();
+
+/* sticky word bank sits under the phone menu */
+const navT=()=>document.documentElement.style.setProperty('--nt',(innerWidth<=900?$('#nav').offsetHeight:0)+'px');navT();addEventListener('resize',navT);addEventListener('load',navT);
+/* ---------- register Prüfen/Nochmal ---------- */
+Object.keys(EX).forEach(id=>{EX[id].r();const ex=$('#'+id);
+  $('.btn.pr',ex).addEventListener('click',()=>checkAll(id));
+  $('.btn.lo',ex).addEventListener('click',()=>showSol(id));$('.btn.re',ex).addEventListener('click',()=>resetEx(id))});
+$$('.btn.nx').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('up2')){scrollTo({top:0});return}const all=$$('.ex[data-n]'),i=all.indexOf(b.closest('.ex'));const n=all[i+1];if(n)n.scrollIntoView({block:'start'})}));
+
+/* ---------- navigation: scrollspy + mobile row ---------- */
+const navA=$$('#nav .nums a');
+const setCur=n=>{navA.forEach(a=>a.classList.toggle('cur',a.dataset.n===n));$$('.ex[data-n]').forEach(x=>x.classList.toggle('cur',x.dataset.n===n));
+  const a=$(`#nav a[data-n="${n}"]`),row=$('#nav .nrow');if(a&&innerWidth<=900){const x=a.offsetLeft-row.clientWidth/2+a.offsetWidth/2;row.scrollTo({left:x,behavior:'smooth'})}};
+const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)setCur(v.target.dataset.n)},{rootMargin:'-25% 0px -55% 0px'});
+$$('.ex[data-n]').forEach(x=>io.observe(x));
+navA.forEach(a=>a.addEventListener('click',()=>setCur(a.dataset.n)));
+setCur('1');
+
+/* ---------- Vollbild / Präsentation ---------- */
+const PX=$$('.ex[data-n]');let pi=-1;
+const pShow=i=>{pi=Math.max(0,Math.min(PX.length-1,i));PX.forEach((x,k)=>x.classList.toggle('pcur',k===pi));$$('.block').forEach(bl=>bl.classList.toggle('pcur',bl.contains(PX[pi])));
+  $('#pCnt').textContent=`${pi+1} / ${PX.length}`;$('#pPrev').disabled=pi===0;$('#pNext').disabled=pi===PX.length-1;setCur(PX[pi].dataset.n);scrollTo({top:0});setTimeout(allLines,30)};
+const pOpen=i=>{document.body.classList.add('pres');pShow(i);const el=document.documentElement;try{if(!document.fullscreenElement&&(el.requestFullscreen||el.webkitRequestFullscreen)){const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
+const pClose=()=>{if(!document.body.classList.contains('pres'))return;const cur=PX[pi];document.body.classList.remove('pres');PX.forEach(x=>x.classList.remove('pcur'));$$('.block').forEach(x=>x.classList.remove('pcur'));pi=-1;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}setTimeout(allLines,30);if(cur)cur.scrollIntoView({block:'start'})};
+PX.forEach((ex,i)=>{const t=$('.tools',ex);if(t)t.insertAdjacentHTML('beforeend','<button class="fsb" title="Vollbild / Präsentation">⛶<span class="fl"> Vollbild</span></button>');$('.fsb',ex).addEventListener('click',()=>pOpen(i))});
+$('#pPrev').addEventListener('click',()=>pShow(pi-1));$('#pNext').addEventListener('click',()=>pShow(pi+1));$('#pX').addEventListener('click',pClose);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('pres'))pClose()});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('pres'))return;if(e.key==='Escape')pClose();else if(e.key==='ArrowRight'||e.key==='PageDown')pShow(pi+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pShow(pi-1)});
+/* ---------- tools ---------- */
+let z=100;const setZ=v=>{z=Math.max(70,Math.min(170,v));document.documentElement.style.fontSize=(104.2*z/100)+'%';$('#z0').textContent=z+'%';redraw();setTimeout(allLines,30);navT()};
+$('#zM').addEventListener('click',()=>setZ(z-10));$('#zP').addEventListener('click',()=>setZ(z+10));$('#z0').addEventListener('click',()=>setZ(100));
+const cv=$('#cv'),cx=cv.getContext('2d');let tool='point',col='#C0392B',strokes=[],hist=[],cur=null;
+const COLS6=['#C0392B','#2E6DB4','#247A46','#D68910','#8E44AD','#14243a'];
+$('#cols').innerHTML=COLS6.map(c=>`<button class="cl" data-c="${c}" style="background:${c}" aria-label="Farbe" aria-pressed="${c===col}"></button>`).join('');
+$('#cols').addEventListener('click',e=>{const b=e.target.closest('.cl');if(!b)return;col=b.dataset.c;$$('#cols .cl').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='point'||tool==='erase')setTool('pen')});
+const setTool=t=>{tool=t;$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));cv.classList.toggle('act',tool!=='point')};
+$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+const size=()=>{const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);redraw()};
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);const sx=scrollX,sy=scrollY;strokes.forEach(s=>{cx.globalAlpha=s.m?.35:1;cx.strokeStyle=s.c;cx.lineWidth=s.m?18:3;cx.lineCap=cx.lineJoin='round';cx.beginPath();s.p.forEach(([x,y],i)=>i?cx.lineTo(x-sx,y-sy):cx.moveTo(x-sx,y-sy));if(s.p.length===1)cx.lineTo(s.p[0][0]-sx+.1,s.p[0][1]-sy);cx.stroke()});cx.globalAlpha=1}
+const eraseAt=(x,y)=>{const keep=strokes.filter(s=>!s.p.some(([a,b])=>Math.hypot(a-x,b-y)<16));if(keep.length!==strokes.length){hist.push(strokes);strokes=keep;redraw()}};
+cv.addEventListener('pointerdown',e=>{if(tool==='point')return;cv.setPointerCapture(e.pointerId);const x=e.clientX+scrollX,y=e.clientY+scrollY;if(tool==='erase'){cur='e';eraseAt(x,y);return}hist.push(strokes);cur={c:col,m:tool==='mark',p:[[x,y]]};strokes=[...strokes,cur];redraw()});
+cv.addEventListener('pointermove',e=>{if(!cur)return;const x=e.clientX+scrollX,y=e.clientY+scrollY;if(cur==='e'){eraseAt(x,y);return}cur.p.push([x,y]);redraw()});
+const endS=()=>{cur=null};cv.addEventListener('pointerup',endS);cv.addEventListener('pointercancel',endS);
+$('#dUndo').addEventListener('click',()=>{const h=hist.pop();if(h){strokes=h;redraw()}});
+$('#dClr').addEventListener('click',()=>{if(strokes.length){hist.push(strokes);strokes=[];redraw()}});
+addEventListener('scroll',redraw,{passive:true});new ResizeObserver(size).observe(document.documentElement);size();
+$('#tbb').addEventListener('click',()=>{const on=$('#tp').classList.toggle('on');$('#tbb').setAttribute('aria-expanded',on)});
+$('#up').addEventListener('click',()=>scrollTo({top:0}));
+
+}
+</script>
+<a id="dcl-back" href="../../#bf-b11" target="_self" title="Назад до списку уроків">← Zurück</a><style>#dcl-back{position:fixed;top:8px;left:calc(50% - 190px);transform:translate(-50%,0);z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 15px;border-radius:999px;background:#761B2A;color:#fff!important;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(60,20,30,.28);transition:transform .25s,opacity .25s;opacity:.96}#dcl-back:hover{background:#5e1521;opacity:1}#dcl-back.hide{transform:translate(-50%,-70px);opacity:0;pointer-events:none}@media(max-width:900px){#dcl-back{left:auto;right:10px;transform:none}#dcl-back.hide{transform:translateY(-70px)}}@media print{#dcl-back{display:none}}</style><script>(()=>{const b=document.getElementById('dcl-back');let y=scrollY;addEventListener('scroll',()=>{const n=scrollY;b.classList.toggle('hide',n>120&&n>y);y=n},{passive:true})})()</script></body></html>

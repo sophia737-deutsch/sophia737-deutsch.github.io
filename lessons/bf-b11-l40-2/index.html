@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stunde 2 · Hamburg, wir kommen!</title>
+<meta name="claude:search" content="Interaktive Deutschstunde Beste Freunde B1.1, Lektion 40: Hamburg, wir kommen! Memory-Spiel, Artikel, Pfeile verbinden, Hörtext, Landkarte, Anzeigen lesen mit Text links und Aufgaben rechts, Lückentexte mit Wortbank, würde gern + Infinitiv, Sätze bauen. Seitliches Menü mit Aufgabennummern, Prüfen am Ende oder einzeln, Lösungen-Knopf, Vollbild und Werkzeuge zum Zeichnen. Hellblaue Seite mit blauer Kopfzeile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--c:#B84449;--cl:#F9E3E3;
+--bg:#F7F5FA;--card:#FFFFFF;--ink:#292520;--mut:#5f5a55;--line:#E3DFE8;--wine:#761B2A;--cream:#F5F0E8;
+--ok:#247A46;--okbg:#E5F5EA;--bad:#B83242;--badbg:#FCE8EB;--hint:#946314;--hintbg:#FFF4D6;
+--kb:#A65319;--kbbg:#FFF0E0;--ab:#285EA8;--abbg:#E8F1FF;--gh:#7950A0;--ghbg:#F0E8FA;--zu:#347A53;--zubg:#E5F5EA;
+--dis:#F0F0F0;--disT:#777777;--r:12px;--nav:212px;--hd:'Space Grotesk','Segoe UI',Arial,sans-serif;--tx:Manrope,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{font-size:104.2%;scroll-behavior:smooth;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 var(--tx);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--hd);font-weight:700;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.45rem 1rem;border-radius:10px;border:2px solid var(--c);background:#fff;color:var(--c);font-weight:700;text-decoration:none;transition:transform .08s,box-shadow .15s,background .15s}
+.btn:hover{box-shadow:0 2px 8px rgba(41,37,32,.12)}
+.btn:active{transform:translateY(1px)}
+.btn.pr{background:var(--c);color:#fff}
+.btn.nx{background:var(--cl);border-color:var(--cl);color:var(--ink)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn[disabled],.btn.dis{background:var(--dis)!important;border-color:var(--dis)!important;color:var(--disT)!important;cursor:not-allowed;box-shadow:none}
+.seg{flex:0 1 auto;max-width:100%;flex-wrap:wrap;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.85rem;align-items:stretch}
+.seg span{padding:0 .55rem;display:flex;align-items:center;color:var(--mut);font-weight:600}
+.seg button{border:0;background:#fff;padding:.25rem .65rem;font-weight:700;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--c);color:#fff}
+.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.25rem .65rem;font-size:.85rem;font-weight:700;min-height:38px}
+.tog[aria-pressed=true]{border-color:var(--c);color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+
+/* ---------- header ---------- */
+.top{background:#fff;border-bottom:6px solid var(--c)}
+.top .wrap{max-width:1680px;margin:0 auto;padding:.7rem max(2vw,14px) 1rem}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand .logo{height:58px;width:auto}
+.units{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.units a,.units span{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 .55rem;border-radius:10px;font-weight:700;font-family:var(--hd);text-decoration:none;border:1px solid var(--line);background:#fff}
+.units a:hover{border-color:var(--c);color:var(--c)}
+.units .cur{background:var(--c);color:#fff;border-color:var(--c)}
+.units .off{background:var(--dis);color:var(--disT);border-color:var(--dis);cursor:not-allowed}
+.units .lab{border:0;background:none;color:var(--mut);font-family:var(--tx);font-weight:600;padding:0 .2rem;min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;margin-top:.8rem}
+.kick{margin:0;color:var(--c);font-weight:700;font-family:var(--hd);font-size:1rem;letter-spacing:.01em}
+.hero h1{margin:.15rem 0 .3rem;font-size:34px}
+.hero .sub{margin:0 0 .6rem;color:var(--mut)}
+.goal{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:0;padding:0;list-style:none}
+.goal li{background:var(--cl);border-radius:99px;padding:.2rem .8rem;font-weight:600;font-size:.9rem}
+.goal li b{color:var(--c)}
+.hero img{width:200px;height:140px;object-fit:cover;border-radius:var(--r)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{display:none}.hero h1{font-size:28px}.brand .logo{height:46px}}
+
+/* ---------- layout ---------- */
+.lay{display:grid;grid-template-columns:var(--nav) minmax(0,1fr);max-width:1680px;margin:0 auto}
+#nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1rem .6rem 1rem max(1vw,10px);border-right:1px solid var(--line);background:var(--bg)}
+#nav .nrow{display:flex;flex-direction:column;gap:.75rem}
+#snd{width:100%}
+.nb{display:block}
+.nb>a{display:block;font-family:var(--hd);font-weight:700;font-size:.9rem;text-decoration:none;color:var(--ink);margin-bottom:.3rem}
+.nb .nums{display:flex;flex-wrap:wrap;gap:.3rem}
+.nb .nums a{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-family:var(--hd);text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);position:relative}
+.nb .nums a.cur{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 0 0 3px var(--cl),0 0 0 5px var(--c)}
+.nb .nums a.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.nb .nums a.done::after{content:"✓";position:absolute;right:2px;top:-1px;font-size:.65rem}
+.nb .nums a.done.cur{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+main{padding:1rem max(2vw,14px) 2rem;padding-right:max(4.5rem,2vw)}
+@media(max-width:900px){
+ .lay{grid-template-columns:1fr}
+ #nav{position:sticky;top:0;z-index:30;height:auto;overflow:visible;padding:0;border-right:0;border-bottom:1px solid var(--line);background:#fff;box-shadow:0 2px 6px rgba(41,37,32,.06)}
+ #nav .nrow{flex-direction:row;align-items:center;gap:.5rem;overflow-x:auto;padding:.35rem .6rem;scrollbar-width:none;white-space:nowrap}
+ #nav .nrow::-webkit-scrollbar{display:none}
+ #snd{width:auto;flex:none}
+ .nb{display:flex;align-items:center;gap:.3rem;flex:none;padding-left:.5rem;border-left:1px solid var(--line)}
+ .nb>a{margin:0;font-size:.8rem}
+ .nb .nums{flex-wrap:nowrap}
+ .nb .nums a{width:38px;height:38px}
+ main{padding:.8rem 10px 2rem}
+ .ex{scroll-margin-top:64px}
+}
+
+/* ---------- blocks & exercises ---------- */
+.block>h2{font-size:1.25rem;margin:1.2rem 0 .6rem;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.ex{background:var(--card);border-radius:var(--r);box-shadow:0 2px 10px rgba(41,37,32,.07);padding:1rem 1.2rem 1.1rem;margin:0 0 1.2rem;scroll-margin-top:12px;border:1px solid var(--line)}
+.ex.cur{border-color:var(--c)}
+.exh{display:flex;align-items:center;gap:.5rem .7rem;flex-wrap:wrap}
+.num{width:2.4rem;height:2.4rem;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--hd);font-weight:700;font-size:1.15rem;flex:none}
+.exh h3{margin:0;font-size:24px;flex:1 1 14rem}
+.exh .tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-left:auto}
+.src{font-size:.8rem;font-weight:700;border-radius:8px;padding:.25rem .6rem;white-space:nowrap}
+.src.kb{color:var(--kb);background:var(--kbbg)}.src.zu{color:var(--zu);background:var(--zubg)}
+@media(max-width:700px){.exh h3{flex-basis:calc(100% - 3.5rem);font-size:21px}.exh .tools{margin-left:0;width:100%}}
+.task{margin:.5rem 0 .8rem;font-weight:600}
+.task .bsp{display:block;font-weight:500;color:var(--mut);font-size:.92rem}
+.ctl{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.ctl .nx{margin-left:auto}
+.fb{display:none;margin-top:.8rem;padding:.6rem .9rem;border-radius:10px;background:var(--cl);font-weight:700}
+.fb.on{display:block}
+.fb .st{color:#C08A1E;letter-spacing:.1em;font-size:1.2rem;margin:0 .4rem}
+.say{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;min-width:36px;min-height:36px;font-size:.95rem;vertical-align:middle}
+.snd-on .say{display:inline-block}
+.mk{font-weight:800;margin-left:.35rem}
+.mk.y{color:var(--ok)}.mk.n{color:var(--bad)}
+.fix{color:var(--ok);font-weight:800;margin-left:.35rem;background:var(--okbg);border-radius:6px;padding:0 .3rem}
+.hintm{color:var(--hint);background:var(--hintbg);border-radius:6px;padding:0 .3rem;margin-left:.35rem;font-size:.85rem;font-weight:700}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ok)}
+.bad{border-color:var(--bad)!important;background:var(--badbg)!important;color:var(--bad)}
+.bad .chip,.opt.bad,.gap.bad,.in.bad{text-decoration:line-through}
+.hint{border-color:var(--hint)!important;background:var(--hintbg)!important}
+
+/* chips & slots */
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.6rem;border:2px dashed var(--line);border-radius:var(--r);background:#FBFAFD;margin-bottom:.9rem}
+.chip{display:inline-flex;align-items:center;background:#fff;border:1px solid #C9C3D1;border-radius:10px;padding:.2rem .75rem;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;min-height:44px}
+.chip:hover{border-color:var(--c)}
+.chip.sel{background:var(--cl);border:2px solid var(--c)}
+.chip.used{text-decoration:line-through;color:#A9A3B0;background:#F4F2F6;border-style:dashed;cursor:default;pointer-events:none}
+.dragghost{position:fixed;z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:6.5rem;min-height:44px;border:2px dashed #BDB6C6;border-radius:10px;padding:0 .2rem;vertical-align:middle;cursor:pointer;background:#fff}
+.slot.over{border-color:var(--c);background:var(--cl)}
+.slot .chip{border:0;background:none;min-height:0;padding:.1rem .4rem;cursor:pointer;touch-action:auto}
+.opt{border:1px solid #C9C3D1;background:#fff;border-radius:10px;padding:.2rem .8rem;font-weight:700;min-height:44px;margin:.15rem}
+.opt:hover{border-color:var(--c)}
+.opt[aria-pressed=true]{background:var(--cl);border:2px solid var(--c)}
+.in{border:1px solid #BDB6C6;border-radius:10px;padding:.35rem .6rem;min-height:44px;width:min(18rem,100%);font-size:1rem}
+.in:focus{border-color:var(--c);outline:2px solid var(--cl)}
+.uml{display:flex;gap:.3rem;flex-wrap:wrap;margin:.3rem 0 .6rem}
+.uml button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700}
+
+/* layouts */
+.side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2rem;align-items:start}
+.side>img{width:min(260px,24vw);max-height:60vh;object-fit:contain;border-radius:var(--r)}
+@media(max-width:700px){.side{grid-template-columns:1fr}.side>img{width:55%;max-height:30vh}}
+.rows{display:grid;gap:.5rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .35rem;line-height:1.5}
+.row .n{font-weight:800;color:var(--c);min-width:1.7rem;font-family:var(--hd)}
+/* Ü9 */
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr));gap:.6rem}
+@media(max-width:560px){.sb{grid-template-columns:1fr}}
+.bk{border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem}
+.bk .q{margin:0 0 .3rem}
+.bk .q em{color:var(--c);font-style:normal;font-weight:700}
+.ans{min-height:48px;border-bottom:2px solid #BDB6C6;display:flex;flex-wrap:wrap;gap:.3rem;padding:.25rem 0;margin-bottom:.4rem}
+.bk.ok .ans{border-color:var(--ok)}.bk.bad .ans{border-color:var(--bad)}
+.bk.ok,.bk.bad{color:inherit}
+.pool{display:flex;flex-wrap:wrap;gap:.3rem}
+.tile{border:1px solid #C9C3D1;background:#fff;border-radius:10px;padding:.15rem .65rem;font-weight:700;min-height:44px}
+.tile:hover{border-color:var(--c)}
+.tile.c{min-width:2.4rem}
+details.fs{margin-top:1rem;border:1px dashed var(--c);border-radius:var(--r);padding:.5rem .8rem;background:#FBFAFD}
+details.fs summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--c)}
+/* Ü11 */
+.self{display:grid;gap:.5rem;margin-top:.4rem}
+.self .row{justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:.35rem .7rem}
+.stars button{border:0;background:none;font-size:1.6rem;min-width:44px;min-height:44px;color:#CFC9D6}
+.stars button.on{color:#D9A21B}
+.ha{margin-top:1rem;background:var(--cl);border-radius:var(--r);padding:.7rem 1rem}
+.ha h4{margin:0 0 .3rem;color:var(--c)}
+.sub3{font-family:var(--hd);font-size:1.1rem;margin:1.2rem 0 .3rem;color:var(--c)}
+/* footer */
+.foot{border-top:6px solid var(--c);background:#fff;margin-top:1rem}
+.foot .wrap{max-width:1680px;margin:0 auto;padding:1rem max(2vw,14px) 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.foot .cp{color:var(--mut);font-weight:600}
+/* tools */
+#tb{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+#tbb{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:1.35rem;box-shadow:0 2px 8px rgba(41,37,32,.14)}
+#tbb[aria-expanded=true]{border-color:var(--c)}
+#tp{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 4px 18px rgba(41,37,32,.16);width:13.8rem}
+#tp.on{display:block}
+#tp .r{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.45rem}
+#tp button{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 .5rem;font-weight:700;font-size:.85rem}
+#tp button[aria-pressed=true]{border:2px solid var(--c);background:var(--cl)}
+#tp .cl{width:34px;min-height:34px!important;border-radius:50%;padding:0}
+#tp h4{margin:.1rem 0 .3rem;font-size:.75rem;color:var(--mut);font-family:var(--tx)}
+@media(max-width:900px){#tb{top:auto;bottom:70px;transform:none}#tbb{width:44px;height:44px}}
+#cv{position:fixed;inset:0;z-index:35;pointer-events:none;touch-action:none}
+#cv.act{pointer-events:auto}
+#up{position:fixed;right:10px;bottom:14px;z-index:40;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:1.2rem;font-weight:800;box-shadow:0 2px 8px rgba(41,37,32,.14)}
+@media(max-width:900px){.ex{scroll-margin-top:70px}}
+
+/* presentation / fullscreen mode */
+.fsb{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:38px;padding:.25rem .65rem;font-size:.85rem;font-weight:700}
+.fsb:hover{border-color:var(--c);color:var(--c)}
+#pbar{display:none}
+body.pres{background:var(--bg)}
+body.pres .top,body.pres #nav,body.pres .foot,body.pres .block>h2,body.pres #up,body.pres .ex .ctl .nx{display:none!important}
+body.pres .lay{grid-template-columns:1fr;max-width:none}
+body.pres main{padding:1rem 4.5rem 5.5rem 1.2rem}
+body.pres .ex{display:none;margin:0}
+body.pres .ex.pcur{display:block;min-height:calc(100vh - 6.5rem)}
+body.pres .block{display:none}
+body.pres .block.pcur{display:block}
+body.pres .fsb{display:none}
+body.pres #pbar{display:flex;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:45;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.4rem .5rem;box-shadow:0 4px 18px rgba(41,37,32,.16)}
+#pbar .cnt{min-width:5rem}
+@media(max-width:700px){body.pres main{padding:.6rem .6rem 5.5rem}#pbar .lbl{display:none}}
+
+/* coloured header (Lektion colour) */
+.top{background:var(--c);color:#fff;border-bottom:0}
+.brand .logo{background:#fff;border-radius:12px;padding:6px 12px;box-sizing:content-box}
+.units .lab{color:#fff;opacity:.9}
+.units a{background:#fff;color:var(--ink);border-color:#fff}
+.units a:hover{background:var(--cl);color:var(--ink);border-color:#fff}
+.units .cur{background:#fff;color:var(--c);border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.units .off{background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3)}
+.kick{color:#fff;opacity:.92}
+.hero h1{color:#fff}
+.hero .sub{color:#fff;opacity:.88}
+.goal li{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.goal li b{color:#fff}
+.hero img{border:3px solid #fff}
+/* article colours */
+.chip.a-der{color:#2E6DB4;border-color:#2E6DB4}
+.chip.a-die{color:#C0392B;border-color:#C0392B}
+.chip.a-das{color:#1E7D4F;border-color:#1E7D4F}
+.slot .chip.a-der{color:#2E6DB4}.slot .chip.a-die{color:#C0392B}.slot .chip.a-das{color:#1E7D4F}
+@media(max-height:820px){.ex{padding:.75rem 1rem .85rem}.task{margin:.35rem 0 .55rem}.ctl{margin-top:.7rem}.intro img{max-height:44vh}.cin{min-height:min(15rem,38vh)}.fld{aspect-ratio:1.75}.gcard{min-height:8rem}.die{width:3.6rem;height:3.6rem;font-size:2rem}}
+.c2{display:grid;grid-template-columns:1fr;gap:.35rem .9rem}
+@media(min-width:1000px){.c2{grid-template-columns:1fr 1fr}}
+.c2 .row{flex-wrap:nowrap;border-bottom:1px solid var(--line);padding:.15rem 0}
+.c2 .row .tx{flex:1 1 auto}
+.c2 .row .slot,.c2 .row .fix,.c2 .row .mk{flex:none}
+.c2 .row.mc{flex-wrap:wrap;grid-column:1/-1}
+/* Ü9 table */
+.gtb{width:100%;border-collapse:collapse;font-size:.98rem}
+.gtb th,.gtb td{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.gtb th{background:var(--cl);font-family:var(--hd)}
+.gtb b{color:var(--c)}
+@media(max-width:700px){.gtb{font-size:.85rem}.gtb th,.gtb td{padding:.2rem .3rem}}
+@media(max-width:900px){.ctl .nx{margin-right:46px}}
+.ex:not(.sol) .fix{display:none}
+.fb .rest{color:var(--c)}
+/* Ü9 */
+.tile.fx{background:var(--cl);border-color:var(--c);display:inline-flex;align-items:center;cursor:default}
+.ans .no{align-self:center;color:var(--c);font-family:var(--hd)}
+/* Ü10 */
+.ar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(34px,9vw,150px);touch-action:pan-y}
+#u10s{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.al{display:grid;gap:.5rem;grid-auto-rows:1fr}
+.lf,.rt{border:1px solid #C9C3D1;background:#fff;border-radius:10px;min-height:48px;padding:.35rem .8rem;font-weight:700;text-align:left}
+.lf{display:flex;gap:.5rem;align-items:center;touch-action:none}.lf b{color:var(--c)}
+.lf:hover,.rt:hover{border-color:var(--c)}.lf.sel{background:var(--cl);border:2px solid var(--c)}
+.lf .mk{margin-left:auto}
+.star{margin:.8rem 0 0}
+@media(max-width:700px){.lf,.rt{font-size:.88rem;line-height:1.25;padding:.3rem .45rem}.lf{gap:.3rem}}
+/* grammar dialog */
+#gkd{max-width:62rem;padding:0;max-height:92vh;overflow:auto}
+.gkh{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 1rem;position:sticky;top:0;background:#fff;border-bottom:3px solid var(--c)}.gkh h4{margin:0;font-size:1.2rem;color:var(--c)}
+.gks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr));gap:.7rem;padding:.9rem 1rem}
+.gks section{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}.gks h5{margin:0 0 .3rem;font:700 1.05rem var(--hd);color:#2C6847}
+.gks p{margin:.2rem 0}.gks b{color:var(--c)}.gks .fm{font-weight:700}.gks .uk{background:var(--cl);border-radius:8px;padding:.3rem .6rem;font-size:.95rem}
+/* Софія 22.12 21:20: menu -2 pt, page text -1 pt (18 px → 16.7 px, root 104.2%) */
+.hero h1{font-size:32.5px}.exh h3{font-size:22.5px}
+@media(max-width:700px){.hero h1{font-size:27px}.exh h3{font-size:19.5px}}
+#nav .nb>a{font-size:13.5px;margin-bottom:.2rem}
+#nav .nb .nums a{font-size:15px}
+#nav #snd{font-size:12.5px;min-height:34px;padding:.15rem .5rem}
+@media(min-width:901px){
+ :root{--nav:178px}
+ #nav{padding:.8rem .5rem .8rem 12px}#nav .nrow{gap:.6rem}
+ #nav .nb .nums{gap:5px}#nav .nb .nums a{width:33px;height:33px;border-radius:8px}
+ #nav .nb .nums a.cur{box-shadow:0 0 0 2px var(--cl),0 0 0 3.5px var(--c)}
+}
+@media(max-width:900px){#nav .nb>a{margin:0;font-size:12px}#nav .nb .nums a{width:36px;height:36px;font-size:14px}}
+@media(min-width:901px) and (pointer:fine){.ex .btn,.opt,.slot,.chip,.tile,.rf,.ans{min-height:38px}.bub>div{min-height:43px}.bub>img,.bub .av{width:40px;height:40px}}
+@media(min-width:901px){.tc p{line-height:1.44}.tc{padding:.4rem .75rem .5rem}}
+@media(max-width:700px){.exh .tools{gap:.25rem}.exh .tools .src,.exh .tools .tog,.exh .tools .fsb,.exh .tools .seg button{padding-left:.42rem;padding-right:.42rem}}
+/* Lösungen: dashed green = right answer that the pupil did not give */
+.ex.sol .fix:not(.why),.lsk{display:inline-block;border:2px dashed var(--ok);border-radius:8px;background:#fff;color:var(--ok);font-weight:800;padding:.05rem .5rem;line-height:1.5}
+.ex.sol .fix.dup{display:none}
+.ex.sol .lsg{border:2px dashed var(--ok)!important;background:#fff;color:var(--ok)}
+.ex.sol .es>.fix{margin:0}.fb .lsk{margin-left:.3rem}
+.slot.ok,.slot.bad{border-style:solid}
+
+/* ===== frames 22.12.2026: a frame always grows with its words, nothing leaves it ===== */
+.slot,.chip,.tile,.opt,.gap,.fix,.lf,.rt{max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.slot{height:auto}
+.slot .chip{white-space:normal;line-height:1.35;min-height:0;text-align:center}.slot.wide .chip{text-align:left}
+.bank .chip,.bsk .chip{white-space:normal;line-height:1.3}
+.bsk{min-width:0}.bsk .chip{min-width:0;overflow-wrap:anywhere}
+.zf.row{flex-wrap:nowrap}.zf .zp{width:100%;min-width:0}
+.ctl .btn{flex:none}.ctl{flex-wrap:wrap}
+.face{overflow:hidden}.face>div{max-width:100%;overflow-wrap:break-word}
+@media(max-width:700px){#wcard .face{font-size:1.4rem;line-height:1.2;padding:.6rem}#wcard .face img{max-height:min(5rem,13vh);margin-bottom:.3rem}}
+
+[hidden]{display:none!important}
+/* ===== Stunde 2 · class values (Lektion 40) ===== */
+:root{--c:#1f6fa6;--cl:#dcecf6;--bg:#eaf5fd;--ink:#14243a;--mut:#56667b;--line:#d6e0ea;--hd:Fredoka,'Segoe UI',Arial,sans-serif;--tx:Nunito,'Segoe UI',Arial,sans-serif;--red:#d7263d}
+body{font-weight:500}
+.hvis{width:230px;height:150px;border-radius:var(--r);border:3px solid #fff;background:#fff;display:block}
+@media(max-width:700px){.hvis{display:none}}
+.block>h2{text-transform:none;letter-spacing:0}
+/* Memory */
+.mstat{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;align-items:center;font-weight:800;margin:0 0 .6rem}
+.mstat .res{margin:0;padding:.2rem .7rem}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.mc{min-height:68px;border-radius:10px;border:2px solid #9cc3e3;background:repeating-linear-gradient(45deg,#dcecf6 0 10px,#eaf5fd 10px 20px);color:var(--c);font:700 1rem/1.25 var(--hd);padding:.3rem .4rem;display:grid;place-items:center;text-align:center;overflow-wrap:break-word;hyphens:auto}
+.mc.back{font-size:1.5rem}
+.mc.open{background:#fff;border-color:var(--c);color:var(--ink)}
+.mc.de{color:var(--c)}
+.mc.found{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+@media(max-width:480px){.mem{gap:.3rem}.mc{min-height:62px;font-size:.88rem;padding:.2rem}}
+/* typed rows */
+.c2 .row.tw{flex-wrap:wrap}
+.row .in{width:min(12rem,100%)}
+.row.tw .in{flex:0 1 12rem}
+/* board + audio */
+.aud{width:100%;max-width:460px;margin:.1rem 0 .7rem;display:block}
+.tafel{display:grid;gap:.25rem;background:#fff;border:6px solid #c4d5e6;border-radius:var(--r);padding:.6rem 1rem;font:600 1.05rem var(--hd);min-width:15rem}
+.tafel b{color:var(--c)}
+.tafel i{font-style:normal;letter-spacing:3px;color:var(--red);position:relative;display:inline-block;margin-right:10px}
+.tafel .ty::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;border-top:2.5px solid var(--red);transform:rotate(-24deg)}
+@media(max-width:700px){.side .tafel{min-width:0}}
+/* text left, task right */
+.t6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.txt8{background:#F7FBFE;border:1px solid var(--line);border-radius:var(--r);padding:.7rem .9rem}
+.ad{margin:0}.ad+.ad{margin-top:.6rem;border-top:1px solid var(--line);padding-top:.6rem}
+.ad h4{margin:0 0 .2rem;font-size:1.02rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.ad h4 b{width:2rem;height:2rem;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.ad p{margin:0;line-height:1.5}
+.tlb{display:none;margin-bottom:.5rem}
+@media(min-width:901px){.t6{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.stk{position:sticky;top:.6rem}}
+@media(max-width:900px){.t6{grid-template-columns:1fr;gap:.5rem}.tlb{display:inline-flex}.t6 .txt8{display:none}.t6 .txt8.von{display:block}}
+#u8b .row,#u9b .row{border-bottom:1px solid var(--line);padding:.2rem 0}
+/* sticky banks */
+#u7k,#u10k{position:sticky;top:var(--nt,0);z-index:6;box-shadow:0 6px 10px -8px rgba(41,37,32,.35)}
+body.pres #u7k,body.pres #u10k{top:0}
+#u7k .chip.used,#u10k .chip.used{display:none}
+#u7k,#u10k{min-height:62px}
+.tips{display:grid;gap:.5rem 1.4rem}
+@media(min-width:1000px){.tips{grid-template-columns:1fr 1fr}}
+.tips p{margin:0;line-height:2.5}
+.tips .tn{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:7px;background:var(--c);color:#fff;font:700 .9rem var(--hd);margin-right:.3rem;vertical-align:middle;line-height:1}
+.tips .gn{color:var(--mut);font-weight:700;font-size:.85rem}
+/* arrows */
+.arsv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+/* writing */
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.5rem;margin-bottom:.6rem}
+.lists>div{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;background:var(--cl);border-radius:10px;padding:.45rem .7rem}
+.lists b{color:var(--c);margin-right:.3rem}
+.lists span{background:#fff;border-radius:8px;padding:.1rem .6rem;font-weight:700}
+.wr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:.4rem 1rem}
+.wr label{font-weight:700;align-self:end}
+.wr textarea{width:100%;min-height:5.2rem;border:1px solid #BDB6C6;border-radius:10px;padding:.5rem .6rem;font:inherit;line-height:1.5}
+@media(min-width:900px){.wr{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto}}
+.model{margin-top:.8rem;background:var(--okbg);border-radius:10px;padding:.5rem .8rem}.model p{margin:.25rem 0}
+#self16 .row{flex-wrap:wrap}
+.self .chkb{display:flex;align-items:center;gap:.5rem;font-weight:600;min-height:44px}
+.self .chkb input{width:22px;height:22px;accent-color:var(--ok)}
+
+.opt.a-der{color:#2E6DB4}.opt.a-die{color:#C0392B}.opt.a-das{color:#1E7D4F}
+#u2b .row{border-bottom:1px solid var(--line);padding:.1rem 0}
+
+.src.ab{color:var(--ab);background:var(--abbg)}
+#u8b .row,#u9b .row{flex-wrap:nowrap}
+#u8b .row>span:nth-child(2),#u9b .row>span:nth-child(2){flex:1 1 auto}
+#u8b .opt,#u9b .opt{flex:none;margin:.1rem}
+#u8b .opt{min-width:2.6rem;padding:.2rem .55rem}
+@media(max-width:560px){#u8b .row,#u9b .row{flex-wrap:wrap}}
+.tips p{line-height:2.15}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/dcl-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <div class="brand">
+    <img class="logo" src="assets/logo-dcl.png" alt="Deutsch Creator Lab by Sofiia Baranivska">
+    <nav class="units" aria-label="Unterricht">
+      <span class="lab">Lektion 40 · Unterricht</span>
+      <a target="_self" href="../bf-b11-l40-1/">1</a><span class="cur" aria-current="page">2</span><a target="_self" href="../bf-b11-l40-3/">3</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="kick">Stunde 2 · Lektion 40 · KB S. 28–29 · AB S. 36–37</p>
+      <h1>Hamburg, wir kommen!</h1>
+      <p class="sub">Beste Freunde B1.1 · Eine Klassenfahrt nach Hamburg</p>
+    </div>
+    <svg class="hvis" viewBox="0 0 300 200" role="img" aria-label="Tafel: Unsere Klassenfahrt"><rect x="10" y="14" width="280" height="172" rx="12" fill="#fff"/><text x="150" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" fill="#1f6fa6">Unsere Klassenfahrt</text><text x="34" y="94" font-family="Fredoka,sans-serif" font-size="19" fill="#14243a">Lübeck</text><text x="34" y="128" font-family="Fredoka,sans-serif" font-size="19" fill="#d7263d">Hamburg ✓</text><text x="34" y="162" font-family="Fredoka,sans-serif" font-size="19" fill="#14243a">Freiburg</text><g stroke-width="3" stroke-linecap="round"><g stroke="#14243a"><path d="M160 80v18M168 80v18M176 80v18M184 80v18M156 95l34-12M160 148v18M168 148v18M176 148v18M184 148v18M156 163l34-12"/></g><g stroke="#d7263d"><path d="M160 114v18M168 114v18M176 114v18M184 114v18M156 129l34-12M198 114v18M206 114v18M214 114v18M222 114v18M194 129l34-12M236 114v18M244 114v18M252 114v18M260 114v18M232 129l34-12M272 114v18"/></g></g></svg>
+  </div>
+</div></header>
+
+<div class="lay">
+<aside id="nav" aria-label="Aufgaben"><div class="nrow">
+  <button class="tog" id="snd" aria-pressed="false" title="Ton für die ganze Stunde">🔇 Ton aus</button>
+  <div class="nb"><a href="#b0">Wortschatz</a><div class="nums"><a href="#u1" data-n="1">1</a><a href="#u2" data-n="2">2</a><a href="#u3" data-n="3">3</a><a href="#u4" data-n="4">4</a></div></div><div class="nb"><a href="#b1">Hamburg</a><div class="nums"><a href="#u5" data-n="5">5</a><a href="#u6" data-n="6">6</a><a href="#u7" data-n="7">7</a></div></div><div class="nb"><a href="#b2">Lesen</a><div class="nums"><a href="#u8" data-n="8">8</a><a href="#u9" data-n="9">9</a><a href="#u10" data-n="10">10</a><a href="#u11" data-n="11">11</a></div></div><div class="nb"><a href="#b3">Kontext</a><div class="nums"><a href="#u12" data-n="12">12</a><a href="#u13" data-n="13">13</a></div></div><div class="nb"><a href="#b4">Sprechen</a><div class="nums"><a href="#u14" data-n="14">14</a><a href="#u15" data-n="15">15</a><a href="#u16" data-n="16">16</a></div></div>
+</div></aside>
+<main>
+<section class="block" id="b0">
+  <h2>Wortschatz: Hausaufgabe S. 43</h2>
+  <div class="ex" id="u1" data-n="1" data-snd>
+    <div class="exh"><span class="num">1</span><h3>Memory: Finde die Paare</h3><div class="tools"><span class="src zu">✚ Zusatz · Spiel</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Dreh immer zwei Karten um: ein deutsches Wort und seine Übersetzung.<span class="bsp">Beispiel: der Hafen ↔ порт</span></p>
+    <div class="mstat"><span id="mP">Paare: 0 / 8</span><span id="mV">Versuche: 0</span><span id="mOk" class="res" hidden>Super! Alle Paare gefunden.</span></div>
+    <div class="mem" id="u1b"></div>
+    <div class="ctl"><button class="btn ghost" id="mNew">Neu mischen</button><button class="btn nx">Nächste Aufgabe ↓</button></div>
+  </div>
+  <div class="ex" id="u2" data-n="2" data-snd data-chk>
+    <div class="exh"><span class="num">2</span><h3>der, die oder das?</h3><div class="tools"><span class="src zu">✚ Zusatz · Wörter S. 43</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Wähle den richtigen Artikel.<span class="bsp">Beispiel: <b>der</b> Hafen</span></p>
+    <div class="c2" id="u2b"></div>
+  </div>
+  <div class="ex" id="u3" data-n="3" data-chk>
+    <div class="exh"><span class="num">3</span><h3>Verbinde: Deutsch – Ukrainisch</h3><div class="tools"><span class="src zu">✚ Zusatz · Wörter S. 43</span></div></div>
+    <p class="task">Tippe links und dann rechts oder zieh einen Pfeil.<span class="bsp">Beispiel: das Gebäude → будівля</span></p>
+    <div class="ar" id="u3b"><svg id="u3s" class="arsv" aria-hidden="true"></svg><div class="al" id="u3l"></div><div class="al" id="u3r"></div></div>
+  </div>
+  <div class="ex" id="u4" data-n="4" data-chk>
+    <div class="exh"><span class="num">4</span><h3>Ergänze das Wort</h3><div class="tools"><span class="src zu">✚ Zusatz · Beispielsätze S. 43</span></div></div>
+    <p class="task">Der erste Buchstabe hilft dir. Schreib das ganze Wort.<span class="bsp">Beispiel: Die Hafenrundfahrt dauert eine <b>Stunde</b>.</span></p>
+    <div class="uml"></div>
+    <div class="c2" id="u4b"></div>
+  </div>
+</section>
+<section class="block" id="b1">
+  <h2>Wo liegt Hamburg?</h2>
+  <div class="ex" id="u5" data-n="5" data-chk>
+    <div class="exh"><span class="num">5</span><h3>Unsere Klassenfahrt</h3><div class="tools"><span class="src kb">KB S. 28 · 1a</span><button class="tog aud-t" aria-pressed="false">🎧 Audio</button></div></div>
+    <p class="task">Hör zu und schau die Tafel an. Beantworte die Fragen.<span class="bsp">Beispiel: Sofie freut sich, weil …</span></p>
+    <audio class="aud" controls preload="metadata" src="audio/kb-40-1a.mp3"></audio>
+    <div class="side"><div class="rows" id="u5b"></div><div class="tafel" aria-hidden="true"><b>Unsere Klassenfahrt</b><span>Lübeck: <i class="ty">||||</i></span><span>Hamburg: <i class="ty">||||</i><i class="ty">||||</i><i class="ty">||||</i><i>|</i></span><span>Freiburg: <i class="ty">||||</i></span></div></div>
+  </div>
+  <div class="ex" id="u6" data-n="6" data-chk>
+    <div class="exh"><span class="num">6</span><h3>Was weißt du über Hamburg?</h3><div class="tools"><span class="src kb">KB S. 28 · 1b</span></div></div>
+    <p class="task">Was ist richtig? Vergleiche mit der Landkarte von Deutschland vorne im Buch.<span class="bsp">Beispiel: Hamburg liegt im …</span></p>
+    <div class="rows" id="u6b"></div>
+  </div>
+  <div class="ex" id="u7" data-n="7" data-chk>
+    <div class="exh"><span class="num">7</span><h3>Was passt? Ergänze.</h3><div class="tools"><span class="src ab">AB S. 36 · 1</span><button class="tog gkb" data-g="see">📘 Grammatik-Karte</button></div></div>
+    <p class="task">Schau die Landkarte im Kursbuch an. Zieh die Wörter in die Lücken oder tippe zuerst auf das Wort.<span class="bsp">Beispiel: 1. Bregenz liegt am <b>Bodensee</b>.</span></p>
+    <div class="bank" id="u7k"></div><div class="c2" id="u7b"></div>
+  </div>
+</section>
+<section class="block" id="b2">
+  <h2>Lesen: Was machen wir in Hamburg?</h2>
+  <div class="ex" id="u8" data-n="8" data-snd data-chk>
+    <div class="exh"><span class="num">8</span><h3>Wer möchte was machen?</h3><div class="tools"><span class="src kb">KB S. 28–29 · 2a</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Lies die Sätze 1–4 und die Anzeigen A–E. Welche Anzeige passt zu welcher Person? Eine Anzeige passt nicht.<span class="bsp">Beispiel: Oskar möchte Kapitän werden → Anzeige mit Schiffen.</span></p>
+    <button class="btn ghost tlb" aria-expanded="false">📖 Text lesen</button><div class="t6"><div class="txt8"></div><div class="rows stk" id="u8b"></div></div>
+  </div>
+  <div class="ex" id="u9" data-n="9" data-snd data-chk>
+    <div class="exh"><span class="num">9</span><h3>Richtig oder falsch?</h3><div class="tools"><span class="src zu">✚ Zusatz · KB S. 28–29</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Lies die Anzeigen A–E noch einmal. Ist der Satz richtig oder falsch?<span class="bsp">Beispiel: Die Hafenrundfahrt dauert eine Stunde. → richtig</span></p>
+    <button class="btn ghost tlb" aria-expanded="false">📖 Text lesen</button><div class="t6"><div class="txt8"></div><div class="rows stk" id="u9b"></div></div>
+  </div>
+  <div class="ex" id="u10" data-n="10" data-chk>
+    <div class="exh"><span class="num">10</span><h3>Tipps für ein tolles Hamburg-Wochenende</h3><div class="tools"><span class="src ab">AB S. 36 · 2a</span></div></div>
+    <p class="task">Welches Wort passt? Zieh die Wörter in die Lücken oder tippe zuerst auf das Wort.<span class="bsp">Beispiel: Sie möchten Hamburgs berühmte <b>Sehenswürdigkeiten</b> (1) kennenlernen …</span></p>
+    <div class="bank" id="u10k"></div><div class="tips" id="u10b"></div>
+  </div>
+  <div class="ex" id="u11" data-n="11" data-chk>
+    <div class="exh"><span class="num">11</span><h3>Schreib die Verben richtig</h3><div class="tools"><span class="src ab">AB S. 37 · 2b</span></div></div>
+    <p class="task">Die Buchstaben sind durcheinander. Schreib das Verb.<span class="bsp">Beispiel: die Elbphilharmonie <b>besichtigen</b> (TISICHGENBE)</span></p>
+    <div class="uml"></div>
+    <div class="c2" id="u11b"></div>
+  </div>
+</section>
+<section class="block" id="b3">
+  <h2>Wörter im Kontext</h2>
+  <div class="ex" id="u12" data-n="12" data-chk>
+    <div class="exh"><span class="num">12</span><h3>Was ist richtig?</h3><div class="tools"><span class="src ab">AB S. 37 · 3</span></div></div>
+    <p class="task">Wähle das richtige Wort.<span class="bsp">Beispiel: Mein Handy <b>funktioniert</b> nicht mehr.</span></p>
+    <div class="rows" id="u12b"></div>
+  </div>
+  <div class="ex" id="u13" data-n="13" data-chk>
+    <div class="exh"><span class="num">13</span><h3>Der Hamburger Hafen</h3><div class="tools"><span class="src ab">AB S. 37 · 4a</span><span class="src zu">✚ adaptiert</span><button class="tog gkb" data-g="er">📘 Grammatik-Karte</button></div></div>
+    <p class="task">Stadt + -er: Schreib das Wort. Immer groß und ohne Endung!<span class="bsp">Beispiel: der Hafen in Hamburg → der <b>Hamburger</b> Hafen</span></p>
+    <div class="uml"></div>
+    <div class="c2" id="u13b"></div>
+  </div>
+</section>
+<section class="block" id="b4">
+  <h2>Wünsche: würde gern + Infinitiv</h2>
+  <div class="ex" id="u14" data-n="14" data-chk>
+    <div class="exh"><span class="num">14</span><h3>würde, würdest, würden …</h3><div class="tools"><span class="src zu">✚ Zusatz · zu KB S. 29</span><button class="tog gkb" data-g="wuerde">📘 Grammatik-Karte</button></div></div>
+    <p class="task">Ergänze die richtige Form von „würde“.<span class="bsp">Beispiel: Ich <b>würde</b> gern nach Hamburg fahren.</span></p>
+    <div class="uml"></div>
+    <div class="c2" id="u14b"></div>
+  </div>
+  <div class="ex" id="u15" data-n="15" data-chk>
+    <div class="exh"><span class="num">15</span><h3>Bau den Satz</h3><div class="tools"><span class="src zu">✚ Zusatz</span><button class="tog gkb" data-g="wuerde">📘 Grammatik-Karte</button></div></div>
+    <p class="task">Bau Sätze. Das erste Wort ist schon da.<span class="bsp">Beispiel: Ich | gern | würde | fahren. | nach Hamburg → Ich würde gern nach Hamburg fahren.</span></p>
+    <div class="sb" id="u15b"></div>
+  </div>
+  <div class="ex" id="u16" data-n="16" data-snd>
+    <div class="exh"><span class="num">16</span><h3>Was würdest du gern in Hamburg machen?</h3><div class="tools"><span class="src kb">KB S. 29 · 2b</span><span class="src ab">AB S. 37 · 2c</span><button class="tog gkb" data-g="wuerde">📘 Grammatik-Karte</button><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
+    <p class="task">Wähle aus Liste 1 und Liste 2 je eine Veranstaltung. Schreib zwei Sätze und begründe mit „weil“. Dann erzählt es in der Gruppe.<span class="bsp">Beispiel: Wir würden gern die Fahrradtour mit den Sehenswürdigkeiten machen, weil …</span></p>
+    <div class="lists"><div><b>Liste 1</b><span>Hafenrundfahrt</span><span>Fahrradtour mit Sehenswürdigkeiten</span></div><div><b>Liste 2</b><span>Miniatur Wunderland</span><span>Musical</span><span>Automuseum</span></div></div>
+    <div class="uml"></div>
+    <div class="wr"><label for="w1"><b>1.</b> Am liebsten würde ich …</label><textarea id="w1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Am liebsten würde ich …, weil …"></textarea><label for="w2"><b>2.</b> Außerdem würde ich gern …</label><textarea id="w2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Außerdem würde ich gern …"></textarea></div>
+    <div class="self" id="self16"></div>
+    <div class="model" id="u16m" hidden><b>Mustersätze:</b><p>Am liebsten würde ich eine Hafenrundfahrt machen, weil ich große Schiffe spannend finde. <button class="say" data-t="Am liebsten würde ich eine Hafenrundfahrt machen, weil ich große Schiffe spannend finde." aria-label="Vorlesen">🔊</button></p><p>Außerdem würde ich gern das Musical „Der König der Löwen“ sehen, weil ich die Kostüme toll finde. <button class="say" data-t="Außerdem würde ich gern das Musical Der König der Löwen sehen, weil ich die Kostüme toll finde." aria-label="Vorlesen">🔊</button></p></div>
+    <div class="ctl"><button class="btn ghost" id="u16s">Mustersätze zeigen</button><button class="btn ghost" id="u16r">Nochmal</button><button class="btn nx up2">↑ nach oben</button></div>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="foot"><div class="wrap">
+  <a target="_self" class="btn" href="../bf-b11-l40-1/">← Unterricht 1</a>
+  <span class="cp">© Sofiia Baranivska | Deutsch Creator Lab</span>
+  <a target="_self" class="btn" href="../bf-b11-l40-3/">Unterricht 3 →</a>
+  <p class="cred">Seitenangaben: KB = Kursbuch, AB = Arbeitsbuch, Beste Freunde B1.1 (Hueber). ✚ Zusatz = zusätzliche Aufgabe. Vorlesen mit der Stimme des Browsers.</p>
+</div></footer>
+
+<dialog id="gkd" aria-label="Grammatik-Karte"><div class="gkh"><h4>📘 Grammatik-Karte</h4><button class="btn ghost" id="gkx">✕ Schließen</button></div>
+<div class="gks">
+<section id="gk-wuerde"><h5>Wünsche: würde + gern + Infinitiv</h5><p>Ich <b>würde</b> gern das Musical <b>sehen</b>.</p><p>Am liebsten <b>würde</b> ich ins Miniatur Wunderland <b>gehen</b>.</p><table class="gtb"><tr><th>ich</th><td><b>würde</b></td><th>wir</th><td><b>würden</b></td></tr><tr><th>du</th><td><b>würdest</b></td><th>ihr</th><td><b>würdet</b></td></tr><tr><th>er/sie/es</th><td><b>würde</b></td><th>sie/Sie</th><td><b>würden</b></td></tr></table><p class="uk">„würde“ стоїть на 2-му місці, інфінітив — у самому кінці. Так ввічливо говорять про бажання: я б хотів(-ла)… EN: I would like to …</p></section>
+<section id="gk-er"><h5>Stadt + -er</h5><p>Hamburg → der <b>Hamburger</b> Hafen</p><p>Berlin → der <b>Berliner</b> Fernsehturm · Köln → der <b>Kölner</b> Dom</p><p>München → das <b>Münchner</b> Oktoberfest · Dresden → die <b>Dresdner</b> Oper</p><p class="uk">Завжди з великої літери і без закінчення, хоч би який рід: der / die / das Hamburger …</p></section>
+<section id="gk-see"><h5>der See oder die See?</h5><p><b>der See</b> = ein See, z. B. der Bodensee</p><p><b>die See</b> = ein Meer, z. B. die Nordsee, die Ostsee</p><p class="fm">liegen an + Dativ: am Bodensee · an der Elbe · an der Nordsee</p><p class="uk">der See — озеро, die See — море. Річки й моря: an der …</p></section>
+</div></dialog>
+
+<canvas id="cv"></canvas>
+<div id="tb">
+  <button id="tbb" aria-label="Werkzeuge" aria-expanded="false" title="Werkzeuge">🛠</button>
+  <div id="tp">
+    <h4>Größe</h4>
+    <div class="r"><button id="zM">A−</button><button id="z0">100%</button><button id="zP">A+</button></div>
+    <h4>Werkzeug</h4>
+    <div class="r"><button data-tool="point" aria-pressed="true">👆 Zeigen</button><button data-tool="pen" aria-pressed="false">✏️ Stift</button><button data-tool="mark" aria-pressed="false">🖍 Marker</button><button data-tool="erase" aria-pressed="false">🧽 Gummi</button></div>
+    <div class="r" id="cols"></div>
+    <div class="r"><button id="dUndo">↶ Rückgängig</button><button id="dClr">Alles löschen</button></div>
+  </div>
+</div>
+<button id="up" aria-label="Nach oben" title="nach oben">↑</button>
+<div id="pbar" role="toolbar" aria-label="Präsentation"><button class="btn ghost" id="pPrev">← <span class="lbl">Aufgabe</span></button><span class="cnt" id="pCnt"></span><button class="btn pr" id="pNext"><span class="lbl">Aufgabe</span> →</button><button class="btn ghost" id="pX" title="Vollbild beenden (Esc)">✕ <span class="lbl">Beenden</span></button></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inp=(id,ph='')=>`<input class="in" id="${id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${ph}">`;
+/* ---------- text checking: case matters; umlaut/ß substitutes accepted with hint ---------- */
+const clean=s=>String(s).replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').replace(/\s+([,.!?])/g,'$1').trim().replace(/[.!]+$/,'').trim();
+const deUml=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss');
+const sz=s=>s.replace(/ß/g,'sz');
+/* returns 'ok' | 'hint' | 'bad' */
+const cmp=(v,answers,artFree)=>{v=clean(v);if(!v)return'bad';
+  const fix=s=>artFree?s.replace(/^(der|die|das)\b/i,m=>m.toLowerCase()):s;
+  v=fix(v);
+  for(const a0 of answers){const a=fix(clean(a0));if(v===a)return'ok'}
+  for(const a0 of answers){const a=fix(clean(a0));if(deUml(v)===deUml(a)||sz(v)===sz(a)||deUml(v)===deUml(sz(a)))return'hint'}
+  return'bad'};
+const HINT='Tipp: ä, ö, ü, ß';
+
+/* ---------- sound ---------- */
+let gSnd=false,deVoice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();deVoice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('de'))||null}catch(e){}};
+try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+const speak=t=>{if(!deVoice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;u.voice=deVoice;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+let actx=null;
+const blip=(f=660,d=.05)=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}};
+const sndOn=ex=>ex&&ex.classList.contains('snd-on');
+const setTog=(ex,on)=>{ex.classList.toggle('snd-on',on);const b=$('.snd-t',ex);if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'Ton an':'Ton aus'}};
+$$('.snd-t').forEach(b=>b.addEventListener('click',()=>{const ex=b.closest('.ex');setTog(ex,!sndOn(ex));if(!sndOn(ex))try{speechSynthesis.cancel()}catch(e){}}));
+$('#snd').addEventListener('click',()=>{gSnd=!gSnd;const b=$('#snd');b.setAttribute('aria-pressed',gSnd);b.textContent=gSnd?'🔊 Ton an':'🔇 Ton aus';$$('.ex[data-snd]').forEach(ex=>setTog(ex,gSnd));if(!gSnd)try{speechSynthesis.cancel()}catch(e){}});
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b&&sndOn(b.closest('.ex')))speak(b.dataset.t)});
+
+/* ---------- exercise frame: Prüfen mode, buttons, feedback ---------- */
+const EX={};
+$$('.ex[data-chk]').forEach(ex=>{
+  ex.dataset.mode='end';
+  $('.tools',ex).insertAdjacentHTML('beforeend',`<div class="seg" role="group" aria-label="Prüfen"><span>Prüfen:</span><button class="mE" aria-pressed="true">am Ende</button><button class="mO" aria-pressed="false">einzeln</button></div>`);
+  const last=false;
+  ex.insertAdjacentHTML('beforeend',`<div class="fb"></div><div class="ctl"><button class="btn pr">Prüfen</button><button class="btn lo" hidden>Lösungen</button><button class="btn re">Nochmal</button>${last?'<button class="btn nx up2">↑ nach oben</button>':'<button class="btn nx">Nächste Aufgabe ↓</button>'}</div>`);
+  const setM=one=>{ex.dataset.mode=one?'one':'end';$('.mE',ex).setAttribute('aria-pressed',!one);$('.mO',ex).setAttribute('aria-pressed',one);$('.btn.pr',ex).style.display=one?'none':'';if(one&&EX[ex.id])EX[ex.id].items().filter(x=>EX[ex.id].done(x)&&!hasMk(x)).forEach(ans)};
+  $('.mE',ex).addEventListener('click',()=>setM(false));$('.mO',ex).addEventListener('click',()=>setM(true));
+});
+const stars=r=>r>=.9?'★★★':r>=.6?'★★☆':r>0?'★☆☆':'☆☆☆';
+const navDone=(n,on)=>{const a=$(`#nav a[data-n="${n}"]`);if(a)a.classList.toggle('done',on)};
+const clr=el=>{$$('.fix,.mk,.hintm',el).forEach(x=>x.remove());[el,...$$('.ok,.bad,.hint,.lsg',el)].forEach(x=>x.classList.remove('ok','bad','hint','lsg'))};
+const mark=(el,res,correct,at)=>{/* res: 'ok'|'hint'|'bad' */
+  const tgt=at||el;
+  if(res==='bad'&&correct!=null)tgt.insertAdjacentHTML('afterend',`<span class="fix">${esc(correct)}</span>`);
+  if(res==='hint')tgt.insertAdjacentHTML('afterend',`<span class="hintm">${HINT}</span>`);
+  return res!=='bad'};
+const addMk=(el,good)=>{const m=document.createElement('span');m.className='mk '+(good?'y':'n');m.textContent=good?'✓':'✗';const mc=$('.mkc',el);if(mc){mc.appendChild(m);return}(el.classList.contains('slot')?el.parentNode.insertBefore(m,el.nextSibling):el.appendChild(m))};
+const showFb=(ex,ok,tot)=>{const f=$('.fb',ex),r=tot?ok/tot:0;f.innerHTML=`${ok} / ${tot} Punkte<span class="st">${stars(r)}</span>${r>=.9?'Super!':r>=.6?'Gut gemacht!':'Noch einmal üben!'}`;f.classList.add('on')};
+const hasMk=x=>!!($('.mk',x)||(x.classList.contains('slot')&&x.nextElementSibling&&x.nextElementSibling.classList.contains('mk')));
+const mkY=x=>{const m=$('.mk',x)||x.nextElementSibling;return!!m&&m.classList.contains('mk')&&m.classList.contains('y')};
+/* ---------- Prüfen: only answered items of the parts that were started; right answers only after "Lösungen" ---------- */
+const partOf=(E,x)=>E.part?E.part(x):'a';
+const has=(E,x)=>(E.has||E.done)(x);
+const started=E=>new Set(E.items().filter(x=>has(E,x)).map(x=>partOf(E,x)));
+const inParts=(E,ps)=>E.items().filter(x=>ps.has(partOf(E,x)));
+const wt=(E,x)=>E.w?E.w(x):1;
+const solBtn=(ex,on)=>{$('.btn.lo',ex).hidden=!on};
+const status=(ex,E)=>{const f=$('.fb',ex),ps=started(E),all=E.items(),its=inParts(E,ps);
+  if(!its.length){f.innerHTML='Löse zuerst die Aufgabe. Dann kannst du prüfen.';f.classList.add('on');solBtn(ex,false);return}
+  const ok=E.score?E.score():its.filter(mkY).length,tot=its.reduce((s,x)=>s+wt(E,x),0),open=its.filter(x=>!has(E,x)).length,r=ok/tot;
+  const names=[...new Set(all.map(x=>partOf(E,x)))],multi=names.length>1,rest=names.filter(p=>!ps.has(p));
+  f.innerHTML=(multi?`Teil ${[...ps].sort().join(' + ')}: `:'')+`${ok} / ${tot} Punkte<span class="st">${stars(r)}</span>`+(open?`Noch ${open} offen.`:r===1?'Super!':'Korrigiere die Fehler und prüfe noch einmal.')+(rest.length&&r===1?` <span class="rest">Jetzt Teil ${rest[0]}.</span>`:'');
+  f.classList.add('on');solBtn(ex,ok<tot);navDone(ex.dataset.n,all.every(x=>has(E,x)))};
+const checkAll=id=>{const ex=$('#'+id),E=EX[id];ex.classList.remove('sol');inParts(E,started(E)).forEach(x=>{(E.clr||clr)(x);if(has(E,x))addMk(x,!!E.ck(x))});status(ex,E)};
+/* Lösungen: the right option itself gets a dashed green frame; own wrong answer stays red */
+const markSol=x=>{const f=$('.fix:not(.why)',x);if(!f)return;const o=$$('.opt',x).find(b=>b.dataset.v===f.textContent.replace(/^-/,''));if(o&&o.offsetParent){o.classList.add('lsg');f.classList.add('dup')}};
+const showSol=id=>{const ex=$('#'+id),E=EX[id];inParts(E,started(E)).forEach(x=>{if(!has(E,x)||!hasMk(x)){(E.clr||clr)(x);const g=E.ck(x);if(has(E,x))addMk(x,!!g)}});ex.classList.add('sol');E.items().forEach(markSol);if(E.sol)E.sol();const f=$('.fb',ex);if(ex.dataset.mode==='one'&&!f.classList.contains('on'))status(ex,E);f.innerHTML=f.innerHTML.replace('Korrigiere die Fehler und prüfe noch einmal.','');f.insertAdjacentHTML('beforeend',' <span class="lsk">Lösung</span> Vergleiche.');solBtn(ex,false)};
+const resetEx=id=>{const ex=$('#'+id);ex.classList.remove('sol');EX[id].r();const f=$('.fb',ex);f.classList.remove('on');f.innerHTML='';solBtn(ex,false);navDone(ex.dataset.n,false)};
+/* einzeln: called after each answer */
+const ans=el=>{const ex=el.closest('.ex'),E=ex&&EX[ex.id];if(!E)return;
+  const item=E.items().find(x=>x===el||x.contains(el));if(!item)return;
+  (E.clr||clr)(item);$('.fb',ex).classList.remove('on');solBtn(ex,false);
+  if(ex.dataset.mode!=='one'||!E.done(item))return;
+  addMk(item,!!E.ck(item));
+  const its=inParts(E,started(E));if(its.every(hasMk))status(ex,E);else solBtn(ex,its.some(x=>hasMk(x)&&!mkY(x)))};
+
+/* ---------- chips & slots (drag-and-drop + tap fallback) ---------- */
+let sel=null,uid=0;
+const chip=v=>`<span class="chip" data-v="${esc(v)}" data-id="c${++uid}">${esc(v)}</span>`;
+const unsel=()=>{$$('.chip.sel').forEach(x=>x.classList.remove('sel'));sel=null};
+const freeSlot=s=>{const c=$('.chip',s);if(!c)return;const src=$(`.bank .chip[data-id="${c.dataset.id}"]`);if(src)src.classList.remove('used');c.remove()};
+const place=(c,s)=>{if(s.classList.contains('bsk')){toBasket(c,s);return}if((c.dataset.k||'')!==(s.dataset.k||''))return;freeSlot(s);const bank=c.closest('.bank');const n=c.cloneNode(true);n.classList.remove('sel','used');s.appendChild(n);if(!bank.hasAttribute('data-reuse'))c.classList.add('used');unsel();ans(s);if(sndOn(s.closest('.ex')))blip(520)};
+let drag=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.bank .chip');if(!c||c.classList.contains('used'))return;drag={c,x:e.clientX,y:e.clientY,g:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.g=drag.c.cloneNode(true);drag.g.classList.add('dragghost');document.body.appendChild(drag.g)}
+  if(drag.g){drag.g.style.left=(e.clientX-24)+'px';drag.g.style.top=(e.clientY-22)+'px';$$('.slot.over').forEach(x=>x.classList.remove('over'));const el=document.elementFromPoint(e.clientX,e.clientY),s=el&&el.closest('.slot,.bsk');if(s)s.classList.add('over');e.preventDefault()}},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;$$('.slot.over').forEach(x=>x.classList.remove('over'));
+  if(d.g){d.g.remove();const el=document.elementFromPoint(e.clientX,e.clientY);const s=el&&el.closest('.slot,.bsk');if(s&&s.closest('.ex')===d.c.closest('.ex'))place(d.c,s);return}
+  if(d.c.classList.contains('sel'))unsel();else{unsel();d.c.classList.add('sel');sel=d.c}});
+document.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null});
+document.addEventListener('click',e=>{const s=e.target.closest('.slot,.bsk');if(!s)return;if(sel&&sel.closest('.ex')===s.closest('.ex')){place(sel,s);return}if(s.classList.contains('bsk')){const c=e.target.closest('.chip');if(c)offBasket(c);return}if($('.chip',s)){freeSlot(s);clr(s);const m=s.nextElementSibling;if(m&&m.classList.contains('mk'))m.remove()}});
+const ckSlot=s=>{const c=$('.chip',s),a=s.dataset.a.split('|'),ok=!!c&&a.includes(c.dataset.v);s.classList.add(ok?'ok':'bad');if(!ok)s.insertAdjacentHTML('afterend',`<span class="fix">${esc(a[0])}</span>`);return ok};
+const slotItemClr=s=>{let n=s.nextElementSibling;while(n&&(n.classList.contains('fix')||n.classList.contains('mk'))){const k=n.nextElementSibling;n.remove();n=k}s.classList.remove('ok','bad')};
+
+/* ---------- pager: each exercise fits the screen height ---------- */
+const availH=()=>{const nav=$('#nav'),pres=document.body.classList.contains('pres');const top=pres?0:(innerWidth<=900&&nav?nav.getBoundingClientRect().height:0);return innerHeight-top-(pres?96:14)};
+const PAGERS=[];
+$$('.pgw').forEach(w=>{let p=0,per=0;const list=w.firstElementChild;
+  const show=()=>{const it=[...list.children],n=Math.ceil(it.length/per);p=Math.max(0,Math.min(p,n-1));it.forEach((x,i)=>x.hidden=Math.floor(i/per)!==p);$('.pgC',w).textContent=`Teil ${p+1} / ${n}`;$('.pgP',w).disabled=p===0;$('.pgN',w).disabled=p===n-1};
+  const draw=()=>{const ex=w.closest('.ex'),it=[...list.children];if(!it.length)return;if(per&&list.querySelector('.slot .chip,.ord.on,.opt[aria-pressed=true]'))return;const mn=innerWidth>900?2:1;w.classList.remove('paged');it.forEach(x=>x.hidden=false);
+    if(!ex||!ex.offsetHeight)return;const A=availH();if(ex.offsetHeight<=A){per=it.length;return}
+    w.classList.add('paged');const keep=p;p=0;for(per=it.length-1;per>mn;per--){show();if(ex.offsetHeight<=A)break}per=Math.max(1,Math.min(mn,it.length),per);p=keep;show()};
+  $('.pgP',w).addEventListener('click',()=>{p--;show()});$('.pgN',w).addEventListener('click',()=>{p++;show()});
+  w._draw=()=>{p=0;draw()};PAGERS.push(draw);new MutationObserver(()=>draw()).observe(list,{childList:true})});
+let pgT=0;const redrawPagers=()=>{clearTimeout(pgT);pgT=setTimeout(()=>PAGERS.forEach(f=>f()),60)};
+addEventListener('resize',redrawPagers);addEventListener('load',redrawPagers);try{document.fonts.ready.then(redrawPagers)}catch(e){}
+
+/* ---------- umlaut buttons ---------- */
+let lastIn=null;document.addEventListener('focusin',e=>{if(e.target.matches('input.in'))lastIn=e.target});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.uml button'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest('.uml button');if(!b||!lastIn||lastIn.closest('.ex')!==b.closest('.ex'))return;const i=lastIn,s=i.selectionStart??i.value.length,t=i.selectionEnd??s;i.value=i.value.slice(0,s)+b.dataset.ch+i.value.slice(t);i.focus();i.setSelectionRange(s+1,s+1)});
+
+const optRow=(i,pre,opts,post)=>{const b=o=>`<button class="opt" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`;const punct=/^[.,]$/.test(post);return`<div class="row" data-i="${i}"><span class="n">${i+1}.</span><span>${pre}</span>${opts.slice(0,-1).map(b).join('')}${punct?`<span style="display:inline-flex;align-items:center">${b(opts[opts.length-1])}${post}</span>`:b(opts[opts.length-1])+(post?`<span>${post}</span>`:'')}</div>`};
+const ckOpt=(el,right)=>{const b=$('.opt[aria-pressed=true]',el),g=!!b&&b.dataset.v===right;if(b)b.classList.add(g?'ok':'bad');if(!g)el.insertAdjacentHTML('beforeend',`<span class="fix">${esc(right)}</span>`);return g};
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.closest('.multi'))return;const row=b.closest('.row');$$('.opt',row).forEach(o=>o.setAttribute('aria-pressed',o===b));ans(row)});
+const say=t=>`<button class="say" data-t="${esc(t)}" aria-label="Vorlesen">🔊</button>`;
+const oBtn=o=>`<button class="opt" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`;
+const picked=el=>$('.opt[aria-pressed=true]',el);
+/* ===== Stunde 2: case-insensitive text check (class rule), umlaut substitutes give a hint ===== */
+const cmpI=(v,answers)=>cmp(String(v).toLowerCase(),answers.map(a=>String(a).toLowerCase()));
+const UMLS=['ä','ö','ü','ß','Ä','Ö','Ü'];
+$$('.uml').forEach(u=>u.innerHTML=UMLS.map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join(''));
+document.addEventListener('focusin',e=>{if(e.target.matches('.wr textarea'))lastIn=e.target});
+const tRow=(i,pre,post,ph,id)=>`<div class="row tw" data-i="${i}"><span class="n">${i+1}.</span>${pre?`<span>${pre}</span>`:''}${inp(id,ph||'')}${post?`<span>${post}</span>`:''}</div>`;
+const ckIn=(row,answers)=>{clr(row);const i=$('.in',row),r=cmpI(i.value,answers);i.classList.add(r==='bad'?'bad':'ok');mark(row,r,answers[0],i);return r!=='bad'};
+const inDone=row=>!!$('.in',row).value.trim();
+document.addEventListener('change',e=>{if(e.target.matches('.ex .in'))ans(e.target.closest('.row'))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ex .in')){e.preventDefault();ans(e.target.closest('.row'))}});
+
+/* ---------- Ü1 Memory ---------- */
+const MP=[['das Gebäude','будівля'],['der Hafen','порт'],['die Rundfahrt','екскурсійна поїздка'],['besichtigen','оглядати'],['genießen','насолоджуватися'],['der Zuschauer','глядач'],['die Kraft','сила'],['der Wagen','автомобіль'],['funktionieren','працювати (про техніку)'],['die Mitte','середина'],['das Kostüm','костюм'],['der Rekord','рекорд'],['die Maschine','машина, апарат'],['der Motor','двигун'],['das Musical','мюзикл'],['die Nordsee','Північне море']];
+let M={};
+const mDraw=()=>{const all=M.found.size===M.use.length;$('#mP').textContent=`Paare: ${M.found.size} / ${M.use.length}`;$('#mV').textContent=`Versuche: ${M.tries}`;$('#mOk').hidden=!all;if(all)navDone(1,true);
+  $('#u1b').innerHTML=M.cards.map((c,k)=>{const f=M.found.has(c.p),o=M.open.includes(k);return`<button class="mc ${f?'found':o?'open':'back'}${c.s===0&&(f||o)?' de':''}" data-k="${k}" aria-label="Karte ${k+1}">${f||o?esc(MP[c.p][c.s]):'?'}</button>`}).join('')};
+const mNew=()=>{const use=shuf(MP.map((_,i)=>i)).slice(0,8);M={use,cards:shuf(use.flatMap(p=>[{p,s:0},{p,s:1}])),open:[],found:new Set(),tries:0,lock:false};navDone(1,false);mDraw()};
+$('#u1b').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||M.lock)return;const k=+b.dataset.k,c=M.cards[k];if(M.found.has(c.p)||M.open.includes(k))return;
+  M.open.push(k);if(c.s===0&&sndOn($('#u1')))speak(MP[c.p][0]);
+  if(M.open.length===2){M.tries++;const[a,d]=M.open.map(i=>M.cards[i]);if(a.p===d.p){M.found.add(a.p);M.open=[]}else{M.lock=true;setTimeout(()=>{M.open=[];M.lock=false;mDraw()},1000)}}
+  mDraw()});
+$('#mNew').addEventListener('click',mNew);mNew();
+
+/* ---------- Ü2 Artikel ---------- */
+const A2=[['Gebäude','das'],['Hafen','der'],['Rundfahrt','die'],['Kostüm','das'],['Maschine','die'],['Motor','der'],['Musical','das'],['Rekord','der'],['Zuschauer','der'],['Kraft','die'],['Wagen','der'],['Mitte','die']];
+EX.u2={r(){$('#u2b').innerHTML=A2.map((a,i)=>`<div class="row" data-i="${i}"><span class="n">${i+1}.</span><span class="tx"><b>${esc(a[0])}</b> ${say(a[1]+' '+a[0])}</span>${['der','die','das'].map(o=>`<button class="opt a-${o}" aria-pressed="false" data-v="${o}">${o}</button>`).join('')}</div>`).join('')},
+  items:()=>$$('#u2b .row'),done:el=>!!picked(el),ck:el=>{clr(el);return ckOpt(el,A2[el.dataset.i][1])}};
+
+/* ---------- Ü3 Verbinden (Pfeile) ---------- */
+const S3=[['das Gebäude','будівля'],['der Hafen','порт, гавань'],['besichtigen','оглядати (пам’ятки)'],['genießen','насолоджуватися'],['der Zuschauer','глядач'],['die Kraft','сила'],['der Wagen','автомобіль'],['funktionieren','працювати (про техніку)'],['die Mitte','середина'],['begeistert sein von','бути в захваті від']];
+const LCOL=['#386FB4','#8056B3','#A84F17','#176F66','#A93D73','#805A14','#2E7D4F','#B03A2E','#5D6D7E','#1F618D'];
+const mixT=a=>{let s;do s=shuf(a);while(s.join()===a.join());return s};
+let lsel=null,ld=null;
+const L3=()=>$$('#u3 .lf'),R3=()=>$$('#u3 .rt');
+const lines=()=>{const sv=$('#u3s'),o=$('#u3b').getBoundingClientRect(),sol=$('#u3').classList.contains('sol');let h='';
+  const pt=(el,l)=>{const r=el.getBoundingClientRect();return[(l?r.right:r.left)-o.left,r.top+r.height/2-o.top]};
+  const seg=(a,b,c,d)=>{const n=Math.atan2(b[1]-a[1],b[0]-a[0]),x=t=>b[0]-11*Math.cos(n+t),y=t=>b[1]-11*Math.sin(n+t);return`<path d="M${a}L${b}M${[x(.45),y(.45)]}L${b}L${[x(-.45),y(-.45)]}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"${d?' stroke-dasharray="6 6"':''}/>`};
+  L3().forEach(l=>{const r=R3().find(x=>x.dataset.i===l.dataset.m);if(!r)return;const c=l.classList.contains('ok')?'#247A46':l.classList.contains('bad')?'#B83242':LCOL[l.dataset.i];const bad=sol&&l.classList.contains('bad');h+=seg(pt(l,true),pt(r,false),c).replace('<path',bad?'<path opacity=".35"':'<path');if(bad)h+=seg(pt(l,true),pt(R3().find(x=>x.dataset.i===l.dataset.i),false),'#247A46',true)});
+  if(ld&&ld.on)h+=seg(pt(ld.l,true),[ld.x-o.left,ld.y-o.top],'#1f6fa6',true);
+  sv.innerHTML=h};
+const link=(l,r)=>{L3().forEach(x=>{if(x!==l&&x.dataset.m===r.dataset.i){x.dataset.m='';clr(x)}});l.dataset.m=r.dataset.i;lsel=null;L3().forEach(x=>x.classList.remove('sel'));ans(l);lines()};
+const align=()=>{const box=$('#u3r'),by={};R3().forEach(r=>by[r.dataset.i]=r);L3().forEach(l=>box.appendChild(by[l.dataset.i]))};
+EX.u3={r(){lsel=null;const lo=shuf(S3.map((s,i)=>i));$('#u3l').innerHTML=lo.map((i,k)=>`<button class="lf" data-i="${i}" data-m=""><b>${k+1}</b><span>${esc(S3[i][0])}</span></button>`).join('');$('#u3r').innerHTML=mixT(lo).map(i=>`<button class="rt" data-i="${i}">${esc(S3[i][1])}</button>`).join('');lines()},
+  items:L3,done:el=>el.dataset.m!=='',clr:el=>{clr(el);setTimeout(lines)},
+  ck:el=>{clr(el);const g=el.dataset.m===el.dataset.i;el.classList.add(g?'ok':'bad');setTimeout(()=>{if(L3().every(l=>l.dataset.m===l.dataset.i))align();lines()});return g},
+  sol:()=>{align();lines()}};
+$('#u3b').addEventListener('pointerdown',e=>{const l=e.target.closest('.lf');if(l)ld={l,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,on:false}});
+document.addEventListener('pointermove',e=>{if(!ld)return;ld.x=e.clientX;ld.y=e.clientY;if(Math.hypot(ld.x-ld.x0,ld.y-ld.y0)>8)ld.on=true;if(ld.on)lines()});
+let dragged=false;
+document.addEventListener('pointerup',e=>{if(!ld)return;const d=ld;ld=null;if(!d.on)return;dragged=true;setTimeout(()=>dragged=false);const t=document.elementFromPoint(e.clientX,e.clientY),r=t&&t.closest('.rt');if(r&&r.closest('#u3'))link(d.l,r);else lines()});
+document.addEventListener('pointercancel',()=>{if(ld){ld=null;lines()}});
+$('#u3b').addEventListener('click',e=>{if(dragged)return;const l=e.target.closest('.lf'),r=e.target.closest('.rt');
+  if(l){const was=lsel===l;L3().forEach(x=>x.classList.remove('sel'));lsel=was?null:l;if(lsel)l.classList.add('sel')}else if(r&&lsel)link(lsel,r)});
+new ResizeObserver(()=>lines()).observe($('#u3b'));
+
+/* ---------- Ü4 Ergänze ---------- */
+const S4=[['Dieses Sportauto fährt 310 km/h. Es hat einen sehr starken','.',['Motor'],'M…'],['Ich muss eine Pause machen. Ich habe keine','mehr.',['Kraft'],'K…'],['Mein Smartphone ist kaputt. Es','nicht mehr.',['funktioniert'],'f…'],['Das Fußballstadion hat Platz für 75.000','.',['Zuschauer'],'Z…'],['Wir brauchen eine neue Kaffee-','. Unsere alte ist kaputt.',['maschine','Kaffeemaschine'],'m…'],['Die Zuschauer sind','von dem Film.',['begeistert'],'b…'],['In Hamburg haben wir viele Sehenswürdigkeiten','.',['besichtigt'],'b…'],['Bei diesem tollen Wetter haben wir die Hafenrundfahrt richtig','.',['genossen'],'g…'],['Der neue','meines Vaters hat einen Elektromotor.',['Wagen'],'W…'],['Luzern liegt in der','der Schweiz.',['Mitte'],'M…']];
+EX.u4={r(){$('#u4b').innerHTML=S4.map((s,i)=>tRow(i,esc(s[0]),esc(s[1]),s[3],'i4_'+i)).join('')},
+  items:()=>$$('#u4b .row'),done:inDone,ck:el=>ckIn(el,S4[el.dataset.i][2])};
+
+/* ---------- Ü5 KB 1a ---------- */
+const S5=[['Warum freut sich Sofie so?','Die Klassenfahrt geht nach Hamburg.',['Die Klassenfahrt geht nach Lübeck.','Sofie hat heute Geburtstag.']],['Wie viele Schüler möchten nach Hamburg fahren?','16',['5','26']],['Wie viele Stimmen gibt es insgesamt?','26',['21','16']]];
+EX.u5={r(){$('#u5b').innerHTML=S5.map((s,i)=>optRow(i,esc(s[0]),shuf([s[1],...s[2]]),'')).join('')},
+  items:()=>$$('#u5b .row'),done:el=>!!picked(el),ck:el=>{clr(el);return ckOpt(el,S5[el.dataset.i][1])}};
+$('.aud-t').addEventListener('click',e=>{const a=$('#u5 .aud'),b=e.currentTarget;if(a.paused){a.play().catch(()=>{});b.setAttribute('aria-pressed','true')}else{a.pause();b.setAttribute('aria-pressed','false')}});
+$('#u5 .aud').addEventListener('pause',()=>$('.aud-t').setAttribute('aria-pressed','false'));$('#u5 .aud').addEventListener('play',()=>$('.aud-t').setAttribute('aria-pressed','true'));
+
+/* ---------- Ü6 KB 1b ---------- */
+const S6=[['im Norden',['in der Mitte','im Süden']],['an der Elbe',['an der Donau','am Rhein']],['nicht am Meer',['an der Nordsee','an der Ostsee']]];
+EX.u6={r(){$('#u6b').innerHTML=S6.map((s,i)=>optRow(i,'Hamburg liegt',shuf([s[0],...s[1]]),'.')).join('')},
+  items:()=>$$('#u6b .row'),done:el=>!!picked(el),ck:el=>{clr(el);return ckOpt(el,S6[el.dataset.i][0])}};
+
+/* ---------- Ü7 AB Ü1 ---------- */
+const S7=['Kiel liegt im {Norden} von Deutschland.','Die Insel Helgoland liegt in der {Nordsee}.','Dresden liegt an der {Elbe}.','Rostock liegt an der {Ostsee}.','Wien liegt an der {Donau}.','Luzern liegt in der Mitte der {Schweiz}.','München liegt im {Süden} von Deutschland.'];
+const slotT=s=>esc(s).replace(/\{([^}]+)\}/g,(m,a)=>`<span class="slot" data-a="${a}"></span>`);
+EX.u7={r(){$('#u7k').innerHTML=shuf(['Norden','Nordsee','Elbe','Ostsee','Donau','Schweiz','Süden']).map(chip).join('');$('#u7b').innerHTML=S7.map((s,i)=>`<div class="row"><span class="n">${i+2}.</span><span>${slotT(s)}</span></div>`).join('')},
+  items:()=>$$('#u7b .slot'),clr:slotItemClr,done:s=>!!$('.chip',s),ck:s=>{slotItemClr(s);return ckSlot(s)}};
+
+/* ---------- Lesetext: Anzeigen A–E (Ü8, Ü9) ---------- */
+const ADS=[['A','Große Hafenrundfahrt','Die „Große Hafenrundfahrt“ ist ein Klassiker und ein Muss für alle Hamburg-Besucherinnen und Besucher: immer wieder gut und immer wieder anders! Die Rundfahrt dauert eine Stunde. Viele Highlights warten auf Sie: unter anderem das berühmte Segelschiff Rickmer Rickmers – heute ein Museum – und die legendäre Hamburger Speicherstadt. Abfahrt täglich zwischen 11 und 16 Uhr, ca. jede Stunde ab „St. Pauli Landungsbrücken“.'],
+['B','Abenteuer Hamburg: Fahrrad-Tour durch die Stadt für Jugendliche','Auf dieser Stadtrundfahrt lernt ihr wichtige Hamburger Sehenswürdigkeiten kennen und habt die Möglichkeit, sie direkt zu besichtigen: zuerst die Alster, dann das Rathaus, die Speicherstadt, die HafenCity und den Michel. Zurück in St. Pauli geht es zu den Landungsbrücken und der weltberühmten Reeperbahn. An jedem Ort haltet ihr an und bekommt von eurem Stadtführer interessante Informationen. Ihr könnt Fotos machen und Fragen stellen. Dauer: 3,5 Stunden.'],
+['C','Miniatur Wunderland: Hamburgs kleine Welt','Die weltgrößte Modelleisenbahn zeigt Orte aus der ganzen Welt. Das Miniatur Wunderland ist ein einziger Superlativ: Auf 1500 m² fahren ca. 1100 Züge auf 16 000 Meter Gleis. Das alles funktioniert aber nur mithilfe der insgesamt 280 Computer und fast 300 Mitarbeiter.'],
+['D','Eine Reise in die bunte Welt Afrikas','Afrika liegt in Hamburg, direkt an der Elbe. Genießen Sie die bunte Tierwelt und die Schönheit der Serengeti mitten im Hamburger Hafen! Disneys DER KÖNIG DER LÖWEN ist seit seiner Premiere ein Musical der Rekorde. Die Zuschauerinnen und Zuschauer sind begeistert!'],
+['E','Automuseum Prototyp: Geschichten erzählen Geschichte','Unter dem Motto „Personen. Kraft. Wagen.“ präsentiert das Automuseum Prototyp seit April 2008 neben seltenen Sport- und Rennwagen von damals und heute auch Szenen aus dem Leben berühmter Rennfahrer und Konstrukteure.']];
+$$('#u8 .txt8,#u9 .txt8').forEach(t=>t.innerHTML=ADS.map(a=>`<div class="ad"><h4><b>${a[0]}</b><span>${esc(a[1])}</span>${say(a[1]+'. '+a[2])}</h4><p>${esc(a[2])}</p></div>`).join(''));
+$$('.tlb').forEach(b=>b.addEventListener('click',()=>{const x=$('.txt8',b.closest('.ex')),on=x.classList.toggle('von');b.textContent=on?'📖 Text schließen':'📖 Text lesen';b.setAttribute('aria-expanded',on)}));
+
+/* ---------- Ü8 KB 2a ---------- */
+const S8=[['Sofie tanzt und singt gern und liebt bunte Kostüme.','D'],['Oskar findet große Containerschiffe spannend und möchte später Kapitän werden.','A'],['Carolin interessiert sich für Geschichte und möchte berühmte Gebäude, Straßen und Plätze in Hamburg kennenlernen.','B'],['Till ist Formel-1-Fan und beschäftigt sich gern mit Maschinen und Motoren.','E'],['Welche Anzeige passt zu niemandem?','C']];
+EX.u8={r(){$('#u8b').innerHTML=S8.map((s,i)=>optRow(i,esc(s[0]),['A','B','C','D','E'],'')).join('')},
+  items:()=>$$('#u8b .row'),done:el=>!!picked(el),ck:el=>{clr(el);return ckOpt(el,S8[el.dataset.i][1])}};
+
+/* ---------- Ü9 Richtig / falsch ---------- */
+const S9=[['Die Hafenrundfahrt dauert eine Stunde.','richtig'],['Die Fahrrad-Tour dauert drei Stunden.','falsch'],['Die Hafenrundfahrt beginnt an den Landungsbrücken.','richtig'],['Im Miniatur Wunderland fahren ca. 1100 Züge.','richtig'],['Im Miniatur Wunderland arbeiten 1500 Mitarbeiter.','falsch'],['Das Musical „Der König der Löwen“ ist im Hamburger Hafen.','richtig'],['Das Automuseum Prototyp gibt es seit 2018.','falsch']];
+EX.u9={r(){$('#u9b').innerHTML=S9.map((s,i)=>optRow(i,esc(s[0]),['richtig','falsch'],'')).join('')},
+  items:()=>$$('#u9b .row'),done:el=>!!picked(el),ck:el=>{clr(el);return ckOpt(el,S9[el.dataset.i][1])}};
+
+/* ---------- Ü10 AB 2a ---------- */
+const S10=['… und eine {Stadtrundfahrt}[2] machen? Hier sind einige Highlights:',
+ '#1 Die Hamburger lieben ihren „Michel“: Die berühmte {Kirche}[3] „St. Michaelis“ ist 132 Meter hoch. Auf 106 Metern gibt es eine Plattform. Von da oben kann man die ganze Stadt sehen.',
+ '#2 Die Elbphilharmonie in der HafenCity finden nicht nur Architekten spannend: Sie ist ein sehr modernes {Gebäude}[4]. Sie können es natürlich auch besichtigen.',
+ '#3 Ein absolutes Highlight ist der Hamburger {Hafen}[5]. Auf einer Rundfahrt mit dem Schiff bekommen Sie viele interessante Informationen, z. B. über die historische Speicherstadt und die Landungsbrücken.',
+ '#4 Eine Bootsfahrt macht Appetit. Genießen Sie ein gutes {Essen}[6] in einem der Fischrestaurants.',
+ '#5 Sie lieben Musicals? Hamburg ist die Musicalstadt Nummer 1 in Deutschland. Den größten {Rekord}[7] feiert Disneys „König der Löwen“: Mehr als 14 Millionen {Zuschauer}[8] sind seit der Deutschland-Premiere im Jahr 2001 in dieses Musical gegangen. Die {Kostüme}[9] sind einfach fantastisch.',
+ '#6 Sie wollten schon immer mal eine Giraffe oder einen Elefanten füttern? Besuchen Sie den {Zoo}[10] Hagenbecks Tierpark und lernen Sie seltene Tiere aus der ganzen Welt kennen.'];
+EX.u10={r(){$('#u10k').innerHTML=shuf(['Stadtrundfahrt','Kirche','Gebäude','Hafen','Essen','Rekord','Zuschauer','Kostüme','Zoo']).map(chip).join('');
+  $('#u10b').innerHTML=S10.map(s=>`<p>${esc(s).replace(/^#(\d)/,'<span class="tn">$1</span>').replace(/\{([^}]+)\}\[(\d+)\]/g,(m,a,n)=>`<span class="slot" data-a="${a}" aria-label="Lücke ${n}"></span> <span class="gn">(${n})</span>`)}</p>`).join('')},
+  items:()=>$$('#u10b .slot'),clr:slotItemClr,done:s=>!!$('.chip',s),ck:s=>{slotItemClr(s);return ckSlot(s)}};
+
+/* ---------- Ü11 AB 2b ---------- */
+const S11=[['eine Stadtrundfahrt / Hafenrundfahrt','(CHENMA)',['machen']],['berühmte Sehenswürdigkeiten','(NENLERNENKEN)',['kennenlernen','kennen lernen']],['ein gutes Essen','(NIEGEẞEN)',['genießen']],['ins Musical','(HENGE)',['gehen']],['Tiere im Zoo','(TERNFÜT)',['füttern']]];
+EX.u11={r(){$('#u11b').innerHTML=S11.map((s,i)=>tRow(i,esc(s[0]),`<b>${esc(s[1])}</b>`,'','i11_'+i)).join('')},
+  items:()=>$$('#u11b .row'),done:inDone,ck:el=>ckIn(el,S11[el.dataset.i][2])};
+
+/* ---------- Ü12 AB 3 ---------- */
+const S12=[['Hilfe! Mein Handy','funktioniert','repariert','nicht mehr. Ich muss doch telefonieren.'],['Kein Problem. Ich kenne ein Geschäft, dort','reparieren','funktionieren','sie auch Handys.'],['Mist! Warum kommt denn jetzt kein Kaffee? Ich verstehe diese','Maschine','Gabel','nicht.'],['Und? Wie ist dein Praktikum? – Toll! Ich bin echt','begeistert','berühmt','. Die Firma ist ziemlich groß.'],['Sie hat sehr viele','Mitarbeiterinnen und Mitarbeiter','Zuschauerinnen und Zuschauer','.'],['Hier in Berlin sind es circa 200 und in Köln circa 100, also','insgesamt','gleichzeitig','circa 300.'],['Paul, bitte. Ich habe wirklich keine','Kraft','Ahnung','mehr. – Ach komm, das schaffst du!'],['Wow! Was steht denn da in eurer Garage? – Das ist der neue','Wagen','Rekord','von meinem Vater.'],['Super! Der hat bestimmt einen starken','Motor','Container',', oder? – Ja klar, das Auto fährt extrem schnell.']];
+EX.u12={r(){$('#u12b').innerHTML=S12.map((s,i)=>optRow(i,esc(s[0]),shuf([s[1],s[2]]),esc(s[3]))).join('')},
+  items:()=>$$('#u12b .row'),done:el=>!!picked(el),ck:el=>{clr(el);return ckOpt(el,S12[el.dataset.i][1])}};
+
+/* ---------- Ü13 Stadt + -er ---------- */
+const S13=[['der Fernsehturm in Berlin → der','Fernsehturm',['Berliner']],['das Burgtheater in Wien → das','Burgtheater',['Wiener']],['der Dom in Köln → der','Dom',['Kölner']],['der Hafen in Hamburg → der','Hafen',['Hamburger']],['die Elbphilharmonie in Hamburg → die','Elbphilharmonie',['Hamburger']],['das Oktoberfest in München → das','Oktoberfest',['Münchner','Münchener']],['die Oper in Dresden → die','Oper',['Dresdner','Dresdener']]];
+EX.u13={r(){$('#u13b').innerHTML=S13.map((s,i)=>tRow(i,esc(s[0]),esc(s[1]),'','i13_'+i)).join('')},
+  items:()=>$$('#u13b .row'),done:inDone,ck:el=>ckIn(el,S13[el.dataset.i][2])};
+
+/* ---------- Ü14 würde-Formen ---------- */
+const S14=[['Ich','gern das Musical sehen.',['würde']],['Wir','gern eine Hafenrundfahrt machen.',['würden']],['','du gern ins Miniatur Wunderland gehen?',['würdest']],['Mein Bruder','am liebsten das Automuseum besichtigen.',['würde']],['Was','ihr gern in Hamburg machen?',['würdet']],['Sofie und Carolin','gern die Fahrradtour machen.',['würden']]];
+EX.u14={r(){$('#u14b').innerHTML=S14.map((s,i)=>tRow(i,esc(s[0]),esc(s[1]),'','i14_'+i)).join('')},
+  items:()=>$$('#u14b .row'),done:inDone,ck:el=>ckIn(el,S14[el.dataset.i][2])};
+
+/* ---------- Ü15 Sätze bauen ---------- */
+const B15=[['Ich|würde|gern|das Musical|sehen.',['Ich würde gern das Musical sehen.']],['Am liebsten|würde|ich|ins Miniatur Wunderland|gehen.',['Am liebsten würde ich ins Miniatur Wunderland gehen.']],['Außerdem|würde|ich|gern|den Hafen|besichtigen.',['Außerdem würde ich gern den Hafen besichtigen.']],['Wir|würden|gern|die Fahrradtour|machen,|weil|wir|gern|Rad fahren.',['Wir würden gern die Fahrradtour machen, weil wir gern Rad fahren.']]];
+EX.u15={r(){$('#u15b').innerHTML=B15.map((b,i)=>{const[f,...t]=b[0].split('|');return`<div class="bk" data-i="${i}"><div class="ans" aria-label="Satz ${i+1}"><b class="no">${i+1}.</b><span class="tile fx">${esc(f)}</span></div><div class="pool">${mixT(t).map(w=>`<button class="tile">${esc(w)}</button>`).join('')}</div></div>`}).join('')},
+  items:()=>$$('#u15b .bk'),has:el=>$$('.ans button',el).length>0,done:el=>!$('.pool .tile',el),
+  ck:el=>{clr(el);const b=B15[el.dataset.i],g=b[1].includes($$('.ans .tile',el).map(t=>t.textContent).join(' '));el.classList.add(g?'ok':'bad');if(!g)$('.ans',el).insertAdjacentHTML('afterend',`<div class="fix">${esc(b[1][0])}</div>`);return g}};
+$('#u15b').addEventListener('click',e=>{const t=e.target.closest('button.tile');if(!t)return;const bk=t.closest('.bk');$(t.parentNode.classList.contains('ans')?'.pool':'.ans',bk).appendChild(t);ans(bk)});
+
+/* ---------- Ü16 Schreiben ---------- */
+const SELF16=['Ich habe „würde“ benutzt.','Das zweite Verb (Infinitiv) steht am Ende.','Ich habe mit „weil“ begründet.','Ich habe meine Sätze in der Gruppe vorgelesen.'];
+const r16=()=>{$('#self16').innerHTML=SELF16.map((s,i)=>`<label class="chkb"><input type="checkbox" id="c16_${i}">${esc(s)}</label>`).join('');$('#w1').value='';$('#w2').value='';$('#u16m').hidden=true;$('#u16s').textContent='Mustersätze zeigen';navDone(16,false)};
+$('#self16').addEventListener('change',()=>navDone(16,$$('#self16 input').every(x=>x.checked)));
+$('#u16s').addEventListener('click',()=>{const m=$('#u16m');m.hidden=!m.hidden;$('#u16s').textContent=m.hidden?'Mustersätze zeigen':'Mustersätze ausblenden'});
+$('#u16r').addEventListener('click',r16);r16();
+
+/* ---------- Grammatik-Karte ---------- */
+$$('.gkb').forEach(b=>b.addEventListener('click',()=>{const d=$('#gkd');if(d.showModal)d.showModal();else d.setAttribute('open','');const s=$('#gk-'+b.dataset.g);if(s)setTimeout(()=>s.scrollIntoView({block:'nearest'}),30)}));
+$('#gkx').addEventListener('click',()=>$('#gkd').close());
+$('#gkd').addEventListener('click',e=>{if(e.target===$('#gkd'))$('#gkd').close()});
+
+/* sticky word bank sits under the phone menu */
+const navT=()=>document.documentElement.style.setProperty('--nt',(innerWidth<=900?$('#nav').offsetHeight:0)+'px');navT();addEventListener('resize',navT);addEventListener('load',navT);
+/* ---------- register Prüfen/Nochmal ---------- */
+Object.keys(EX).forEach(id=>{EX[id].r();const ex=$('#'+id);
+  $('.btn.pr',ex).addEventListener('click',()=>checkAll(id));
+  $('.btn.lo',ex).addEventListener('click',()=>showSol(id));$('.btn.re',ex).addEventListener('click',()=>resetEx(id))});
+/* Diktat einzeln: score by fields */
+$$('.btn.nx').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('up2')){scrollTo({top:0});return}const all=$$('.ex[data-n]'),i=all.indexOf(b.closest('.ex'));const n=all[i+1];if(n)n.scrollIntoView({block:'start'})}));
+
+/* ---------- navigation: scrollspy + mobile row ---------- */
+const navA=$$('#nav .nums a');
+const setCur=n=>{navA.forEach(a=>a.classList.toggle('cur',a.dataset.n===n));$$('.ex[data-n]').forEach(x=>x.classList.toggle('cur',x.dataset.n===n));
+  const a=$(`#nav a[data-n="${n}"]`),row=$('#nav .nrow');if(a&&innerWidth<=900){const x=a.offsetLeft-row.clientWidth/2+a.offsetWidth/2;row.scrollTo({left:x,behavior:'smooth'})}};
+const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)setCur(v.target.dataset.n)},{rootMargin:'-25% 0px -55% 0px'});
+$$('.ex[data-n]').forEach(x=>io.observe(x));
+navA.forEach(a=>a.addEventListener('click',()=>setCur(a.dataset.n)));
+setCur('1');
+
+
+/* ---------- Vollbild / Präsentation ---------- */
+const PX=$$('.ex[data-n]');let pi=-1;
+const pShow=i=>{pi=Math.max(0,Math.min(PX.length-1,i));PX.forEach((x,k)=>x.classList.toggle('pcur',k===pi));$$('.block').forEach(bl=>bl.classList.toggle('pcur',bl.contains(PX[pi])));
+  $('#pCnt').textContent=`${pi+1} / ${PX.length}`;$('#pPrev').disabled=pi===0;$('#pNext').disabled=pi===PX.length-1;setCur(PX[pi].dataset.n);scrollTo({top:0});PAGERS.forEach(f=>f())};
+const pOpen=i=>{document.body.classList.add('pres');pShow(i);const el=document.documentElement;try{if(!document.fullscreenElement&&(el.requestFullscreen||el.webkitRequestFullscreen)){const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
+const pClose=()=>{if(!document.body.classList.contains('pres'))return;const cur=PX[pi];document.body.classList.remove('pres');PX.forEach(x=>x.classList.remove('pcur'));$$('.block').forEach(x=>x.classList.remove('pcur'));pi=-1;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}PAGERS.forEach(f=>f());if(cur)cur.scrollIntoView({block:'start'})};
+PX.forEach((ex,i)=>{const t=$('.tools',ex);if(t)t.insertAdjacentHTML('beforeend','<button class="fsb" title="Vollbild / Präsentation">⛶<span class="fl"> Vollbild</span></button>');$('.fsb',ex).addEventListener('click',()=>pOpen(i))});
+$('#pPrev').addEventListener('click',()=>pShow(pi-1));$('#pNext').addEventListener('click',()=>pShow(pi+1));$('#pX').addEventListener('click',pClose);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('pres'))pClose()});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('pres'))return;if(e.target.matches&&e.target.matches('input,textarea,select'))return;if(e.key==='Escape')pClose();else if(e.key==='ArrowRight'||e.key==='PageDown')pShow(pi+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pShow(pi-1)});
+/* ---------- tools ---------- */
+let z=100;const setZ=v=>{z=Math.max(70,Math.min(170,v));document.documentElement.style.fontSize=(104.2*z/100)+'%';$('#z0').textContent=z+'%';redraw();redrawPagers()};
+$('#zM').addEventListener('click',()=>setZ(z-10));$('#zP').addEventListener('click',()=>setZ(z+10));$('#z0').addEventListener('click',()=>setZ(100));
+const cv=$('#cv'),cx=cv.getContext('2d');let tool='point',col='#C0392B',strokes=[],hist=[],cur=null;
+const COLS6=['#C0392B','#2E6DB4','#247A46','#D68910','#8E44AD','#292520'];
+$('#cols').innerHTML=COLS6.map(c=>`<button class="cl" data-c="${c}" style="background:${c}" aria-label="Farbe" aria-pressed="${c===col}"></button>`).join('');
+$('#cols').addEventListener('click',e=>{const b=e.target.closest('.cl');if(!b)return;col=b.dataset.c;$$('#cols .cl').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='point'||tool==='erase')setTool('pen')});
+const setTool=t=>{tool=t;$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));cv.classList.toggle('act',tool!=='point')};
+$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+const size=()=>{const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);redraw()};
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);const sx=scrollX,sy=scrollY;strokes.forEach(s=>{cx.globalAlpha=s.m?.35:1;cx.strokeStyle=s.c;cx.lineWidth=s.m?18:3;cx.lineCap=cx.lineJoin='round';cx.beginPath();s.p.forEach(([x,y],i)=>i?cx.lineTo(x-sx,y-sy):cx.moveTo(x-sx,y-sy));if(s.p.length===1)cx.lineTo(s.p[0][0]-sx+.1,s.p[0][1]-sy);cx.stroke()});cx.globalAlpha=1}
+const eraseAt=(x,y)=>{const keep=strokes.filter(s=>!s.p.some(([a,b])=>Math.hypot(a-x,b-y)<16));if(keep.length!==strokes.length){hist.push(strokes);strokes=keep;redraw()}};
+cv.addEventListener('pointerdown',e=>{if(tool==='point')return;cv.setPointerCapture(e.pointerId);const x=e.clientX+scrollX,y=e.clientY+scrollY;if(tool==='erase'){cur='e';eraseAt(x,y);return}hist.push(strokes);cur={c:col,m:tool==='mark',p:[[x,y]]};strokes=[...strokes,cur];redraw()});
+cv.addEventListener('pointermove',e=>{if(!cur)return;const x=e.clientX+scrollX,y=e.clientY+scrollY;if(cur==='e'){eraseAt(x,y);return}cur.p.push([x,y]);redraw()});
+const endS=()=>{cur=null};cv.addEventListener('pointerup',endS);cv.addEventListener('pointercancel',endS);
+$('#dUndo').addEventListener('click',()=>{const h=hist.pop();if(h){strokes=h;redraw()}});
+$('#dClr').addEventListener('click',()=>{if(strokes.length){hist.push(strokes);strokes=[];redraw()}});
+addEventListener('scroll',redraw,{passive:true});new ResizeObserver(size).observe(document.documentElement);size();
+$('#tbb').addEventListener('click',()=>{const on=$('#tp').classList.toggle('on');$('#tbb').setAttribute('aria-expanded',on)});
+$('#up').addEventListener('click',()=>scrollTo({top:0}));
+}
+
+</script>
+<a id="dcl-back" href="../../#bf-b11" target="_self" title="Назад до списку уроків">← Zurück</a><style>#dcl-back{position:fixed;top:8px;left:calc(50% - 190px);transform:translate(-50%,0);z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 15px;border-radius:999px;background:#761B2A;color:#fff!important;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(60,20,30,.28);transition:transform .25s,opacity .25s;opacity:.96}#dcl-back:hover{background:#5e1521;opacity:1}#dcl-back.hide{transform:translate(-50%,-70px);opacity:0;pointer-events:none}@media(max-width:900px){#dcl-back{left:auto;right:10px;transform:none}#dcl-back.hide{transform:translateY(-70px)}}@media print{#dcl-back{display:none}}</style><script>(()=>{const b=document.getElementById('dcl-back');let y=scrollY;addEventListener('scroll',()=>{const n=scrollY;b.classList.toggle('hide',n>120&&n>y);y=n},{passive:true})})()</script></body></html>

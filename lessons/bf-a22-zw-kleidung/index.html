@@ -17,7 +17,7 @@
 --kb:#A65319;--kbbg:#FFF0E0;--ab:#285EA8;--abbg:#E8F1FF;--gh:#7950A0;--ghbg:#F0E8FA;--zu:#347A53;--zubg:#E5F5EA;
 --dis:#F0F0F0;--disT:#777777;--r:12px;--nav:212px;--hd:'Space Grotesk','Segoe UI',Arial,sans-serif;--tx:Manrope,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{font-size:112.5%;scroll-behavior:smooth;background:var(--bg)}
+html{font-size:104.2%;scroll-behavior:smooth;background:var(--bg)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 var(--tx);overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--hd);font-weight:700;line-height:1.15}
@@ -451,6 +451,45 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
 .ex:not(.sol) .fix{display:none}
 .fb .rest{color:var(--c)}
 
+/* ===== Standard 22.12.2026: same sizes, whole exercises, sticky word bank / text / film, dashed solutions ===== */
+.hero h1{font-size:32.5px}.exh h3{font-size:22.5px}
+@media(max-width:700px){.hero h1{font-size:27px}.exh h3{font-size:19.5px}}
+#nav .nb>a{font-size:13.5px;margin-bottom:.2rem}
+#nav .nb .nums a{font-size:15px}
+#nav #snd{font-size:12.5px;min-height:34px;padding:.15rem .5rem}
+@media(min-width:901px){
+ :root{--nav:178px}
+ #nav{padding:.8rem .5rem .8rem 12px}#nav .nrow{gap:.6rem}
+ #nav .nb .nums{gap:5px}#nav .nb .nums a{width:33px;height:33px;border-radius:8px}
+ #nav .nb .nums a.cur{box-shadow:0 0 0 2px var(--cl),0 0 0 3.5px var(--c)}
+}
+@media(max-width:900px){#nav .nb>a{margin:0;font-size:12px}#nav .nb .nums a{width:36px;height:36px;font-size:14px}}
+@media(min-width:901px) and (pointer:fine){.ex .btn,.opt,.slot,.chip,.tile,.ans,.gap{min-height:38px}}
+@media(max-width:700px){.exh .tools{gap:.25rem}.exh .tools .src,.exh .tools .tog,.exh .tools .fsb,.exh .tools .seg button{padding-left:.42rem;padding-right:.42rem}}
+.stk{position:sticky;top:var(--nt,0);z-index:6;box-shadow:0 6px 10px -8px rgba(41,37,32,.35)}
+body.pres .stk{top:0}
+.slot.ok,.slot.bad{border-style:solid}
+.ex:not(.sol) .fix{display:none}
+.ex.sol .fix:not(.why),.lsk{display:inline-block;border:2px dashed var(--ok);border-radius:8px;background:#fff;color:var(--ok);font-weight:800;padding:.05rem .5rem;line-height:1.5}
+.ex.sol .fix.dup{display:none}
+.ex.sol .lsg{border:2px dashed var(--ok)!important;background:#fff;color:var(--ok)}
+.fb .lsk{margin-left:.3rem}
+.ex .mk.n{color:var(--bad)}.ex .mk.y{color:var(--ok)}.slot .chip{line-height:1.4}.row>.mk{order:1}.row>.fix{order:2}
+@media(min-width:901px){.film .vid{position:sticky;top:.6rem}}
+.bk2.stk{background:#fff}
+@media(min-width:1100px){.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem;align-items:start}.two .sub3{margin-top:0}.two .self .row{flex-wrap:nowrap;line-height:1.3;padding:.25rem .6rem}.two .self .stars{flex:none;display:flex}.two .self .stars button{min-width:34px;padding:0}}
+
+/* ===== frames 22.12.2026: a frame always grows with its words, nothing leaves it ===== */
+.slot,.chip,.tile,.opt,.gap,.fix,.lf,.rt{max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.slot{height:auto}
+.slot .chip{white-space:normal;line-height:1.35;min-height:0;text-align:center}.slot.wide .chip{text-align:left}
+.bank .chip,.bsk .chip{white-space:normal;line-height:1.3}
+.bsk{min-width:0}.bsk .chip{min-width:0;overflow-wrap:anywhere}
+.zf.row{flex-wrap:nowrap}.zf .zp{width:100%;min-width:0}
+.ctl .btn{flex:none}.ctl{flex-wrap:wrap}
+.face{overflow:hidden}.face>div{max-width:100%;overflow-wrap:break-word}
+@media(max-width:700px){#wcard .face{font-size:1.4rem;line-height:1.2;padding:.6rem}#wcard .face img{max-height:min(5rem,13vh);margin-bottom:.3rem}}
+
 [hidden]{display:none!important}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/dcl-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
@@ -461,7 +500,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
     <nav class="units" aria-label="Unterricht">
       <span class="cur zw" aria-current="page">Zwischenstation</span>
       <span class="lab">Lektion 31 · Unterricht</span>
-      <a target="_self" href="../bf-a22-l31-5/">5</a><a target="_self" href="https://claude.ai/artifact/HFUokGmLW9NCSD1mWigeRb">7</a><a target="_self" href="https://claude.ai/artifact/CdkiAzDrM155okQThGEt4Q">8</a>
+      <a target="_self" href="../bf-a22-l31-5/">5</a><a target="_self" href="../bf-a22-l31-7/">7</a><a target="_self" href="../bf-a22-l31-8/">8</a>
     </nav>
   </div>
   <div class="hero">
@@ -525,7 +564,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
     <div class="exh"><span class="num">3</span><h3>Wie ist die Reihenfolge?</h3><div class="tools"><span class="src kb">KB S. 22 · Ü 1</span></div></div>
     <p class="task">Lies die Sätze und tippe sie in der richtigen Reihenfolge an. Sieh dann den Film, Teil 1.<span class="bsp">Beispiel: 1 = b) Was machst du?</span></p>
     <button class="btn ghost vbtn" aria-expanded="false">📺 Film ansehen</button>
-    <div class="film"><div class="pgw"><div class="rows" id="u3b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster1.jpg" src="media/kleidung_teil1.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 1</figcaption></figure></div>
+    <div class="film"><div class="rows" id="u3b"></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster1.jpg" src="media/kleidung_teil1.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 1</figcaption></figure></div>
 
   </div>
   <div class="ex" id="u4" data-n="4" data-chk>
@@ -543,7 +582,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
     <div class="exh"><span class="num">5</span><h3>Welches Bild passt?</h3><div class="tools"><span class="src kb">KB S. 22 · Ü 2a</span></div></div>
     <p class="task">Was glaubst du? Zieh das Bild zum Satz oder tippe erst auf das Bild, dann auf die Lücke. Vergleiche mit deiner Partnerin / deinem Partner.<span class="bsp">Beispiel: „Ich glaube, Satz 3 passt zu Bild A.“ – „Ja, das glaube ich auch.“ / „Nein, ich glaube, er passt zu Bild B.“</span></p>
     <div class="bank pbank" data-reuse id="u5k"></div>
-    <div class="pgw"><div class="c2" id="u5b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div>
+    <div class="c2" id="u5b"></div>
     <div class="ctl"><button class="btn" id="u5r">Nochmal</button><button class="btn nx">Nächste Aufgabe ↓</button></div>
 
   </div>
@@ -552,7 +591,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
     <p class="task">a) Hier sind eure Antworten aus Aufgabe 5. Seht den Film und korrigiert. b) Beantwortet die Frage.<span class="bsp">Beispiel: Satz 3 → Bild A</span></p>
     <div class="bank" data-reuse id="u6k"></div>
     <button class="btn ghost vbtn" aria-expanded="false">📺 Film ansehen</button>
-    <div class="film"><div class="pgw"><div class="c2" id="u6b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster2.jpg" src="media/kleidung_teil2.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 2: Am besten gefällt mir sein Hut</figcaption></figure></div>
+    <div class="film"><div class="c2" id="u6b"></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster2.jpg" src="media/kleidung_teil2.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 2: Am besten gefällt mir sein Hut</figcaption></figure></div>
 
   </div>
 </section>
@@ -575,7 +614,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
     <p class="task">a) Ergänze die Endungen. b) Sieh Teil 3. Was antwortet Mark? c) Was ist Marks Tipp?<span class="bsp">Beispiel: die blau<b>e</b> Jacke</span></p>
     <div class="bk2"><div class="bank" data-reuse id="u8k"></div><div class="bank" id="u8a"></div></div>
     <button class="btn ghost vbtn" aria-expanded="false">📺 Film ansehen</button>
-    <div class="film"><div class="pgw"><div class="rows" id="u8b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster3.jpg" src="media/kleidung_teil3.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 3</figcaption></figure></div>
+    <div class="film"><div class="rows" id="u8b"></div><figure class="vid"><video controls preload="metadata" playsinline poster="media/poster3.jpg" src="media/kleidung_teil3.mp4"></video><figcaption><span class="src kb">KB S. 22 · Film</span> Kleidung, Teil 3</figcaption></figure></div>
 
   </div>
 </section>
@@ -586,7 +625,7 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
     <div class="exh"><span class="num">9</span><h3>Die rote Hose, eine rote Hose</h3><div class="tools"><span class="src zu">✚ Zusatz</span><button class="tog snd-t" aria-pressed="false">Ton aus</button></div></div>
     <p class="task">Lies die Beispiele. Welche Endung passt? Wähle dann das richtige Wort.<span class="bsp">Beispiel: Sie trägt eine <b>gelbe</b> Jacke.</span></p>
     <div class="ex7"><p>Die rot<span class="v">e</span> Hose ist toll. <button class="say" data-t="Die rote Hose ist toll." aria-label="Vorlesen">🔊</button></p><p>Das ist ein elegant<span class="v">es</span> Kleid. <button class="say" data-t="Das ist ein elegantes Kleid." aria-label="Vorlesen">🔊</button></p><p>Oliver trägt ein grau<span class="v">es</span> T-Shirt. <button class="say" data-t="Oliver trägt ein graues T-Shirt." aria-label="Vorlesen">🔊</button></p><p>Der Mann trägt einen grau<span class="v">en</span> Hut. <button class="say" data-t="Der Mann trägt einen grauen Hut." aria-label="Vorlesen">🔊</button></p></div>
-    <div class="pgw"><div class="c9 rows" id="u9b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div>
+    <div class="c9 rows" id="u9b"></div>
     <div class="ctl" style="margin-top:.6rem"><button class="btn ghost" id="gkB" aria-expanded="false">📘 Grammatik-Karte</button></div>
     <div class="gk" id="gk">
       <h4>Grammatik-Karte: Adjektive vor dem Nomen</h4>
@@ -629,9 +668,9 @@ body.pres .pbank .chip img{height:min(40vh,420px)}
   <div class="ex" id="u11" data-n="11" data-chk>
     <div class="exh"><span class="num">11</span><h3>Mini-Test und Das kann ich schon</h3><div class="tools"><span class="src zu">✚ Zusatz</span></div></div>
     <p class="task">a) Was ist richtig? Wähle.<span class="bsp">Beispiel: Oliver braucht <b>eine Hose</b>.</span></p>
-    <div class="pgw"><div class="rows" id="u11b"></div><div class="pager"><button class="btn ghost pgP">← Zurück</button><span class="cnt pgC"></span><button class="btn ghost pgN">Weiter →</button></div></div>
-    <div class="sub3">b) Das kann ich schon</div>
-    <div class="self" id="self"></div>
+    <div class="two"><div class="rows" id="u11b"></div>
+    <div><div class="sub3">b) Das kann ich schon</div>
+    <div class="self" id="self"></div></div></div>
 
   </div>
 </section>
@@ -708,7 +747,7 @@ $$('.ex[data-chk]').forEach(ex=>{
 });
 const stars=r=>r>=.9?'★★★':r>=.6?'★★☆':r>0?'★☆☆':'☆☆☆';
 const navDone=(n,on)=>{const a=$(`#nav a[data-n="${n}"]`);if(a)a.classList.toggle('done',on)};
-const clr=el=>{$$('.fix,.mk,.hintm',el).forEach(x=>x.remove());[el,...$$('.ok,.bad,.hint',el)].forEach(x=>x.classList.remove('ok','bad','hint'))};
+const clr=el=>{$$('.fix,.mk,.hintm',el).forEach(x=>x.remove());[el,...$$('.ok,.bad,.hint,.lsg',el)].forEach(x=>x.classList.remove('ok','bad','hint','lsg'))};
 const mark=(el,res,correct,at)=>{/* res: 'ok'|'hint'|'bad' */
   const tgt=at||el;
   if(res==='bad'&&correct!=null)tgt.insertAdjacentHTML('afterend',`<span class="fix">${esc(correct)}</span>`);
@@ -732,7 +771,9 @@ const status=(ex,E)=>{const f=$('.fb',ex),ps=started(E),all=E.items(),its=inPart
   f.innerHTML=(multi?`Teil ${[...ps].sort().join(' + ')}: `:'')+`${ok} / ${tot} Punkte<span class="st">${stars(r)}</span>`+(open?`Noch ${open} offen.`:r===1?'Super!':'Korrigiere die Fehler und prüfe noch einmal.')+(rest.length&&r===1?` <span class="rest">Jetzt Teil ${rest[0]}.</span>`:'');
   f.classList.add('on');solBtn(ex,ok<tot);navDone(ex.dataset.n,all.every(x=>has(E,x)))};
 const checkAll=id=>{const ex=$('#'+id),E=EX[id];ex.classList.remove('sol');inParts(E,started(E)).forEach(x=>{(E.clr||clr)(x);if(has(E,x))addMk(x,!!E.ck(x))});status(ex,E)};
-const showSol=id=>{const ex=$('#'+id),E=EX[id];inParts(E,started(E)).forEach(x=>{if(!has(E,x)){(E.clr||clr)(x);E.ck(x)}});ex.classList.add('sol');if(E.sol)E.sol();const f=$('.fb',ex);if(ex.dataset.mode==='one'&&!f.classList.contains('on'))status(ex,E);f.append(' Vergleiche mit den Lösungen.');solBtn(ex,false)};
+/* Lösungen: the right option itself gets a dashed green frame; own wrong answer stays red */
+const markSol=x=>{const f=$('.fix:not(.why)',x);if(!f)return;const o=$$('.opt',x).find(b=>b.dataset.v===f.textContent.replace(/^-/,''));if(o&&o.offsetParent){o.classList.add('lsg');f.classList.add('dup')}};
+const showSol=id=>{const ex=$('#'+id),E=EX[id];inParts(E,started(E)).forEach(x=>{if(!has(E,x)||!hasMk(x)){(E.clr||clr)(x);const g=E.ck(x);if(has(E,x))addMk(x,!!g)}});ex.classList.add('sol');E.items().forEach(markSol);if(E.sol)E.sol();const f=$('.fb',ex);if(ex.dataset.mode==='one'&&!f.classList.contains('on'))status(ex,E);f.innerHTML=f.innerHTML.replace('Korrigiere die Fehler und prüfe noch einmal.','');f.insertAdjacentHTML('beforeend',' <span class="lsk">Lösung</span> Vergleiche.');solBtn(ex,false)};
 const resetEx=id=>{const ex=$('#'+id);ex.classList.remove('sol');EX[id].r();const f=$('.fb',ex);f.classList.remove('on');f.innerHTML='';solBtn(ex,false);navDone(ex.dataset.n,false)};
 /* einzeln: called after each answer */
 const ans=el=>{const ex=el.closest('.ex'),E=ex&&EX[ex.id];if(!E)return;
@@ -824,7 +865,7 @@ $('#u3b').addEventListener('click',e=>{const el=e.target.closest('.ord');if(!el)
 /* ---------- Ü4 Was braucht Oliver? ---------- */
 const S4=[['eine Hose',1],['ein Hemd'],['eine Sommerjacke',1],['einen Hut'],['eine Mütze'],['ein paar coole T-Shirts',1],['Socken'],['Sandalen']];
 EX.u4={r(){$('#u4b').innerHTML=shuf(S4).map(([w,r])=>`<button class="opt" aria-pressed="false"${r?' data-r="1"':''}>${w}</button>`).join('');$('#u4r').hidden=true},
-  items:()=>[$('#u4b')],has:el=>!!$('.opt[aria-pressed=true]',el),sol:()=>{$('#u4r').hidden=false},w:()=>3,done:el=>$$('.opt[aria-pressed=true]',el).length===3,
+  items:()=>[$('#u4b')],has:el=>!!$('.opt[aria-pressed=true]',el),sol:()=>{$('#u4r').hidden=false;$$('#u4b .opt[data-r]:not(.ok)').forEach(b=>b.classList.add('lsg'))},w:()=>3,done:el=>$$('.opt[aria-pressed=true]',el).length===3,
   clr:el=>{clr(el);$('#u4r').hidden=true},
   ck:el=>{EX.u4.clr(el);const on=$$('.opt[aria-pressed=true]',el);on.forEach(b=>b.classList.add(b.dataset.r?'ok':'bad'));el._pts=on.filter(b=>b.dataset.r).length;$('#u4r').hidden=el._pts!==3;return el._pts===3},score:()=>$('#u4b')._pts};
 $('#u4b').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';if(!on&&$$('#u4b .opt[aria-pressed=true]').length>2)return;b.setAttribute('aria-pressed',!on);ans($('#u4b'))});
@@ -886,6 +927,10 @@ const SELF=['Ich kann den Film „Kleidung“ verstehen.','Ich kann Kleidung und
 $('#self').innerHTML=SELF.map((s,i)=>`<div class="row"><span>${esc(s)}</span><span class="stars" data-i="${i}">${[1,2,3].map(k=>`<button data-k="${k}" aria-label="${k} Sterne">★</button>`).join('')}</span></div>`).join('');
 $('#self').addEventListener('click',e=>{const b=e.target.closest('.stars button');if(!b)return;const k=+b.dataset.k;$$('button',b.parentNode).forEach(x=>x.classList.toggle('on',+x.dataset.k<=k))});
 
+
+/* ---------- standard 22.12.2026: a word bank stays on the screen when it leaves enough room for the items ---------- */
+const stkBanks=()=>{document.documentElement.style.setProperty('--nt',(innerWidth<=900?$('#nav').offsetHeight:0)+'px');$$('.ex .bank').forEach(b=>{const p=b.parentElement.classList.contains('bk2')?b.parentElement:b;p.classList.toggle('stk',p.offsetHeight>0&&p.offsetHeight<innerHeight*.34)})};
+stkBanks();addEventListener('resize',stkBanks);addEventListener('load',stkBanks);
 /* ---------- register Prüfen/Nochmal ---------- */
 Object.keys(EX).forEach(id=>{EX[id].r();const ex=$('#'+id);
   $('.btn.pr',ex).addEventListener('click',()=>checkAll(id));
@@ -914,7 +959,7 @@ $('#pPrev').addEventListener('click',()=>pShow(pi-1));$('#pNext').addEventListen
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('pres'))pClose()});
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('pres'))return;if(e.target.matches&&e.target.matches('input,textarea,select'))return;if(e.key==='Escape')pClose();else if(e.key==='ArrowRight'||e.key==='PageDown')pShow(pi+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pShow(pi-1)});
 /* ---------- tools ---------- */
-let z=100;const setZ=v=>{z=Math.max(70,Math.min(170,v));document.documentElement.style.fontSize=(112.5*z/100)+'%';$('#z0').textContent=z+'%';redraw();redrawPagers()};
+let z=100;const setZ=v=>{z=Math.max(70,Math.min(170,v));document.documentElement.style.fontSize=(104.2*z/100)+'%';$('#z0').textContent=z+'%';redraw();redrawPagers()};
 $('#zM').addEventListener('click',()=>setZ(z-10));$('#zP').addEventListener('click',()=>setZ(z+10));$('#z0').addEventListener('click',()=>setZ(100));
 const cv=$('#cv'),cx=cv.getContext('2d');let tool='point',col='#C0392B',strokes=[],hist=[],cur=null;
 const COLS6=['#C0392B','#2E6DB4','#247A46','#D68910','#8E44AD','#292520'];
