@@ -837,12 +837,19 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 .ex .ubar-h .ubar{margin:0 0 6px}
 </style>
 
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/dcl-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
+<style id="picfix">/* 2026-12-22: whole pictures visible, never cropped */
+.mface img,.pk img,.ph img{object-fit:contain!important;background:#faf6ee}
+#ex4 .k2 .ph{height:auto!important}
+#ex4 .k2 .ph img{height:auto!important;aspect-ratio:auto}
+#ex5 .pk{height:clamp(104px,calc(20 * var(--vhz,1vh)),168px)}
+#ex8 .ph3 .ph{height:clamp(104px,calc(19 * var(--vhz,1vh)),160px)!important}
+@media(max-width:600px){#ex5 .pk{height:clamp(80px,22vw,110px)}#ex8 .ph3 .ph{height:90px!important}}
+</style><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/dcl-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
 <body>
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><span class="l cur" aria-current="page">2</span><a target="_self" class="l" href="../bf-a11-l03-3/">3</a><a target="_self" class="l" href="../bf-a11-l03-4/">4</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><span class="l cur" aria-current="page">2</span><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-3/">4</a><a target="_self" class="l" href="../bf-a11-l03-4/">5</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
   </div>
 </header>
 <section class="hero">
@@ -862,7 +869,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 
 <footer>
   <span>© Sofiia Baranivska | Deutsch Creator Lab</span>
-  <span class="lk"><a target="_self" href="../bf-a11-l03-1/">← Unterricht 1</a><a target="_self" href="../bf-a11-l03-3/">Unterricht 3 →</a></span>
+  <span class="lk"><a target="_self" href="../bf-a11-l03-1/">← Unterricht 1</a><a target="_self" href="../bf-a11-l03-verben/">Unterricht 3 →</a></span>
 </footer>
 <button id="top" type="button">↑ nach oben</button>
 <div class="toast" id="toast" role="status"></div>
