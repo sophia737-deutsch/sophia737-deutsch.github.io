@@ -1269,8 +1269,8 @@ function onRelayout(fn){let q=0;const go=()=>{if(q)return;q=requestAnimationFram
 const BLOCKS=[
  {id:'b1',name:'Einstieg',sub:'Welches Land ist das?',ex:[1]},
  {id:'b2',name:'Landkarte',sub:'Städte hören, sprechen, finden',ex:[2,3,4]},
- {id:'b3',name:'Sprechen',sub:'Wo ist Wien? · Bewegungspause',ex:[5,'move']},
- {id:'b4',name:'Grammatik',sub:'in Österreich, in der Schweiz',ex:[6,7,8,9]},
+ {id:'b3',name:'Grammatik',sub:'in Österreich, in der Schweiz · Bewegungspause',ex:[5,6,7,8,'move']},
+ {id:'b4',name:'Sprechen',sub:'Wo ist Wien?',ex:[9]},
  {id:'b5',name:'Städte',sub:'Wo ist das? · Vier gewinnt',ex:[10,11]},
  {id:'b6',name:'Abschluss',sub:'Test · Reflexion · Hausaufgabe',ex:[12],after:'refl'}];
 const SRC={kb:s=>`<span class="src kb">KB ${s}</span>`,ab:s=>`<span class="src ab">AB ${s}</span>`,zs:()=>`<span class="src zs">✚ Zusatz</span>`};
@@ -1457,9 +1457,9 @@ defB(4,{title:'Stadt-Jagd 🎯',src:SRC.zs(),check:false,again:true,sound:true,
   CITIES.forEach(([n])=>{const d=dotEl(n,'Stadt');if(n==='Berlin')d.classList.add('hit');d.onclick=()=>{if(!run||d.classList.contains('hit'))return;const q=Q[0];end(q,n===q,'Das ist nicht '+esc(q)+'.')};m.append(d)});
   left=10;bar();info();msg.textContent=lead(S)+'Drückt „Start“.';body.append(box)}});
 
-/* 5 Dialoge */
+/* 9 Dialoge */
 const DECK=[...['Wien','Berlin','Zürich','Vaduz','Hamburg','Graz','Bern','Köln','Basel','München','Frankfurt am Main','Düsseldorf','Dresden'].map(n=>['📍',n,up(INL[CITIES.find(c=>c[0]===n)[3]])]),...['Deutschland','Österreich','Liechtenstein','die Schweiz','die Ukraine'].map(n=>['🌍',n,'In Europa'])];
-def(5,{title:'Spielt Dialoge.',src:SRC.kb('S. 23, Ü. 4c'),check:false,again:true,sound:true,
+def(9,{title:'Spielt Dialoge.',src:SRC.kb('S. 23, Ü. 4c'),check:false,again:true,sound:true,
  ins:'A nimmt eine Karte und fragt. B antwortet. Klick auf die Karte: Beispiel. Du sagst „Ich weiß nicht.“? Dann antwortet C.',
  html:()=>`<div class="d2"><div class="dl"><div class="model">◆ Wo ist Wien?<br>○ In Österreich natürlich. Ist doch klar!<br>○ Ich weiß nicht.</div>${PREP}</div><div class="deck"><button type="button" class="dcard"></button><div class="dcount"></div><div class="ctl"><button type="button" data-d="-1">←</button><button type="button" class="main" data-d="1">Weiter →</button><button type="button" data-d="mix">🔀 Mischen</button></div></div></div>`,
  wire:ex=>{let order=DECK.slice(),i=0,back=false;
@@ -1470,9 +1470,9 @@ def(5,{title:'Spielt Dialoge.',src:SRC.kb('S. 23, Ü. 4c'),check:false,again:tru
   ex.addEventListener('click',e=>{if(e.target.closest('.dcard')){back=!back;flipS(ex);paint();return}const b=e.target.closest('[data-d]');if(!b)return;
    if(b.dataset.d==='mix'){order=shuffle(DECK);i=0}else{i=(i+ +b.dataset.d+order.length)%order.length}back=false;flipS(ex);paint()})}});
 
-/* 6 Wie heißen die Länder? */
+/* 5 Wie heißen die Länder? */
 const LAND=[['eDsundatchl','Deutschland',48,38],['iteLeschinnte','Liechtenstein',50,93],['zSechiw','Schweiz',18,93],['rÖishterec','Österreich',78,79]];
-defB(6,{title:'Wie heißen die Länder? Ergänze in der Landkarte.',src:SRC.ab('S. 26, Ü. 7a'),check:true,
+defB(5,{title:'Wie heißen die Länder? Ergänze in der Landkarte.',src:SRC.ab('S. 26, Ü. 7a'),check:true,
  ins:'Klick die Buchstaben der Reihe nach. Das Wort steht dann in der Karte. Buchstaben im Wort klicken = zurück. <b>Beispiel:</b> liBern → Berlin',
  units:ex=>$$('.an',ex),hasAnswer:u=>!!$('.built .lt2',u),
  checkUnit:(u,show)=>{const b=$('.built',u),ok=$$('.lt2',b).map(x=>x.textContent).join('')===u.dataset.t;if(show){b.classList.add(ok?'ok':'bad');if(!ok)u.insertAdjacentHTML('beforeend',`<span class="ifb">${u.dataset.t}</span>`)}return ok?[1,1]:[0,1]},
@@ -1484,25 +1484,25 @@ defB(6,{title:'Wie heißen die Länder? Ergänze in der Landkarte.',src:SRC.ab('
    (first?[...q]:shuffleNot([...q])).forEach(c=>{const b=h('button',{type:'button',class:'lt2'},c);b.onclick=()=>{(b.parentNode===bl?bank:bl).append(b);upd()};bank.append(b)});m.append(slot);L.append(u)});
   body.append(h('div',{class:'mapg'},m,L))}});
 
-/* 7 Wo sind die Städte? */
+/* 6 Wo sind die Städte? */
 const ST7=[['Weimar','de',48.8,47.1,24,53],['Vaduz','li',32.2,85.7,50,93],['Luzern','ch',21.6,86.5,17,94],['Salzburg','at',62.8,79.9,80,85]];
-def(7,{title:'Wo sind die Städte? Ergänze in der Landkarte.',src:SRC.ab('S. 26, Ü. 7b'),check:true,
+def(6,{title:'Wo sind die Städte? Ergänze in der Landkarte.',src:SRC.ab('S. 26, Ü. 7b'),check:true,
  ins:'Lies die Sätze. Zieh die Städte auf die Karte.',
  html:()=>`<div class="mapg"><div class="mapw noovl"><img src="img/mapn.jpg" alt="Landkarte ohne Namen"><svg class="ldr" viewBox="0 0 100 100" preserveAspectRatio="none">${ST7.map(([,,x,y,a,b])=>`<path d="M${x} ${y}L${a} ${b}"/>`).join('')}</svg>${ST7.map(([n,,x,y,a,b])=>`<i class="sdot" style="left:${x}%;top:${y}%"></i><span class="drop mdrop" data-k="${n}" style="left:${a}%;top:${b}%"></span>`).join('')}${['Berlin','Wien','Bern'].map(n=>`<i class="sdot k" style="left:${CP[n][0]}%;top:${CP[n][1]}%"></i><span class="stl${n==='Wien'?' w':n==='Bern'?' b':''}" style="left:${CP[n][0]}%;top:${CP[n][1]}%">${n}</span>`).join('')}</div>
  <div><div class="bank">${chipsH(ST7.map(s=>s[0]))}</div><div class="s7">${ST7.map(([n,k])=>`<p>${n} ist <b>${INL[k]}</b>.</p>`).join('')}</div></div></div>`,
  units:ex=>$$('.drop',ex),checkUnit:(d,show)=>dropCheck(d,show),clearUnit:d=>clearDrop(d),hasAnswer:d=>!!$('.wchip',d)});
 
-/* 8 Regel */
+/* 7 Regel */
 const GK=()=>`<p><b>Wo? → in</b> + Stadt: in Wien, in Berlin</p><p><b>Wo? → in</b> + Land: in Deutschland, in Österreich, in Liechtenstein</p><p>❗ <b>die</b> Schweiz → <b>in <em>der</em></b> Schweiz</p>
  <p class="ua">На питання «Wo?» (де?) відповідаємо з <b>in</b>. Більшість країн не мають артикля, тому кажемо просто <b>in Deutschland</b>. Швейцарія має артикль <b>die</b>, і після in він змінюється на <b>der</b>: <b>in der Schweiz</b>. Схоже в англійській: in Germany, але in <b>the</b> USA.</p>
  <p><b>Beispiele:</b></p><ul><li>Wo ist Graz? – In Österreich.</li><li>Wo ist Bern? – In der Schweiz.</li></ul>`;
-def(8,Object.assign({title:'Ergänze die Regel.',src:SRC.ab('S. 26, Ü. 7c'),check:true,gk:GK,
+def(7,Object.assign({title:'Ergänze die Regel.',src:SRC.ab('S. 26, Ü. 7c'),check:true,gk:GK,
  ins:'Lies die Sätze links. Was passt: in oder in der? Öffne dann die Grammatik-Karte.',
  html:()=>`<div class="rg"><div class="s7">${ST7.map(([n,k])=>`<p>${n} ist ${INL[k]}.</p>`).join('')}<div class="hint8">💬 Die Schweiz hat einen Artikel.</div></div><div class="rbox"><b>Wo?</b>${[['in','Deutschland'],['in','Österreich'],['in','Liechtenstein'],['in der','Schweiz']].map(([a,l],k)=>`<div class="ln">${IP(`{{${a}|${a==='in'?'in der':'in'}}}`)} <span>${l}</span>${k===3?' ❗':''}</div>`).join('')}</div></div>`},IPX));
 
-/* 9 Koffer packen */
+/* 8 Koffer packen */
 const KOF=[['de',['Weimar','Hamburg','Köln','Dresden']],['at',['Graz','Salzburg']],['ch',['Bern','Zürich','Basel','Luzern']],['li',['Vaduz']]];
-def(9,{title:'Koffer packen 🧳',src:SRC.zs(),check:true,gk:GK,
+def(8,{title:'Koffer packen 🧳',src:SRC.zs(),check:true,gk:GK,
  ins:'Wo sind die Städte? Pack die Koffer. <b>Beispiel:</b> Wien → in Österreich',
  html:()=>`<div class="bank">${shuffleNot(KOF.flatMap(([k,w])=>w.map(x=>[k,x]))).map(([k,x])=>`<button type="button" class="wchip" data-k="${k}">${x}</button>`).join('')}</div>
  <div class="kofs">${KOF.map(([k])=>`<div class="kof ${k}"><i class="kh"></i><h4>${INL[k]}</h4>${k==='at'?'<span class="kb0">Wien</span>':''}<div class="drop" data-k="${k}" data-multi="1"></div></div>`).join('')}</div>`,
