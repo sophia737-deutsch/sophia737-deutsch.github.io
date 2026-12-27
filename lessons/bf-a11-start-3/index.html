@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start · Unterricht 3 · Begrüßung, Monate, Jahreszeiten</title>
+<title>Start · Unterricht 4 · Begrüßung, Monate, Jahreszeiten</title>
 <meta name="claude:search" content="Interaktive Deutschstunde A1 für Kinder (Beste Freunde PLUS A1.1, Start): Aussprache ei und ie, Begrüßungen am Morgen, Tag, Abend und in der Nacht, die zwölf Monate und die vier Jahreszeiten. Kinder ziehen Wörter zu Fotos aus dem Kursbuch, hören Audio, bauen Monate aus Silben, spielen ein Partnersuchspiel und machen einen Mini-Test. Helles Arbeitsblatt im Stil eines Schulbuchs mit Lehrerwerkzeugen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -319,13 +319,13 @@ footer .lk span{border:2px solid var(--line);border-radius:10px;padding:4px 14px
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-start-1/">1</a><span class="l off" title="kommt bald">2</span><span class="l cur" aria-current="page">3</span><span class="l off" title="kommt bald">Test</span></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-start-1/">1</a><span class="l off" title="kommt bald">2</span><span class="l off" title="kommt bald">3</span><span class="l cur" aria-current="page">4</span><a target="_self" class="l" href="../bf-a11-start-4/">5</a><span class="l off" title="kommt bald">Test</span></div>
   </div>
 </header>
 <section class="hero">
   <div class="in">
     <div>
-      <div class="kick">Start · Unterricht 3 · Begrüßung, Monate, Jahreszeiten</div>
+      <div class="kick">Start · Unterricht 4 · Begrüßung, Monate, Jahreszeiten</div>
       <h1>Guten Morgen! Die Monate und die Jahreszeiten</h1>
       <p>Beste Freunde PLUS A1.1 · Kursbuch S. 9–10 · Arbeitsbuch S. 7</p>
     </div>
@@ -339,7 +339,7 @@ footer .lk span{border:2px solid var(--line);border-radius:10px;padding:4px 14px
 
 <footer>
   <span>© Sofiia Baranivska | Deutsch Creator Lab</span>
-  <span class="lk"><a target="_self" class="fl" href="../bf-a11-start-1/">← Unterricht 1</a><span>Unterricht 4 →</span></span>
+  <span class="lk"><a target="_self" class="fl" href="../bf-a11-start-1/">← Unterricht 1</a><a target="_self" class="fl" href="../bf-a11-start-4/">Unterricht 5 →</a></span>
 </footer>
 <button id="top" type="button">↑ nach oben</button>
 <div class="toast" id="toast" role="status"></div>
@@ -561,6 +561,7 @@ body.pres #pbar{display:flex;position:fixed;left:50%;bottom:12px;transform:trans
 .photos img{height:clamp(110px,calc(27 * var(--vhz,1vh)),230px)}
 .order .drop{min-width:0}
 .regel{border-radius:12px;border-width:2px}
+.rt,.r1 .lt>b{color:#d3202f!important}.rt{font-style:normal;font-weight:900}.r1 .say small{color:var(--ink);display:inline-block;white-space:nowrap}@media(max-width:500px){.r1 .sounds{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))}.r1 .say{padding:2px 4px}.r1 .say small{margin-left:4px}.r1 .lt{gap:8px}.r1 .lt .br{flex:1;padding-left:8px}.r1 .lt>b{min-width:44px;font-size:30px}}
 </style>
 <script>
 (()=>{
@@ -645,16 +646,17 @@ def(7,{title:'Hört das Lied und singt mit.',src:SRC.kb('S. 9, Ü. 8'),check:fal
  <img class="wide" src="img/kb8.jpg" alt="Kinder singen in der Klasse „Guten Tag!“"></div>`});
 
 /* 2 rules */
-const SND=[['Ee',[['[eː]','Erde'],['[ɛ]','Ente'],['[ə]','Ende']]],['Gg',[['[g]','Gans'],['[k]','Tag']]],['Oo',[['[oː]','oder'],['[ɔ]','Orden']]],['Rr',[['[r]','Rand']]],['ei',[['[aɪ]','ein']]],['ie',[['[iː]','die']]]];
-const w=t=>`<button type="button" class="w" data-say="${esc(t)}">${esc(t)}</button>`;
+const SND=[['Ee',[['[eː]','[E]rde'],['[ɛ]','[E]nte'],['[ə]','End[e]']]],['Gg',[['[g]','[G]ans'],['[k]','Ta[g]']]],['Oo',[['[oː]','[o]der'],['[ɔ]','[O]rden']]],['Rr',[['[r]','[R]and']]],['ei',[['[aɪ]','[ei]n']]],['ie',[['[iː]','d[ie]']]]];
+const RT=s=>s.replace(/\[(.+?)\]/g,'<em class="rt">$1</em>'),NR=s=>s.replace(/[\[\]]/g,'');/* [x] = red letter */
+const w=t=>`<button type="button" class="w" data-say="${NR(t)}">${RT(t)}</button>`;
 def(1,{title:'Laute und Regeln: Oo Gg Rr Ee, ei, ie',src:SRC.zs(),check:false,sound:true,
  ins:'Klick auf ein Wort und hör zu. Lies dann die Regeln.',
- html:()=>`<div class="r1"><div class="sounds">${SND.map(([l,a])=>`<div class="lt"><b>${l}</b><div class="br">${a.map(([s,x])=>`<button type="button" class="say" data-say="${x}">${s}<small>${x}</small></button>`).join('')}</div></div>`).join('')}</div>
+ html:()=>`<div class="r1"><div class="sounds">${SND.map(([l,a])=>`<div class="lt"><b>${l}</b><div class="br">${a.map(([s,x])=>`<button type="button" class="say" data-say="${NR(x)}">${s}<small>${RT(x)}</small></button>`).join('')}</div></div>`).join('')}</div>
  <div class="regel"><h4>Regeln · Oo Gg Rr Ee · ei · ie</h4><ol>
- <li><b>Die Betonung liegt meistens auf der ersten Silbe.</b><span>У німецькій мові наголос найчастіше стоїть на кореневому складі; у простих словах це здебільшого перший склад: ${w('Anna')}, ${w('Garten')}, ${w('Tante')}.</span></li>
- <li><b>ie = langes [iː]. Das e hört man nicht.</b><span>У буквосполученні ie буква e не читається. Вона лише вказує на довготу звука: ${w('die')} [diː], ${w('sie')} [ziː].</span></li>
- <li><b>ei spricht man [aɪ].</b><span>Дифтонг (буквосполучення) ei читається подібно до українського «ай» [ai]: ${w('ein')} [ain], ${w('nein')} [nain].</span></li>
- <li><b>r spricht man hinten im Hals.</b><span>Звук [r] значно відрізняється від українського р. Він схожий на звук, що з'являється під час полоскання горла: ${w('Rand')}, ${w('Orden')}. У кінці слова r вимовляється дуже невиразно і нагадує щось середнє між [a] і [ɛ]: ${w('der')}, ${w('er')}, ${w('oder')}.</span></li>
+ <li><b>Die Betonung liegt meistens auf der ersten Silbe.</b><span>У німецькій мові наголос найчастіше стоїть на кореневому складі; у простих словах це здебільшого перший склад: ${w('[A]nna')}, ${w('G[a]rten')}, ${w('T[a]nte')}.</span></li>
+ <li><b><em class="rt">ie</em> = langes [iː]. Das <em class="rt">e</em> hört man nicht.</b><span>У буквосполученні <em class="rt">ie</em> буква <em class="rt">e</em> не читається. Вона лише вказує на довготу звука: ${w('d[ie]')} [diː], ${w('s[ie]')} [ziː].</span></li>
+ <li><b><em class="rt">ei</em> spricht man [aɪ].</b><span>Дифтонг (буквосполучення) <em class="rt">ei</em> читається подібно до українського «ай» [ai]: ${w('[ei]n')} [ain], ${w('n[ei]n')} [nain].</span></li>
+ <li><b><em class="rt">r</em> spricht man hinten im Hals.</b><span>Звук [r] значно відрізняється від українського р. Він схожий на звук, що з'являється під час полоскання горла: ${w('[R]and')}, ${w('O[r]den')}. У кінці слова <em class="rt">r</em> вимовляється дуже невиразно і нагадує щось середнє між [a] і [ɛ]: ${w('de[r]')}, ${w('e[r]')}, ${w('ode[r]')}.</span></li>
  </ol></div></div>`});
 
 /* 3 letters */
