@@ -849,7 +849,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-start-1/">1</a><a target="_self" class="l" href="../bf-a11-start-alphabet/">2</a><a target="_self" class="l" href="../bf-a11-start-wochentage/">3</a><a target="_self" class="l" href="../bf-a11-start-begruessung/">4</a><a target="_self" class="l" href="../bf-a11-start-3/">5</a><a target="_self" class="l" href="../bf-a11-start-monate-diktat/">6</a><span class="l cur" aria-current="page">7</span><a target="_self" class="l" href="../bf-a11-start-zahlen-diktat/">8</a><span class="l off" title="kommt bald">Test</span></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-start-1/">1</a><a target="_self" class="l" href="../bf-a11-start-alphabet/">2</a><a target="_self" class="l" href="../bf-a11-start-wochentage/">3</a><a target="_self" class="l" href="../bf-a11-start-begruessung/">4</a><a target="_self" class="l" href="../bf-a11-start-3/">5</a><a target="_self" class="l" href="../bf-a11-start-monate-diktat/">6</a><span class="l cur" aria-current="page">7</span><a target="_self" class="l" href="../bf-a11-start-zahlen-diktat/">8</a><a target="_self" class="l" href="../bf-a11-start-farben/">9</a><a target="_self" class="l" href="../bf-a11-start-farben-diktat/">10</a><a target="_self" class="l" href="../bf-a11-start-wiederholung/">11</a><span class="l off" title="kommt bald">Test</span></div>
   </div>
 </header>
 <section class="hero">
@@ -1307,7 +1307,7 @@ button.ngb{cursor:pointer}.ngb.on{border-color:var(--selb);background:var(--sel)
 .sch10{display:block;margin:0 auto .7rem;height:clamp(200px,calc(50 * var(--vhz,1vh)),460px);max-width:100%;object-fit:contain}#ex10 .items{justify-content:center}#ex10 .it{justify-content:center}
 .k11x h4{font-size:1.25rem!important;margin-bottom:.4rem}.k11x h4 small{font:700 1rem Nunito,sans-serif;color:var(--mute)}.b18.k11x .drop{min-height:clamp(110px,calc(26 * var(--vhz,1vh)),200px)}
 .zq{display:flex;align-items:center;gap:.5rem;min-height:var(--bh);font-weight:800;min-width:0}.zq0{grid-column:1/-1}.zq .dg{flex:0 0 2.1rem}
-#ex10 .it .lab{flex:0 0 auto}#ex12 .sch em{color:#2f6fd6}#ex12 .r8,#ex12 .bank{margin-bottom:.5rem}
+#ex10 .it .lab{flex:0 0 auto}#ex12 .sch em{color:#2f6fd6}#ex12 .r8,#ex12 .bank{margin-bottom:.5rem}#ex12 .audrow{flex:1 1 420px}
 .ko{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem}.kz{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.35rem .7rem}.kz .iopt{font-size:1.1rem}.plz{font:600 1.2rem Fredoka,sans-serif}.kr{font-weight:900;color:var(--mute);margin-left:auto}
 .kopf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}.kf{display:grid;gap:.4rem;justify-items:center}.kf .drop{margin:0;min-width:min(9rem,100%)}.kn{width:clamp(84px,calc(19 * var(--vhz,1vh)),150px);aspect-ratio:1.15;border-radius:14px;display:grid;place-items:center}.kn i{font:700 clamp(44px,calc(11 * var(--vhz,1vh)),84px)/1 Fredoka,sans-serif;color:var(--lk);display:block}
 @container b (max-width:900px){.bau,.ko,.z8{grid-template-columns:minmax(0,1fr)}.sch10{height:auto;max-height:340px;width:auto}}
@@ -1623,7 +1623,7 @@ const GK12=()=>`<div class="gk8"><p><b>0–12:</b> null, eins, zwei, drei, vier,
  <p class="ua">Як читати: у vier буква v звучить як «ф», у sechs буквосполучення chs звучить як «кс», у zehn букву h не чути.</p>`;
 def(12,Object.assign({title:'Ergänze die Zahlen. Hör zu und sprich nach.',src:SRC.kb('S. 11, Ü. 11b–d'),check:true,sound:true,gk:GK12,
  ins:'Zieh die Zahlen in die Tabelle. Hör dann zu und kontrolliere. Hör noch einmal und sprich nach.',
- html:()=>`<div class="r8"><div class="track">🎧 Lehrer spielt den Track ab.</div><div class="sch"><b>13</b> → <b><u>drei</u> + <em>zehn</em> = <u>drei</u><em>zehn</em></b></div></div><div class="bank">${chipsH(LUECK.map(n=>W[n]))}</div>
+ html:()=>`<div class="r8">${aud([['11c','KB_11c'],['11d','KB_11d']])}<div class="sch"><b>13</b> → <b><u>drei</u> + <em>zehn</em> = <u>drei</u><em>zehn</em></b></div></div><div class="bank">${chipsH(LUECK.map(n=>W[n]))}</div>
  <div class="ztab">${N21.map(n=>`<div class="zq${n?'':' zq0'}">${dig(n)}${LUECK.includes(n)?dropH(W[n]):`<span>${W[n]}</span>`}</div>`).join('')}</div>`},MIX));
 
 /* 13 Konstruktor */
