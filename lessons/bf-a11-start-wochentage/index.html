@@ -849,7 +849,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-start-1/">1</a><span class="l off" title="kommt bald">2</span><span class="l cur" aria-current="page">3</span><a target="_self" class="l" href="../bf-a11-start-3/">4</a><a target="_self" class="l" href="../bf-a11-start-4/">5</a><span class="l off" title="kommt bald">Test</span></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-start-1/">1</a><a target="_self" class="l" href="../bf-a11-start-alphabet/">2</a><span class="l cur" aria-current="page">3</span><a target="_self" class="l" href="../bf-a11-start-begruessung/">4</a><a target="_self" class="l" href="../bf-a11-start-3/">5</a><a target="_self" class="l" href="../bf-a11-start-monate-diktat/">6</a><a target="_self" class="l" href="../bf-a11-start-4/">7</a><a target="_self" class="l" href="../bf-a11-start-zahlen-diktat/">8</a><span class="l off" title="kommt bald">Test</span></div>
   </div>
 </header>
 <section class="hero">
@@ -869,7 +869,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 
 <footer>
   <span>© Sofiia Baranivska | Deutsch Creator Lab</span>
-  <span class="lk"><a target="_self" href="../bf-a11-start-1/">← Unterricht 1</a> <a target="_self" href="../bf-a11-start-3/">Unterricht 4 →</a></span>
+  <span class="lk"><a target="_self" href="../bf-a11-start-alphabet/">← Unterricht 2</a> <a target="_self" href="../bf-a11-start-begruessung/">Unterricht 4 →</a></span>
 </footer>
 <button id="top" type="button">↑ nach oben</button>
 <div class="toast" id="toast" role="status"></div>
@@ -1270,7 +1270,7 @@ size();applyZ();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const shuffleNot=(a)=>{if(a.length<2)return a.slice();let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
+const shuffleNot=(a)=>{if(a.length<3)return shuffle(a);let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
 
 /* ---------- sound ---------- */
 let soundOn=false;try{soundOn=localStorage.getItem('dcl_sound')==='1'}catch(_){}
@@ -1548,7 +1548,7 @@ def(13,{title:'Mini-Test',src:SRC.zs(),check:true,cols:1,
  ins:'Was ist richtig? Klick an.',
  items:[['Wie liest du das s in „Sina“?','🐝 «з»','🐍 «с»'],['Wie liest du das s in „das“?','🐍 «с»','🐝 «з»'],['Was hörst du am Ende von „und“?','«т»','«д»'],['Montag, … , Mittwoch','Dienstag','Donnerstag','Sonntag'],['Was kommt nach Mittwoch?','Donnerstag','Freitag','Dienstag'],['Wochenende: Samstag und …','Sonntag','Montag','Freitag']].map(([s,a,...x],k)=>({mc:true,lab:`<span class="n">${k+1}.</span><span class="lab">${esc(s)}</span>`,opts:[a,...x],ans:a}))});
 const REFL=()=>`<div class="reflc"><h3>⭐ Das kann ich schon</h3><div class="r21"><div class="refl" id="refl">${[['Ich kann das Alphabet sagen.','A, B, C …'],['Ich kann Wörter mit u, s, t lesen.','Sand, Ast, und'],['Ich kann die Wochentage sagen.','Montag, Dienstag …']].map(([a,b])=>`<div class="it"><span class="lab">${a}<small>${b}</small></span><span class="smi">${['😀','🙂','😕'].map(s=>`<button type="button">${s}</button>`).join('')}</span></div>`).join('')}</div>
- <div class="hw"><h4>🏠 Hausaufgabe</h4><p><b>1. Heft „Lies!“, S. 6–7.</b> Lies die Sätze dreimal und nimm deine Stimme auf.</p><p><b>2. Arbeitsbuch S. 9.</b> Die Wochentage: Schreib die Übersetzung.</p><p><b>3.</b> <a class="gl" href="https://www.educaplay.com/game/15876254-wochentage_quiz.html" target="_blank" rel="noopener">🐸 Spiel: Wochentage-Quiz ↗</a></p></div></div></div>`;
+ <div class="hw"><h4>🏠 Hausaufgabe</h4><p><b>1. ✏️ Diktat in der nächsten Stunde!</b> Lern die Wochentage.</p><p><b>2. Heft „Lies!“, S. 6–7.</b> Lies die Sätze dreimal und nimm deine Stimme auf.</p><p><b>3. Arbeitsbuch S. 9.</b> Die Wochentage: Schreib die Übersetzung.</p><p><b>4.</b> <a class="gl" href="https://www.educaplay.com/game/15876254-wochentage_quiz.html" target="_blank" rel="noopener">🐸 Spiel: Wochentage-Quiz ↗</a></p></div></div></div>`;
 
 /* 14 Buchstaben ordnen */
 const saladEx=L=>({check:true,

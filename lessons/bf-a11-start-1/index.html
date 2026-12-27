@@ -849,7 +849,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><span class="l cur" aria-current="page">1</span><span class="l off" title="kommt bald">2</span><span class="l off" title="kommt bald">3</span><a target="_self" class="l" href="../bf-a11-start-3/">4</a><a target="_self" class="l" href="../bf-a11-start-4/">5</a><span class="l off" title="kommt bald">Test</span></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><span class="l cur" aria-current="page">1</span><a target="_self" class="l" href="../bf-a11-start-alphabet/">2</a><a target="_self" class="l" href="../bf-a11-start-wochentage/">3</a><a target="_self" class="l" href="../bf-a11-start-begruessung/">4</a><a target="_self" class="l" href="../bf-a11-start-3/">5</a><a target="_self" class="l" href="../bf-a11-start-monate-diktat/">6</a><a target="_self" class="l" href="../bf-a11-start-4/">7</a><a target="_self" class="l" href="../bf-a11-start-zahlen-diktat/">8</a><span class="l off" title="kommt bald">Test</span></div>
   </div>
 </header>
 <section class="hero">
@@ -869,7 +869,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 
 <footer>
   <span>© Sofiia Baranivska | Deutsch Creator Lab</span>
-  <span class="lk"><a target="_self" href="../bf-a11-start-3/" style="border:2px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none">Unterricht 4 →</a></span>
+  <span class="lk"><a target="_self" href="../bf-a11-start-alphabet/" style="border:2px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none">Unterricht 2 →</a></span>
 </footer>
 <button id="top" type="button">↑ nach oben</button>
 <div class="toast" id="toast" role="status"></div>
@@ -1265,7 +1265,7 @@ size();applyZ();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const shuffleNot=(a)=>{if(a.length<2)return a.slice();let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
+const shuffleNot=(a)=>{if(a.length<3)return shuffle(a);let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
 
 /* ---------- sound ---------- */
 let soundOn=false;try{soundOn=localStorage.getItem('dcl_sound')==='1'}catch(_){}
