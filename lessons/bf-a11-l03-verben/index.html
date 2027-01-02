@@ -79,7 +79,7 @@ main{padding:6px 62px 30px 14px;grid-area:m}
 .eh h3{font-size:1.15rem}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
 .src{font-size:13px;font-weight:900;border-radius:8px;padding:3px 9px;white-space:nowrap}
-.src.kb{background:var(--kb);color:var(--kbt)}.src.ab{background:var(--ab);color:var(--abt)}.src.zs{background:var(--zs);color:var(--zst)}
+.src.kb{background:var(--kb);color:var(--kbt)}.src.ab{background:var(--ab);color:var(--abt)}.src.zs{background:var(--zs);color:var(--zst)}.src.gh{background:#ece3f8;color:#5b3391}
 .cmode{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;padding:2px;font-size:13px;font-weight:800}
 .cmode i{font-style:normal;color:var(--mute);padding:0 4px 0 8px}
 .cmode button{border:0;background:transparent;border-radius:10px;padding:0 10px;min-height:30px;font-weight:800}
@@ -849,7 +849,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><span class="l cur" aria-current="page">3</span><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><a target="_self" class="l" href="../bf-a11-l03-3/">5</a><a target="_self" class="l" href="../bf-a11-l03-4/">6</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><span class="l cur" aria-current="page">3</span><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><a target="_self" class="l" href="../bf-a11-l03-sein/">5</a><a target="_self" class="l" href="../bf-a11-l03-3/">6</a><a target="_self" class="l" href="../bf-a11-l03-4/">7</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
   </div>
 </header>
 <section class="hero">
@@ -1195,6 +1195,11 @@ body.pres #pbar{display:flex;position:fixed;left:50%;bottom:12px;transform:trans
 @container b (max-width:760px){.fdr{grid-template-columns:1.6rem minmax(0,1fr) 1.4rem}.fdo{grid-column:2;grid-row:2}}
 @container b (max-width:520px){.fap{grid-template-columns:minmax(0,1fr)}.fap .bc::after{top:.45rem}.fap .bline{padding-right:1.5rem}.dem{font-size:4rem}}
 @container b (max-width:310px){.haus,.cwqs,.gkt{grid-template-columns:minmax(0,1fr)}}
+
+.w11{display:grid;gap:.35rem}.wp11{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;border:1px solid var(--line);border-radius:12px;padding:.25rem .6rem;background:#fff}.wp11>.s{flex:0 0 15.5rem;font-weight:800}.wp11>.c{display:flex;flex-wrap:wrap;gap:.35rem;flex:1 1 auto;min-width:0}
+.wp11.ok{border-color:var(--ok)}.wp11.bad{border-color:var(--bad)}.wp11.ok::after{content:"✓";color:var(--ok);font-weight:900}.wp11.bad::after{content:"✗";color:var(--bad);font-weight:900}.wp11.lsgo{border-color:var(--line)}.wp11.lsgo::after{content:none}
+.l12{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.9fr);gap:.8rem;align-items:start}.l12 .cl{background:#fffbec;border:1px solid #f3d98b;border-radius:12px;padding:.5rem .9rem}.l12 .cl p{margin:.3rem 0;font-weight:700}.l12 h4{margin:0 0 .2rem;color:var(--lk)}.l12 .an p{margin:0 0 .45rem;line-height:2.5}
+@media(max-width:900px){.l12{grid-template-columns:minmax(0,1fr)}.wp11>.s{flex-basis:100%}}
 </style>
 <script>
 (()=>{
@@ -1262,7 +1267,8 @@ const BLOCKS=[
  {id:'b3',name:'Üben',sub:'Domino · Bewegungspause · Fehlerdetektiv',ex:[4,'move',5]},
  {id:'b4',name:'Text',sub:'Lena, Tim und Ben',ex:[6]},
  {id:'b5',name:'Sprechen',sub:'Fragen und antworten',ex:[7,8]},
- {id:'b6',name:'Abschluss',sub:'Test · Hausaufgabe · Reflexion',ex:[9,10],after:'refl'}];
+ {id:'b6',name:'Abschluss',sub:'Test · Reflexion · Hausaufgabe',ex:[9],after:'refl'},
+ {id:'b7',name:'⭐ Für Schnelle',sub:'Extra-Aufgaben',ex:[10,11,12]}];
 const SRC={kb:s=>`<span class="src kb">KB ${s}</span>`,ab:s=>`<span class="src ab">AB ${s}</span>`,zs:()=>`<span class="src zs">✚ Zusatz</span>`};
 const EX={};
 const def=(n,o)=>{EX[n]=Object.assign({n},o)};
@@ -1495,7 +1501,7 @@ def(9,{title:'Schnelltest: Was ist richtig?',src:SRC.zs(),check:true,cols:1,
 /* 10 Hausaufgabe */
 const ENDG=['-e','-st','-t','-en','-n'];
 const NINA=['Hallo! Ich heiß<b>e</b> Nina und ich bin elf. Ich wohn[e] in Wien. Wien ist in Österreich. Ist doch klar!','Paul ist mein Bruder. Er spiel[t] Schlagzeug und er hör[t] gern Rockmusik. Lea ist meine Freundin. Sie komm[t] aus Liechtenstein, aber sie wohn[t] jetzt auch in Wien. Lea telefonier[t] gern und sie ist so lustig!','Heute ist Samstag. Wir mach[en] zusammen Sport: Wir schwimm[en] und wir kletter[n]. Wir trink[en] Ananassaft und wir lach[en]. Paul und Lea sing[en] gern. Ich sing[e] nicht gern, aber ich lieb[e] Musik!','Und du? Was mach[st] du gern? Spiel[st] du Tischtennis? Und ihr? Hör[t] ihr gern Musik?','Tschüss! Nina'];
-def(10,{title:'Hausaufgabe: Ninas Text',src:SRC.zs(),check:true,gk:GK,
+def(10,{title:'⭐ Ninas Text',src:SRC.zs(),check:true,gk:GK,
  ins:'Ergänze die Endungen: Klick eine Lücke, dann die Endung. Du kannst jede Endung oft nehmen. <b>Beispiel:</b> Ich heiß<b>e</b> Nina.',
  html:()=>`<div class="endb">${ENDG.map(e=>`<button type="button" class="eb" data-e="${e.slice(1)}">${e}</button>`).join('')}</div><div class="nina">${NINA.map(p=>`<p>${p.replace(/(\S+)\[(\w+)\](\S*)/g,(_,s,a,z)=>`<span class="ew">${s}<button type="button" class="eg" data-a="${a}" aria-label="Endung"></button>${z}</span>`)}</p>`).join('')}</div>`,
  units:ex=>$$('.eg',ex),hasAnswer:u=>!!u.textContent,
@@ -1504,9 +1510,28 @@ def(10,{title:'Hausaufgabe: Ninas Text',src:SRC.zs(),check:true,gk:GK,
  wire:ex=>ex.addEventListener('click',e=>{const g=e.target.closest('.eg'),b=e.target.closest('.eb'),all=$$('.eg',ex),act=u=>all.forEach(x=>x.classList.toggle('act',x===u));
   if(g){act(g);return}if(!b)return;let u=$('.eg.act',ex)||all.find(x=>!x.textContent);if(!u)return;u.textContent=b.dataset.e;changed(ex,u);const i=all.indexOf(u);act([...all.slice(i+1),...all].find(x=>!x.textContent)||null)})});
 
+/* ⭐ 11 Wer passt? (mehrere Personen) */
+const WP=['ich','du','er','Kati','wir','ihr','Anna und Tom'],W11=[['… wohnst in Wien.','du'],['… trinkt Ananassaft.','er|Kati|ihr'],['… hören gern Musik.','wir|Anna und Tom'],['… klettere heute.','ich'],['… sind lustig.','wir|Anna und Tom'],['… ist elf.','er|Kati'],['… seid super.','ihr'],['… telefoniert gern.','er|Kati|ihr']];
+def(11,{title:'⭐ Wer passt?',src:SRC.zs(),check:true,
+ ins:'Lies das Verb. Welche Personen passen? Klick alle an: eine, zwei oder drei. <b>Beispiel:</b> … singen gern. → wir, Anna und Tom',
+ html:()=>`<div class="w11">${W11.map(([t,a],k)=>`<div class="wp11" data-a="${a}"><span class="s">${k+1}. ${t}</span><span class="c">${WP.map(x=>`<button type="button" class="iopt" data-o="${x}">${x}</button>`).join('')}</span></div>`).join('')}</div>`,
+ units:ex=>$$('.wp11',ex),hasAnswer:u=>!!$('.iopt.on',u),
+ checkUnit:(u,show)=>{const A=u.dataset.a.split('|'),B=$$('.iopt',u),ok=B.every(b=>b.classList.contains('on')===A.includes(b.dataset.o));
+  if(show){u.classList.add(ok?'ok':'bad');B.forEach(b=>{if(A.includes(b.dataset.o))b.classList.add('right');else if(b.classList.contains('on'))b.classList.add('wrong')})}return ok?[1,1]:[0,1]},
+ clearUnit:u=>{u.classList.remove('ok','bad');$$('.iopt',u).forEach(b=>b.classList.remove('right','wrong'))},
+ wire:ex=>ex.addEventListener('click',e=>{const b=e.target.closest('.wp11 .iopt');if(!b)return;b.classList.toggle('on');changed(ex,b.closest('.wp11'))})});
+
+/* ⭐ 12 Logikrätsel */
+const C12=['Paul wohnt in Wien.','Mia wohnt nicht in Zürich.','Paul und Mia klettern nicht.','Mia taucht nicht.','Mia und Emma spielen nicht Volleyball.','Emma spielt nicht Tennis.'];
+const K12=[['Mia','Sie','Graz','singt','Tennis'],['Paul','Er','Wien','taucht','Volleyball'],['Emma','Sie','Zürich','klettert','Gitarre']];
+def(12,Object.assign({title:'⭐ Logikrätsel: Mia, Paul und Emma',src:SRC.zs(),check:true,
+ ins:'Lies die sechs Tipps. Jede Stadt und jedes Hobby passt nur einmal. Wer macht was? <b>Beispiel:</b> „Ich wohne in Wien.“ → Paul',
+ html:()=>{const P=(a,l)=>ipH(a,l);return `<div class="l12"><div class="cl"><h4>🔍 Tipps</h4>${C12.map((t,k)=>`<p>${k+1}. ${t}</p>`).join('')}</div><div class="an">${K12.map(([n,p,c,v,g])=>`<p>${IP(`${n} wohnt in ${P(c,['Graz','Wien','Zürich'])} . ${p} ${P(v,['singt','taucht','klettert'])} . ¶ ${p} spielt ${P(g,['Tennis','Volleyball','Gitarre'])} .`).replace(/ \./g,'.').replace('¶','<br>')}</p>`).join('')}
+ <h4>Wer sagt das?</h4><p>${IP('„Ich klettere und ich spiele Gitarre.“ '+P('Emma',['Mia','Paul','Emma']))}</p><p>${IP('„Ich wohne in Graz.“ '+P('Mia',['Mia','Paul','Emma']))}</p><p>${IP('„Wir klettern nicht.“ '+P('Mia und Paul',['Mia und Paul','Mia und Emma','Paul und Emma']))}</p></div></div>`}},IPX));
+
 const CAN=[['Ich kenne die Verben.','spielen, wohnen, trinken …'],['Ich kenne die Endungen.','-e, -st, -t, -en'],['Ich kenne sein.','bin, bist, ist, sind, seid'],['Ich kann fragen und antworten.','Spielst du Tennis? – Ja, ich spiele Tennis.']];
 const REFL=()=>`<div class="reflc" id="refl"><h3>⭐ Das kann ich schon</h3><div class="refl">${CAN.map(([a,b])=>`<div class="it"><span class="lab">${a}<small style="display:block;color:var(--mute);font-weight:700;font-size:.9rem">${b}</small></span><span class="smi">${['😀','🙂','😕'].map(s=>`<button type="button">${s}</button>`).join('')}</span></div>`).join('')}</div>
- <div class="hw"><h4>🏠 Hausaufgabe</h4><p style="margin:0;font-weight:800">Aufgabe 10: Ninas Text. Ergänze die Endungen.</p></div></div>`;
+ <div class="hw"><h4>🏠 Hausaufgabe</h4><p style="margin:0 0 .3rem;font-weight:800"><span class="src ab">AB S. 30</span> Lern die Wörter von „wo“ bis „Europa“.</p><p style="margin:0">Wir schreiben ein Diktat.</p></div></div>`;
 const YT=`<svg class="yt" viewBox="0 0 90 20" role="img" aria-label="YouTube"><rect x="0" y="0" width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/><text x="31" y="15.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" letter-spacing="-.5" fill="#282828">YouTube</text></svg>`;
 const VIDEOS={move:['🕺','Bewegungspause','Steht auf und macht mit!','https://youtu.be/mrObsOY8YLk','mrObsOY8YLk']};
 const ONSITE=/^https?:$/.test(location.protocol)&&!/(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$|claude/i.test(location.hostname);

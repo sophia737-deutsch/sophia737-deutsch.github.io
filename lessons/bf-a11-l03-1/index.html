@@ -631,7 +631,7 @@ footer .lk a{border:2px solid var(--lk3);border-radius:10px;padding:4px 14px;col
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><span class="l cur" aria-current="page">1</span><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><a target="_self" class="l" href="../bf-a11-l03-3/">5</a><a target="_self" class="l" href="../bf-a11-l03-4/">6</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><span class="l cur" aria-current="page">1</span><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><a target="_self" class="l" href="../bf-a11-l03-sein/">5</a><a target="_self" class="l" href="../bf-a11-l03-3/">6</a><a target="_self" class="l" href="../bf-a11-l03-4/">7</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
   </div>
 </header>
 <section class="hero">
@@ -872,6 +872,21 @@ body.pres #pbar{display:flex;position:fixed;left:50%;bottom:12px;transform:trans
 @media(min-width:901px) and (max-height:760px){.iopt{min-height:36px}}
 .lead .bubl{font-size:1rem}
 @container b (max-width:520px){.pr,#ex9 .pr{grid-template-columns:minmax(0,1fr)}.pr img{height:110px}}
+/* ⭐ Für Schnelle: 16–18 */
+.why{display:none;order:5;flex:0 1 auto;color:var(--mute);font-weight:700}
+#ex16 .it.ok .why,#ex16.lsg-on .why{display:block}
+.fhs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem}
+@container b (max-width:640px){.fhs{grid-template-columns:minmax(0,1fr)}}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.fh .n{font-weight:900;color:var(--mute);min-width:1.5rem}
+.fh .nmx{font-weight:800}
+.fh .fo{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;padding-left:1.8rem;visibility:hidden}
+.fh .fo.show{visibility:visible}
+.fh.ok{border-color:var(--ok);background:#f3fbf6}.fh.bad{border-color:var(--bad);background:#fff6f4}
+.fh.lsgo{border-color:var(--line);background:#fff}
+.fh .fo.ok::after{content:"✓";color:var(--ok);font-weight:900}.fh .fo.bad::after{content:"✗";color:var(--bad);font-weight:900}
+.fh.lsgo .fo::after{content:none}
+#ex18 .bt{padding:0 10px}#ex18 .bcards{gap:4px}#ex18 .pr{padding:4px 8px}
 </style>
 <script>
 (()=>{
@@ -938,7 +953,8 @@ const BLOCKS=[
  {id:'b4',name:'Grammatik',sub:'Das ist … / Das sind …',ex:[8,9]},
  {id:'b5',name:'Üben',sub:'Das ist / Das sind · Was machen sie?',ex:[10,11,12]},
  {id:'b6',name:'Sprechen',sub:'Partnerarbeit',ex:[13]},
- {id:'b7',name:'Abschluss',sub:'Text und Grammatik, Reflexion, Hausaufgabe',ex:[14,15],after:'refl'}];
+ {id:'b7',name:'Abschluss',sub:'Text und Grammatik, Reflexion, Hausaufgabe',ex:[14,15],after:'refl'},
+ {id:'b8',name:'⭐ Für Schnelle',sub:'Extra-Aufgaben',ex:[16,17,18]}];
 const SRC={kb:s=>`<span class="src kb">KB ${s}</span>`,ab:s=>`<span class="src ab">AB ${s}</span>`,zs:()=>`<span class="src zs">✚ Zusatz</span>`};
 const EX={};
 const def=(n,o)=>{EX[n]=Object.assign({n},o)};
@@ -958,7 +974,7 @@ const IPX={units:ex=>$$('.ip',ex),
  checkUnit:(u,show)=>{const on=$('.iopt.on',u),ok=!!on&&on.dataset.o===u.dataset.a;if(show){u.classList.add(ok?'ok':'bad');if(on)on.classList.add(ok?'right':'wrong');if(!ok)$$('.iopt',u).forEach(b=>{if(b.dataset.o===u.dataset.a)b.classList.add('right')})}return ok?[1,1]:[0,1]},
  clearUnit:u=>{u.classList.remove('ok','bad');$$('.iopt',u).forEach(b=>b.classList.remove('right','wrong'))},
  hasAnswer:u=>!!$('.iopt.on',u)};
-document.addEventListener('click',e=>{const b=e.target.closest('.iopt');if(!b)return;const u=b.closest('.ip'),ex=b.closest('.ex');const was=b.classList.contains('on');$$('.iopt',u).forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on');changed(ex,u)});
+document.addEventListener('click',e=>{const b=e.target.closest('.iopt');if(!b)return;const u=b.closest('.ip'),ex=b.closest('.ex');if(!u)return;const was=b.classList.contains('on');$$('.iopt',u).forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on');changed(ex,u)});
 
 /* 1 Einstieg */
 def(1,{title:'Wer ist das? Was machen Freunde zusammen?',src:SRC.zs(),check:false,
@@ -1152,6 +1168,35 @@ const SUM=['Das {{sind|ist}} Lauras Freunde.','Das {{ist|sind}} Kati. {{Sie|Er}}
 def(15,Object.assign({title:'Zusammenfassung: Lauras Freunde',src:SRC.zs(),check:true,
  ins:'Lies den Text. Klick das richtige Wort: ist oder sind? Er oder Sie? Welche Verbform? aber oder und? <b>Beispiel:</b> Das sind Nico und Laura. Sie hören Musik.',
  html:()=>`<p class="ptext">${SUM.map(IP).join(' ')}</p>`},IPX));
+
+/* ⭐ 16 Welches Wort passt nicht? */
+const ODD=[[['der Freund','die Freundin','der Bruder'],'der Ananassaft','Personen: der Freund, die Freundin, der Bruder'],[['Deutschland','Österreich','die Schweiz'],'der Mond','Länder: Deutschland, Österreich, die Schweiz'],[['trinken','hören','lachen'],'lustig','Verben: trinken, hören, lachen'],[['das Tischtennis','das Karate','das Hockey'],'das Schlagzeug','Sport: Tischtennis, Karate, Hockey'],[['Wien','Sydney','Melbourne'],'Europa','Städte: Wien, Sydney, Melbourne'],[['Kati','Anna','Laura'],'Simon','Mädchen: Kati, Anna, Laura'],[['wo','wer','was'],'aber','Fragen: Wo …? Wer …? Was …?'],[['Anna und Simon','Daniel und John','Lauras Freunde'],'Kati','Das sind Anna und Simon. · Das ist Kati.']];
+def(16,{title:'⭐ Welches Wort passt nicht?',src:SRC.zs(),check:true,
+ ins:'Drei Wörter passen zusammen. Ein Wort passt nicht: Klick es an. <b>Beispiel:</b> Nico · Anna · Laura · <s>die Gitarre</s>',
+ items:ODD.map(([a,x,w],k)=>({type:'pill',lab:`<span class="n">${k+1}.</span><span class="why">${esc(w)}</span>`,opts:[...a,x],ans:x})),cols:1});
+
+/* ⭐ 17 Finde den Fehler: Satz mit {Name} und [Fehler], richtig, falsch, falsch */
+const FEHL=[['Das [sind] {Kati.}','ist','bin','bist'],['{Anna und Simon} [trinkt] Ananassaft.','trinken','trinke','trinkst'],['Das ist {Laura.} [Er] klettert gern.','Sie','Ich','Du'],['{Kati} [telefonieren] gern.','telefoniert','telefoniere','telefonierst'],['Das [ist] {Daniel und John.}','sind','bin','bist'],['{Daniel} [wohnen] in {Melbourne.}','wohnt','wohne','wohnst'],['{Daniel und John} [hört] zusammen Rockmusik.','hören','höre','hörst'],['Das ist {Jonas.} [Sie] spielt Gitarre.','Er','Ich','Du']];
+const FW=s=>s.match(/\{[^}]+\}|\[[^\]]+\]|\S+/g).map(w=>w[0]==='{'?`<span class="nmx">${esc(w.slice(1,-1))}</span>`:`<button type="button" class="iopt fw"${w[0]==='['?' data-f="1"':''}>${esc(w[0]==='['?w.slice(1,-1):w)}</button>`).join(' ');
+def(17,{title:'⭐ Finde den Fehler!',src:SRC.zs(),check:true,
+ ins:'Ein Wort ist falsch. Klick es an. Wähl dann das richtige Wort. Die Namen sind richtig. <b>Beispiel:</b> Nico <s>spielen</s> Tennis. → spielt',
+ html:()=>`<div class="fhs">${FEHL.map(([s,...o],k)=>`<div class="fh" data-k="${k}" data-a="${o[0]}"><span class="n">${k+1}.</span>${FW(s)}<div class="fo"><b>→</b>${shuffleNot(o).map(x=>`<button type="button" class="iopt fx" data-o="${x}">${x}</button>`).join('')}</div></div>`).join('')}</div>`,
+ units:ex=>$$('.fh',ex),hasAnswer:u=>!!$('.fw.on',u)&&!!$('.fx.on',u),
+ checkUnit:(u,show)=>{const w=$('.fw.on',u),x=$('.fx.on',u),a=u.dataset.a,o1=!!w&&!!w.dataset.f,o2=!!x&&x.dataset.o===a,ok=o1&&o2;
+  if(show){const fo=$('.fo',u);u.classList.add(ok?'ok':'bad');fo.classList.add(ok?'ok':'bad');if(w)w.classList.add(o1?'right':'wrong');if(x)x.classList.add(o2?'right':'wrong');
+   if(!ok){fo.insertAdjacentHTML('beforeend',`<span class="lsg">${esc($('.fw[data-f]',u).textContent)} → ${esc(a)}</span>`);if(u.closest('.lsg-on'))fo.classList.add('show')}}
+  return ok?[1,1]:[0,1]},
+ clearUnit:u=>{const fo=$('.fo',u);u.classList.remove('ok','bad');fo.classList.remove('ok','bad');fo.classList.toggle('show',!!$('.fw.on',u));$$('.iopt',u).forEach(b=>b.classList.remove('right','wrong'));$$('.lsg',u).forEach(x=>{x.outerHTML=''})},
+ wire:ex=>ex.addEventListener('click',e=>{const b=e.target.closest('.fw,.fx');if(!b)return;const u=b.closest('.fh'),fw=b.classList.contains('fw'),was=b.classList.contains('on');
+  $$(fw?'.fw':'.fx',u).forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on');else if(fw)$$('.fx',u).forEach(x=>x.classList.remove('on'));
+  $('.fo',u).classList.toggle('show',!!$('.fw.on',u));changed(ex,u)})});
+
+/* ⭐ 18 Sätze bauen: Foto, Satz, falsches Wort, auch richtig */
+const BAU2=[['kb_A.jpg','Kati telefoniert gern.','telefonieren'],['kb_C.jpg','Sie hören zusammen Musik.','hört'],['kb_B.jpg','Anna und Simon trinken Ananassaft.','trinkt','Simon und Anna trinken Ananassaft.'],['sp_A.jpg','Paul spielt gern Hockey.','spielen'],['kb_main.jpg','Nico und Laura sind lustig.','ist','Laura und Nico sind lustig.'],['kb_G.jpg','Was machen Ella und Ben?','macht']];
+def(18,Object.assign({},EX[11],{n:18,title:'⭐ Was machen sie? Bau die Sätze.',
+ ins:'Klick die Wörter der Reihe nach. Ein Wort passt nicht! Wort im Satz klicken = zurück. <b>Beispiel:</b> Nina · schwimmt · gern.',
+ html:()=>`<div class="prow">${BAU2.map(([f,s,x,alt],k)=>`<div class="pr bc" data-t="${s}" data-alt="${alt||s}"><figure><span class="gn2">${k+1}</span>${PIC(f)}</figure><div><div class="bline" aria-label="Satz"></div><div class="bcards">${shuffleNot([...s.split(' '),x]).map((w,j)=>`<button type="button" class="bt" data-j="${j}">${esc(w)}</button>`).join('')}</div></div></div>`).join('')}</div>`,
+ checkUnit:(u,show)=>{const got=$$('.bline .bt',u).map(b=>b.textContent).join(' '),ok=got===u.dataset.t||got===u.dataset.alt;if(show){u.classList.add(ok?'ok':'bad');if(!ok)u.insertAdjacentHTML('beforeend',`<div class="ifb">${esc(u.dataset.t)}</div>`)}return ok?[1,1]:[0,1]}}));
 
 const CAN=[['Ich kenne die neuen Wörter.','der Freund, die Freundin, lachen, lustig …'],['Ich verstehe die Texte über Lauras Freunde.','Kati wohnt in Wien. Sie telefoniert gern.'],['Ich weiß: Das ist … / Das sind …','Das ist Kati. · Das sind Anna und Simon.'],['Ich kann sagen, was Freunde machen.','Sie hören zusammen Musik.']];
 const REFL=()=>`<div class="reflc" id="refl"><h3>⭐ Das kann ich schon</h3><div class="refl">${CAN.map(([a,b])=>`<div class="it"><span class="lab">${a}<small style="display:block;color:var(--mute);font-weight:700;font-size:.9rem">${b}</small></span><span class="smi">${['😀','🙂','😕'].map(s=>`<button type="button">${s}</button>`).join('')}</span></div>`).join('')}</div>
