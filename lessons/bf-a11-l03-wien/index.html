@@ -1243,7 +1243,7 @@ size();applyZ();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const shuffleNot=(a)=>{if(a.length<2)return a.slice();let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
+const shuffleNot=(a)=>{if(a.length<3)return shuffle(a);let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
 
 /* ---------- sound ---------- */
 let soundOn=false;try{soundOn=localStorage.getItem('dcl_sound')==='1'}catch(_){}

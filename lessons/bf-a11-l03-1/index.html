@@ -631,7 +631,7 @@ footer .lk a{border:2px solid var(--lk3);border-radius:10px;padding:4px 14px;col
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><span class="l cur" aria-current="page">1</span><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-3/">4</a><a target="_self" class="l" href="../bf-a11-l03-4/">5</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><span class="l cur" aria-current="page">1</span><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><a target="_self" class="l" href="../bf-a11-l03-3/">5</a><a target="_self" class="l" href="../bf-a11-l03-4/">6</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
   </div>
 </header>
 <section class="hero">
@@ -910,7 +910,7 @@ size();applyZ();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const shuffleNot=(a)=>{if(a.length<2)return a.slice();let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
+const shuffleNot=(a)=>{if(a.length<3)return shuffle(a);let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
 
 /* ---------- sound ---------- */
 let soundOn=false;try{soundOn=localStorage.getItem('dcl_sound')==='1'}catch(_){}

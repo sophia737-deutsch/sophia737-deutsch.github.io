@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 4 · Lektion 3 — Seid ihr in Spanien?</title>
+<title>Урок 5 · Lektion 3 — Seid ihr in Spanien?</title>
 <meta name="claude:search" content="Interaktive Deutschstunde A1 (Beste Freunde, Lektion 3): Lied Freunde, Verb sein in allen Formen, Negation nicht als Fußball-Spiel und ein Brettspiel mit Würfel, Figuren und Teams für die Klasse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -842,13 +842,13 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><span class="l cur" aria-current="page">4</span><a target="_self" class="l" href="../bf-a11-l03-4/">5</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><span class="l cur" aria-current="page">5</span><a target="_self" class="l" href="../bf-a11-l03-4/">6</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
   </div>
 </header>
 <section class="hero">
   <div class="in">
     <div>
-      <div class="kick">Lektion 3 · Unterricht 4 · Lied, Grammatik, Spiel</div>
+      <div class="kick">Lektion 3 · Unterricht 5 · Lied, Grammatik, Spiel</div>
       <h1>Seid ihr in Spanien? Das Verb sein und nicht</h1>
       <p>Beste Freunde A1.1 · Kursbuch S. 22 (Ü. 5) · Kursbuch S. 25 (Lied)</p>
     </div>
@@ -862,7 +862,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 
 <footer>
   <span>© Sofiia Baranivska | Deutsch Creator Lab</span>
-  <span class="lk"><a target="_self" href="../bf-a11-l03-verben/">← Unterricht 3</a><a target="_self" href="../bf-a11-l03-4/">Unterricht 5 →</a></span>
+  <span class="lk"><a target="_self" href="../bf-a11-l03-wien/">← Unterricht 4</a><a target="_self" href="../bf-a11-l03-4/">Unterricht 6 →</a></span>
 </footer>
 <button id="top" type="button">↑ nach oben</button>
 <div class="toast" id="toast" role="status"></div>
@@ -1230,7 +1230,7 @@ size();applyZ();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const shuffleNot=(a)=>{if(a.length<2)return a.slice();let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
+const shuffleNot=(a)=>{if(a.length<3)return shuffle(a);let s,n=0;do{s=shuffle(a);n++}while(n<12&&s.every((x,i)=>x===a[i]));return s};
 
 /* ---------- sound ---------- */
 let soundOn=false;try{soundOn=localStorage.getItem('dcl_sound')==='1'}catch(_){}
