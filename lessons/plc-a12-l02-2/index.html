@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lektion 2 · Unterricht 2 · Wohin gehst du?</title>
+<meta name="claude:search" content="Interaktive Deutschstunde zu Paul, Lisa &amp; Co A1.2, Lektion 2, Unterricht 2: Orte in der Stadt und auf / in + Akkusativ (Wohin?). Mit Zuordnung, Memo-Spiel, Suchsel, Dialog zum Hören, Lückentexten, Satzbau und Abschlusstest. Helles Design mit roter Kopfzeile, links ein Menü mit den Aufgaben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--c:#B84449;--cl:#F9E3E3;
+--bg:#F5F7F4;--card:#FFFFFF;--ink:#292520;--mut:#5f5a55;--line:#DFE3DC;--soft:#FAFBF9;--edge:#BFC4BA;
+--ok:#247A46;--okbg:#E5F5EA;--bad:#B83242;--badbg:#FCE8EB;--hint:#946314;--hintbg:#FFF4D6;
+--kb:#A65319;--kbbg:#FFF0E0;--ab:#285EA8;--abbg:#E8F1FF;--zu:#347A53;--zubg:#E5F5EA;
+--dis:#F0F0F0;--disT:#777777;--r:12px;--nav:178px;--nt:0px;
+--hd:Manrope,'Segoe UI',Arial,sans-serif;--tx:'Nunito Sans','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{font-size:104.2%;scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.5 var(--tx);overflow-x:clip}
+h1,h2,h3,h4,h5{font-family:var(--hd);font-weight:800;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+textarea{font:inherit;color:var(--ink);background:#fff}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:.35rem;min-height:44px;max-width:100%;padding:.35rem 1rem;border-radius:10px;border:2px solid var(--c);background:#fff;color:var(--c);font-weight:700;text-decoration:none;transition:box-shadow .15s,background .15s}
+.btn:hover{box-shadow:0 2px 8px rgba(41,37,32,.12)}
+.btn:active{transform:translateY(1px)}
+.btn.pr{background:var(--c);color:#fff}
+.btn.nx{background:var(--cl);border-color:var(--cl);color:var(--ink);margin-left:auto}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.dis,.btn:disabled{background:var(--dis);border-color:var(--dis);color:var(--disT);cursor:not-allowed;box-shadow:none}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.85rem;align-items:stretch}
+.seg span{padding:0 .55rem;display:flex;align-items:center;color:var(--mut);font-weight:600}
+.seg button{border:0;background:#fff;padding:.25rem .65rem;font-weight:700;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--c);color:#fff}
+.tog,.fsb{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.25rem .65rem;font-size:.85rem;font-weight:700;min-height:38px}
+.tog:hover,.fsb:hover{border-color:var(--c);color:var(--c)}
+.tog[aria-pressed=true]{border-color:var(--c);color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+
+/* ---------- header ---------- */
+.top{background:var(--c);color:#fff}
+.top .wrap{max-width:1680px;margin:0 auto;padding:.7rem max(2vw,14px) 1rem}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.brand .book{font:800 1.1rem var(--hd)}
+.units{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.units a,.units span{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 .55rem;border-radius:10px;font-weight:800;font-family:var(--hd);text-decoration:none;border:1px solid #fff;background:#fff;color:var(--ink)}
+.units a:hover{background:var(--cl)}
+.units .cur{color:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.units .off{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35);cursor:not-allowed}
+.units .lab{border:0;background:none;color:#fff;font-family:var(--tx);font-weight:600;padding:0 .2rem;min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;margin-top:.8rem}
+.kick{margin:0;font-weight:700;font-family:var(--hd)}
+.hero h1{margin:.15rem 0 .3rem;font-size:32.5px}
+.hero .sub{margin:0 0 .6rem}
+.goal{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:0;padding:0;list-style:none}
+.goal li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.2rem .8rem;font-weight:600;font-size:.9rem}
+.hpic{width:230px;height:150px;border-radius:var(--r);border:3px solid #fff;background:#fff;object-fit:contain}
+.hpic.ics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;align-items:center}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .hpic{display:none}.hero h1{font-size:27px}}
+
+/* ---------- layout & menu ---------- */
+.lay{display:grid;grid-template-columns:var(--nav) minmax(0,1fr);max-width:1680px;margin:0 auto}
+#nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:.8rem .5rem .8rem 12px;border-right:1px solid var(--line);background:var(--bg)}
+.nrow{display:flex;flex-direction:column;gap:.6rem}
+#snd{width:100%;font-size:12.5px;min-height:34px;padding:.15rem .5rem;flex:none}
+.nb>a{display:block;font:800 13.5px/1.3 var(--hd);text-decoration:none;color:var(--ink);margin-bottom:.2rem}
+.nums{display:flex;flex-wrap:wrap;gap:5px}
+.nums a{width:33px;height:33px;border-radius:8px;display:grid;place-items:center;font:800 15px var(--hd);text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);position:relative;flex:none}
+.nums a.cur{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 0 0 2px var(--cl),0 0 0 3.5px var(--c)}
+.nums a.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.nums a.done::after{content:"✓";position:absolute;right:2px;top:-1px;font-size:.6rem}
+.nums a.done.cur{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--c)}
+main{padding:1rem max(4.5rem,2vw) 2rem max(2vw,14px)}
+@media(max-width:900px){
+ .lay{grid-template-columns:minmax(0,1fr)}
+ #nav{z-index:30;height:auto;overflow:visible;padding:0;border-right:0;border-bottom:1px solid var(--line);background:#fff;box-shadow:0 2px 6px rgba(41,37,32,.06)}
+ .nrow{position:relative;flex-direction:row;align-items:center;gap:.5rem;overflow-x:auto;padding:.4rem .6rem;scrollbar-width:none;white-space:nowrap}
+ .nrow::-webkit-scrollbar{display:none}
+ #snd{width:auto}
+ .nb{display:flex;align-items:center;gap:.3rem;flex:none;padding-left:.5rem;border-left:1px solid var(--line)}
+ .nb>a{margin:0;font-size:12px}
+ .nums{flex-wrap:nowrap}.nums a{width:36px;height:36px;font-size:14px}
+ main{padding:.8rem 10px 2rem}
+}
+
+/* ---------- blocks & exercises ---------- */
+.block>h2{font-size:1.25rem;margin:1.2rem 0 .6rem;color:var(--c)}
+.ex{background:var(--card);border-radius:var(--r);box-shadow:0 2px 10px rgba(41,37,32,.07);padding:1rem 1.2rem 1.1rem;margin:0 0 1.2rem;scroll-margin-top:calc(var(--nt) + 12px);border:1px solid var(--line)}
+.ex.cur{border-color:var(--c)}
+.exh{display:flex;align-items:center;gap:.5rem .7rem;flex-wrap:wrap}
+.num{width:2.4rem;height:2.4rem;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 1.15rem var(--hd);flex:none}
+.exh h3{margin:0;font-size:1.35rem;flex:1 1 14rem}
+.tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-left:auto}
+.src{font-size:.8rem;font-weight:700;border-radius:8px;padding:.25rem .6rem;white-space:nowrap;color:var(--zu);background:var(--zubg)}
+.src.kb{color:var(--kb);background:var(--kbbg)}.src.ab{color:var(--ab);background:var(--abbg)}
+.task{margin:.5rem 0 .8rem;font-weight:700}
+.bsp{display:block;font-weight:500;color:var(--mut);font-size:.92rem}
+.ctl{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.fb{display:none;overflow-wrap:anywhere;margin-top:.8rem;padding:.5rem .9rem;border-radius:10px;background:var(--cl);font-weight:700}
+.fb.on{display:block}
+.fb .st{display:inline-block;color:#946314;letter-spacing:.1em;font-size:1.2rem;margin:0 .4rem}
+.fb .tog{margin-left:.5rem}
+.sub3{font:800 1.05rem var(--hd);margin:0 0 .5rem;color:var(--c)}
+@media(max-height:820px){.ex{padding:.75rem 1rem .85rem}.task{margin:.35rem 0 .55rem}.ctl{margin-top:.7rem}}
+@media(max-width:900px){.ctl .nx{margin-right:50px}}
+@media(max-width:700px){
+ .exh h3{flex-basis:calc(100% - 3.5rem);font-size:1.17rem}.tools{margin-left:0;width:100%;gap:.25rem}
+ .tools .src,.tools .tog,.tools .fsb,.tools .seg button{padding-left:.42rem;padding-right:.42rem}
+ .seg span,.fsb .fl{display:none}.ex{padding:.7rem .75rem .8rem}.ctl{margin-top:.6rem}}
+
+/* ---------- marks & solutions ---------- */
+.mk{font-weight:800;margin-left:.3rem;flex:none}.mk.y{color:var(--ok)}.mk.n{color:var(--bad)}
+.fix{display:none}
+.ex.sol .fix,.lsk{display:inline-block;border:2px dashed var(--ok);border-radius:8px;background:#fff;color:var(--ok);font-weight:800;padding:.05rem .5rem;line-height:1.45}
+.ex.sol .lsg{border:2px dashed var(--ok)!important;background:#fff!important;color:var(--ok)}
+.why{color:var(--mut);font-weight:700;margin-left:.4rem}
+.why.late{display:none}.ex.sol .why.late{display:inline}
+.hintm{color:var(--hint);background:var(--hintbg);border-radius:6px;padding:0 .3rem;margin-left:.35rem;font-size:.85rem;font-weight:700}
+.ok{border:2px solid var(--ok)!important;background:var(--okbg)!important;color:var(--ok)!important}
+.bad{border:2px solid var(--bad)!important;background:var(--badbg)!important;color:var(--bad)!important}
+.slot.bad .chip,.opt.bad,.ge.bad,.in.bad,.chip.bad .w{text-decoration:line-through}
+
+/* ---------- words, gaps, options ---------- */
+.chip,.opt,.slot,.ge,.tile,.fix,.in{max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.5rem .6rem;border:2px dashed var(--edge);border-radius:var(--r);background:var(--soft);margin-bottom:.9rem;position:sticky;top:var(--nt);z-index:6;box-shadow:0 6px 10px -8px rgba(41,37,32,.35);min-height:58px}
+.chip{display:inline-flex;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--edge);border-radius:10px;padding:.2rem .75rem;font-weight:700;line-height:1.3;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;min-height:44px}
+.chip:hover{border-color:var(--c)}
+.chip.sel{background:var(--cl);border:2px solid var(--c)}
+.chip.used{text-decoration:line-through;color:#8b8f86;background:#F1F3EF;border-style:dashed;cursor:default;pointer-events:none}
+.dragghost{position:fixed;z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.chip.a-der,.w.a-der{color:#2E6DB4}.chip.a-die,.w.a-die{color:#C0392B}.chip.a-das,.w.a-das{color:#1E7D4F}
+.bank .chip.a-der{border-color:#2E6DB4}.bank .chip.a-die{border-color:#C0392B}.bank .chip.a-das{border-color:#1E7D4F}
+.gx{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.25rem;max-width:100%;vertical-align:middle}
+.gx .sp{display:inline-flex;align-items:center;max-width:100%}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:6.5rem;min-height:44px;border:2px dashed var(--edge);border-radius:10px;padding:0 .2rem;cursor:pointer;background:#fff}
+.slot:hover{border-color:var(--c)}
+.slot.over,.bsk.over,.bank.over{border-color:var(--c);background:var(--cl)}
+.slot .chip{border:0;background:none;min-height:0;padding:.1rem .4rem;cursor:pointer;touch-action:auto;justify-content:center;text-align:center;color:inherit}
+.opt{border:1px solid var(--edge);background:#fff;border-radius:10px;padding:.2rem .8rem;font-weight:700;min-height:44px;line-height:1.3}
+.opt:hover{border-color:var(--c)}
+.opt[aria-pressed=true]{background:var(--cl);border:2px solid var(--c)}
+.opt.pic{width:76px;height:68px;padding:5px}.opt.pic svg{width:100%;height:100%;display:block}
+.in{line-height:1.5;resize:none;overflow:hidden;display:block;border:1px solid var(--edge);border-radius:10px;padding:.2rem .6rem;min-height:44px;font-weight:700}
+.in:focus{border-color:var(--c);outline:2px solid var(--cl)}
+.uml{display:flex;gap:.3rem;flex-wrap:wrap;margin:0 0 .6rem}
+.uml button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700}
+.gw{position:relative;display:inline-block}
+.ge{font-weight:800;color:var(--c);background:#fff;border:2px solid var(--c);border-radius:8px;min-width:3rem;min-height:44px;line-height:1.2;padding:0 .55rem;margin:0 .1rem}
+.pop{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:flex;gap:.3rem;padding:.35rem;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(41,37,32,.2)}
+.pop .opt{min-width:48px;min-height:44px;white-space:nowrap;text-decoration:none}
+.say{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;min-width:36px;min-height:36px;font-size:.95rem;line-height:1;vertical-align:middle;flex:none;padding:0}
+.snd-on .say{display:inline-block}
+.say.h{display:inline-block;min-width:44px;min-height:44px;border-color:var(--c)}
+.exw{color:var(--c);font-weight:800;border-bottom:2px solid var(--c);padding:0 .25rem}
+.bl{display:inline-block;width:2.6rem;border-bottom:2px solid var(--ink);margin:0 .15rem}
+@media(min-width:901px) and (pointer:fine){.ex .btn,.opt,.slot,.chip,.tile,.in,.ge{min-height:38px}.uml button{min-height:38px;min-width:38px}}
+
+/* ---------- rows ---------- */
+.rows{display:grid;gap:.1rem 1.6rem}
+.row{display:flex;align-items:baseline;gap:.5rem;border-bottom:1px solid var(--line);padding:.3rem 0;line-height:1.5}
+.row>.n{font:800 1rem var(--hd);color:var(--c);min-width:1.6rem;flex:none}
+.row>.bd{flex:1 1 auto;line-height:2.75rem}
+.row>.bd>.gx,.row>.bd .chip,.row>.bd .fix,.row>.bd .opt{line-height:1.3}
+.oi{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;line-height:1.4}
+.oi>.q{flex:0 1 auto;margin-right:.2rem}
+.oi>.os{align-items:center;display:flex;flex-wrap:wrap;gap:.3rem}
+.row .mk{margin-left:.1rem}
+@media(min-width:1100px){.rows.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+@media(min-width:901px) and (pointer:fine){.row>.bd{line-height:2.55rem}}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:.7rem .95rem}
+.flow{line-height:2.75rem}.dlg.flow{line-height:2.5rem}.flow .opt,.flow .fix{line-height:1.3}
+
+/* ---------- text left, tasks right ---------- */
+.t2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.t2>.tasks{position:sticky;top:.6rem}
+.tv{display:none}
+.txt{display:grid;gap:.7rem}
+.dlg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .8rem;flex:1 1 15rem;align-content:center}
+.dlg i{font-weight:700;color:var(--mut)}
+.dpic{position:relative;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.dpic img{height:auto;width:auto;max-height:118px;border-radius:8px;flex:none}
+.dpic .col{display:flex;flex-direction:column;gap:.4rem;align-items:center}
+.ltr{width:2rem;height:2rem;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 1rem var(--hd);flex:none;align-self:flex-start}
+.dpic>.ltr:has(+img){position:absolute;left:.5rem;top:.5rem;z-index:1}
+.pro{color:var(--c);font-weight:800}
+.aud{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}.aud audio{flex:1 1 16rem;max-width:100%;height:44px}
+@media(max-width:900px){.t2{grid-template-columns:minmax(0,1fr);gap:.6rem}.t2>.tasks{position:static}.tv{display:inline-flex;margin-bottom:.5rem;justify-self:start}.t2>.txt{display:none}.t2>.txt.von{display:grid}}
+
+/* ---------- picture + tasks ---------- */
+.p2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;align-items:center}
+.p2>img{width:100%;max-height:52vh;object-fit:contain}
+@media(max-width:900px){.p2{grid-template-columns:minmax(0,1fr)}.p2>img{max-height:42vh}}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.9rem 1.8rem;align-items:start}
+@media(max-width:900px){.half{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- cards with a word ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.3rem,1fr));gap:.5rem}
+.cd{border:1px solid var(--line);border-radius:10px;padding:.35rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.25rem;text-align:center;line-height:1.3}
+.cd svg{width:44px;height:44px}
+.cd .gx{width:100%;justify-content:center}.cd .sp{width:100%}.cd .slot{width:100%;min-width:0}
+.cd .mk{margin:0}
+/* ---------- baskets ---------- */
+.bsks{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.6rem}
+.bsk{border:2px dashed var(--edge);border-radius:var(--r);min-height:8rem;padding:.5rem;cursor:pointer;background:#fff;display:flex;flex-direction:column;gap:.35rem}
+.bsk h4{margin:0;text-align:center;font-size:1.05rem}
+.bsk .chip{cursor:pointer;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.bsk .fix{text-align:center}
+/* ---------- sentences ---------- */
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:.6rem}
+.bk{border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem .6rem}
+.ans{min-height:48px;border-bottom:2px solid var(--edge);display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;padding:.25rem 0;margin-bottom:.45rem}
+.ans .no{color:var(--c);font-family:var(--hd)}
+.ans.ok,.ans.bad{border-width:0 0 2px!important;background:none!important;color:inherit!important}
+.ans.bad .tile{text-decoration:line-through}
+.pool{display:flex;flex-wrap:wrap;gap:.3rem;min-height:38px}
+.tile{border:1px solid var(--edge);background:#fff;border-radius:10px;padding:.15rem .65rem;font-weight:700;min-height:44px}
+.tile:hover{border-color:var(--c)}
+.bk .fix{margin-bottom:.4rem}
+/* ---------- memo ---------- */
+.mbar{display:flex;gap:1.2rem;font-weight:700;margin-bottom:.6rem}
+.memo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.5rem}
+.mc{height:min(25vh,9rem);border-radius:10px;border:1px solid var(--edge);background:#fff;padding:4px;position:relative;font-weight:800;overflow-wrap:anywhere;line-height:1.2}
+.mb{position:absolute;inset:0;border-radius:9px;background:var(--cl);color:var(--c);display:grid;place-items:center;font:800 1.7rem var(--hd)}
+.mf{display:none;width:100%;height:100%;place-items:center}.mf svg{width:min(70%,76px);max-height:90%}
+.mc.up .mb{display:none}.mc.up .mf{display:grid}
+@media(max-width:1250px){.mc{font-size:.85rem}}
+@media(max-width:900px){.memo{grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}.mc{height:5.6rem}}
+@media(max-width:480px){.mc{font-size:.74rem;padding:2px;hyphens:auto}}
+/* ---------- Suchsel ---------- */
+.su{display:grid;gap:.6rem 1.6rem;align-items:center}
+@media(min-width:760px){.su{grid-template-columns:minmax(0,26rem) minmax(0,1fr)}}
+.sug{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:100%;max-width:min(26rem,62vh);aspect-ratio:1;margin:0 auto;border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:#fff}
+.sug span{display:grid;place-items:center;font:700 1.05rem var(--hd);border:.5px solid #e8ebe5}
+.sug .fd{background:var(--cl);color:var(--c)}.sug .on{background:var(--c);color:#fff}
+.sug .ls{background:#fff;color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.sul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14rem,100%),1fr));gap:0 1rem}
+.sw{display:flex;align-items:center;gap:.5rem;min-height:48px;border-bottom:1px solid var(--line)}
+.sw svg{width:38px;height:38px;flex:none}.sw .wd{display:none}.sw[data-f] .wd,.sw.open .wd{display:inline}.sw[data-f] .hi,.sw.open .hi{display:none}
+.sw.open .wd{border:2px dashed var(--ok);border-radius:8px;color:var(--ok);padding:0 .4rem}
+.clk{width:48px;height:48px;flex:none}
+
+/* ---------- grammar card ---------- */
+dialog{border:1px solid var(--line);border-radius:var(--r);max-width:62rem;width:calc(100% - 24px);padding:0;max-height:92vh;overflow:auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(41,37,32,.35)}
+.gkh{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 1rem;position:sticky;top:0;background:#fff;border-bottom:3px solid var(--c)}.gkh h4{margin:0;font-size:1.2rem;color:var(--c)}
+.gks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:.7rem;padding:.9rem 1rem}
+.gks section{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem}.gks h5{margin:0 0 .3rem;font-size:1.05rem}
+.gks p{margin:.25rem 0}.gks b{color:var(--c)}.gks .ua{background:var(--cl);border-radius:8px;padding:.3rem .6rem;font-size:.95rem}
+.gks .a-der{color:#2E6DB4}.gks .a-die{color:#C0392B}.gks .a-das{color:#1E7D4F}
+
+/* ---------- footer ---------- */
+.foot{border-top:6px solid var(--c);background:#fff;margin-top:1rem}
+.foot .wrap{max-width:1680px;margin:0 auto;padding:1rem max(2vw,14px) 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.foot .cp{color:var(--mut);font-weight:600}
+@media(max-width:900px){.foot .wrap{padding-bottom:4.2rem}}
+
+/* ---------- tools ---------- */
+#tb{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+#tbb{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:1.35rem;box-shadow:0 2px 8px rgba(41,37,32,.14)}
+#tbb[aria-expanded=true]{border-color:var(--c)}
+#tp{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:0 4px 18px rgba(41,37,32,.16);width:13.8rem}
+#tp.on{display:block}
+#tp .r{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.45rem}
+#tp button{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 .5rem;font-weight:700;font-size:.85rem}
+#tp button[aria-pressed=true]{border:2px solid var(--c);background:var(--cl)}
+#tp .cl{width:34px;min-height:34px!important;border-radius:50%;padding:0}
+#tp .cl[aria-pressed=true]{box-shadow:0 0 0 3px var(--cl),0 0 0 5px var(--c)}
+#tp h4{margin:.1rem 0 .3rem;font:700 .8rem var(--tx);color:var(--mut)}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none;touch-action:none}
+#cv.act{pointer-events:auto}
+#up{position:fixed;right:10px;bottom:14px;z-index:34;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:1.2rem;font-weight:800;box-shadow:0 2px 8px rgba(41,37,32,.14)}
+@media(max-width:900px){#tb{top:auto;bottom:66px;transform:none}#tbb{width:44px;height:44px}}
+
+/* ---------- Vollbild ---------- */
+#pbar{display:none}
+body.pres .top,body.pres #nav,body.pres .foot,body.pres .block>h2,body.pres #up,body.pres .ctl .nx,body.pres .fsb,body.pres .block,body.pres .ex{display:none!important}
+body.pres{--nt:0px!important}
+body.pres .lay{grid-template-columns:minmax(0,1fr);max-width:none}
+body.pres main{padding:1rem 4.5rem 5.5rem 1.2rem}
+body.pres .block.pcur,body.pres .ex.pcur{display:block!important}
+body.pres .ex.pcur{min-height:calc(100vh - 6.5rem);margin:0}
+body.pres #pbar{display:flex;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:45;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;box-shadow:0 4px 18px rgba(41,37,32,.16);max-width:calc(100% - 12px)}
+#pbar .btn{white-space:nowrap}
+#pbar .cnt{min-width:4rem;text-align:center;font-weight:700;color:var(--mut)}
+@media(max-width:700px){body.pres main{padding:.6rem .6rem 5.5rem}#pbar .lbl{display:none}}
+
+/* ---------- phone ---------- */
+@media(max-width:900px){.bank .chip{min-height:36px}.bank .chip.used{display:none}}
+@media(max-width:700px){
+ .bank{padding:.35rem;gap:.3rem;margin-bottom:.6rem;min-height:46px}.bank .chip{padding:.05rem .5rem;font-size:.85rem}
+ .bsks{gap:.4rem;grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.bsk{min-height:5rem;padding:.35rem}.bsk .chip{padding:.15rem .35rem;font-size:.9rem}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.35rem}.cd .chip{font-size:.92rem;padding:.1rem .2rem}
+ .row>.n{min-width:1.3rem}.dpic img{max-height:90px}.dpic .col{flex-direction:row;width:100%}
+}
+/* ---------- width of text and tasks ---------- */
+@media(min-width:901px){.t2.wt{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.t2.wk{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}}
+.t2.wk .row{padding:.1rem 0}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/dcl-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#761b2a"></head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <div class="brand"><!-- Logo: kommt später auf die Website --><span class="book">Paul, Lisa &amp; Co A1.2</span>
+    <nav class="units" aria-label="Unterricht"><span class="lab">Lektion 2 · Unterricht</span><span class="off" title="noch nicht online">1</span><span class="cur" aria-current="page">2</span><a target="_self" href="../plc-a12-l02-3/">3</a><span class="off">Test</span></nav></div>
+  <div class="hero"><div>
+    <p class="kick">Lektion 2 · Unterricht 2 · Wohin gehst du?</p>
+    <h1>Wohin gehst du?</h1>
+    <p class="sub">Paul, Lisa &amp; Co A1.2 · Kursbuch und Arbeitsbuch, Lektion 2</p>
+    <ul class="goal"><li><b>Ich kann</b> Orte in der Stadt nennen.</li><li><b>Ich kann</b> sagen, wohin ich gehe.</li></ul>
+  </div><img class="hpic" style="object-fit:cover;object-position:50% 48%" src="img/2a.jpg" alt="Die Freunde, Bild aus dem Kursbuch"></div>
+</div></header>
+<div class="lay">
+<aside id="nav" aria-label="Aufgaben"><div class="nrow"><button class="tog" id="snd" aria-pressed="false" title="Ton für die ganze Stunde">🔇 Ton aus</button></div></aside>
+<main></main>
+</div>
+<footer class="foot"><div class="wrap"><span class="btn dis">← Unterricht 1</span><span class="cp">© Sofiia Baranivska | Deutsch Creator Lab</span><a target="_self" class="btn" href="../plc-a12-l02-3/">Unterricht 3 →</a></div></footer>
+<dialog id="gkd" aria-label="Grammatik-Karte"><div class="gkh"><h4>📘 Grammatik-Karte</h4><button class="btn ghost" id="gkx">✕ Schließen</button></div>
+<div class="gks">
+<section><h5>Wohin? + Akkusativ</h5><p><b class="a-der">der</b> Park → Ich gehe in <b class="a-der">den</b> Park.</p><p><b class="a-das">das</b> Kino → Ich gehe <b class="a-das">ins</b> Kino. (in + das = ins)</p><p><b class="a-die">die</b> Bibliothek → Ich gehe in <b class="a-die">die</b> Bibliothek.</p><p class="ua">Питання «куди?»: змінюється лише чоловічий рід, der → den.</p></section>
+<section><h5>in oder auf?</h5><p><b>in</b>: ins Kino, ins Kaufhaus, in die Bibliothek, ins Schwimmbad</p><p><b>auf</b>: auf den Sportplatz, auf den Spielplatz, auf die Skaterbahn, auf die Party</p><p class="ua">in: заходимо всередину. auf: відкритий майданчик або подія.</p></section>
+</div></dialog>
+<canvas id="cv"></canvas>
+<div id="tb">
+  <button id="tbb" aria-label="Werkzeuge" aria-expanded="false" title="Werkzeuge">🛠</button>
+  <div id="tp">
+    <h4>Größe</h4>
+    <div class="r"><button id="zM">A−</button><button id="z0">100%</button><button id="zP">A+</button></div>
+    <h4>Werkzeug</h4>
+    <div class="r"><button data-tool="point" aria-pressed="true">👆 Zeigen</button><button data-tool="pen" aria-pressed="false">✏️ Stift</button><button data-tool="mark" aria-pressed="false">🖍 Marker</button><button data-tool="erase" aria-pressed="false">🧽 Gummi</button></div>
+    <div class="r" id="cols"></div>
+    <div class="r"><button id="dUndo">↶ Rückgängig</button><button id="dClr">Alles löschen</button></div>
+  </div>
+</div>
+<button id="up" aria-label="Nach oben" title="nach oben">↑</button>
+<div id="pbar" role="toolbar" aria-label="Vollbild"><button class="btn ghost" id="pPrev" aria-label="Vorige Aufgabe">← <span class="lbl">Aufgabe</span></button><span class="cnt" id="pCnt"></span><button class="btn pr" id="pNext" aria-label="Nächste Aufgabe"><span class="lbl">Aufgabe</span> →</button><button class="btn ghost" id="pX" title="Esc">✕ Vollbild beenden</button></div>
+<script>
+{
+/* ========== lesson ========== */
+const LESSON={blocks:[['wort','Wortschatz'],['lesen','Lesen'],['gram','Grammatik'],['hoeren','Hören'],['test','Test']]};
+const IC={
+sportplatz:'<rect x="3" y="12" width="58" height="40" rx="20" fill="#d9573b"/><rect x="11" y="20" width="42" height="24" rx="12" fill="#5cb85c"/><path d="M32 20v24" stroke="#fff" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="none" stroke="#fff" stroke-width="2"/>',
+spielplatz:'<path d="M14 54V18M26 54V18M14 26h12M14 34h12M14 42h12" stroke="#c0392b" stroke-width="3" fill="none"/><path d="M12 18l8-9 8 9z" fill="#2f6db5"/><path d="M26 22c10 0 12 30 30 32" stroke="#f2b134" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 57h56" stroke="#5cb85c" stroke-width="4"/>',
+park:'<rect x="29" y="34" width="6" height="20" fill="#8a5a2b"/><circle cx="32" cy="22" r="15" fill="#4caf50"/><circle cx="21" cy="30" r="9" fill="#5cb85c"/><circle cx="43" cy="30" r="9" fill="#3e9b43"/><path d="M4 57h56" stroke="#8bc34a" stroke-width="4"/><path d="M42 49h17M44 49v7M57 49v7" stroke="#6d4c2f" stroke-width="3"/>',
+supermarkt:'<path d="M6 12h8l6 28h30l6-20H17" fill="none" stroke="#2f6db5" stroke-width="4" stroke-linejoin="round"/><rect x="22" y="20" width="10" height="12" fill="#f2b134"/><rect x="34" y="16" width="10" height="16" fill="#d23c6e"/><circle cx="24" cy="50" r="5" fill="#17363a"/><circle cx="46" cy="50" r="5" fill="#17363a"/>',
+karateklub:'<rect x="4" y="24" width="56" height="10" rx="3" fill="#222"/><rect x="25" y="20" width="14" height="18" rx="4" fill="#3a3a3a"/><path d="M28 37l-9 18M36 37l9 18" stroke="#222" stroke-width="7" stroke-linecap="round"/>',
+schwimmbad:'<rect x="4" y="22" width="56" height="34" rx="6" fill="#3aa6dd"/><path d="M8 34q6-5 12 0t12 0 12 0 12 0M8 46q6-5 12 0t12 0 12 0 12 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M46 6v26M56 6v26M46 12h10M46 20h10" stroke="#8d989f" stroke-width="3"/>',
+kino:'<rect x="6" y="8" width="52" height="28" rx="3" fill="#f6e7b0" stroke="#8a3b2b" stroke-width="3"/><path d="M28 15l10 7-10 7z" fill="#8a3b2b"/><g fill="#c0392b"><rect x="6" y="42" width="11" height="9" rx="3"/><rect x="20" y="42" width="11" height="9" rx="3"/><rect x="34" y="42" width="11" height="9" rx="3"/><rect x="48" y="42" width="10" height="9" rx="3"/></g>',
+kaufhaus:'<rect x="8" y="20" width="48" height="36" fill="#e8ecef" stroke="#5b6b75" stroke-width="3"/><path d="M4 22l28-14 28 14z" fill="#5b6b75"/><rect x="26" y="38" width="12" height="18" fill="#3aa6dd"/><path d="M13 27h11v8H13zM40 27h11v8H40z" fill="#3aa6dd"/>',
+cafe:'<path d="M12 26h32v14a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12z" fill="#8a5a2b"/><path d="M44 30h4a6 6 0 0 1 0 12h-4" fill="none" stroke="#8a5a2b" stroke-width="4"/><path d="M22 8q4 5 0 10M32 8q4 5 0 10" stroke="#8d989f" stroke-width="3" fill="none"/><path d="M8 57h40" stroke="#5b6b75" stroke-width="4" stroke-linecap="round"/>',
+eiscafe:'<path d="M22 32h20l-10 27z" fill="#e0a84f"/><circle cx="26" cy="27" r="9" fill="#f48fb1"/><circle cx="38" cy="27" r="9" fill="#a5d6a7"/><circle cx="32" cy="16" r="9" fill="#fff3c4" stroke="#e8d38a" stroke-width="2"/>',
+bibliothek:'<rect x="6" y="8" width="52" height="48" fill="#a8743f"/><rect x="10" y="12" width="44" height="18" fill="#f6ead5"/><rect x="10" y="34" width="44" height="18" fill="#f6ead5"/><rect x="12" y="14" width="5" height="16" fill="#d23c6e"/><rect x="18" y="16" width="5" height="14" fill="#2f6db5"/><rect x="24" y="14" width="4" height="16" fill="#2e8b3e"/><rect x="30" y="15" width="6" height="15" fill="#f2b134"/><rect x="38" y="14" width="5" height="16" fill="#7b4ea3"/><rect x="12" y="36" width="6" height="16" fill="#2e8b3e"/><rect x="20" y="38" width="4" height="14" fill="#d9573b"/><rect x="26" y="36" width="5" height="16" fill="#2f6db5"/><rect x="34" y="37" width="6" height="15" fill="#d23c6e"/><rect x="42" y="36" width="5" height="16" fill="#f2b134"/>',
+sporthalle:'<path d="M6 30a26 20 0 0 1 52 0v26H6z" fill="#e3eef5" stroke="#2f6db5" stroke-width="3"/><circle cx="32" cy="41" r="10" fill="#f2a33a"/><path d="M22 41h20M32 31v20" stroke="#b86e12" stroke-width="2"/>',
+party:'<path d="M20 31l-2 26M34 27v30M48 31l2 26" stroke="#8d989f" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="9" ry="11" fill="#d23c6e"/><ellipse cx="34" cy="16" rx="9" ry="11" fill="#f2b134"/><ellipse cx="48" cy="20" rx="9" ry="11" fill="#3aa6dd"/><path d="M5 6l4 4M59 8l-4 4M8 44l4-2M56 44l-4-2" stroke="#2e8b3e" stroke-width="3" stroke-linecap="round"/>',
+skaterbahn:'<path d="M4 56h56V16C60 40 40 56 4 56z" fill="#c4ccd2"/><path d="M60 16C60 40 40 56 4 56" stroke="#6d7b84" stroke-width="3" fill="none"/><rect x="12" y="40" width="22" height="4" rx="2" fill="#d23c6e" transform="rotate(-12 23 42)"/><circle cx="16" cy="48" r="2.6" fill="#17363a"/><circle cx="31" cy="45" r="2.6" fill="#17363a"/>'
+};
+const ic=k=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+IC[k]+'</svg>';
+/* place: article, word, preposition, Ukrainian, plural (Glossar A1.2) */
+const P={
+sportplatz:['der','Sportplatz','auf','спортивний майданчик','¨‑e'],spielplatz:['der','Spielplatz','auf','дитячий майданчик','¨‑e'],park:['der','Park','in','парк','‑s'],supermarkt:['der','Supermarkt','in','супермаркет','¨‑e'],karateklub:['der','Karateklub','in','клуб карате','‑s'],
+schwimmbad:['das','Schwimmbad','in','басейн','¨‑er'],kino:['das','Kino','in','кінотеатр','‑s'],kaufhaus:['das','Kaufhaus','in','універмаг','¨‑er'],cafe:['das','Café','in','кафе','‑s'],eiscafe:['das','Eiscafé','in','кафе-морозиво','‑s'],
+bibliothek:['die','Bibliothek','in','бібліотека','‑en'],sporthalle:['die','Sporthalle','in','спортзал','‑n'],party:['die','Party','auf','вечірка','‑s'],skaterbahn:['die','Skaterbahn','auf','скейт-парк','‑en']};
+const PK=Object.keys(P),art=k=>P[k][0]+' '+P[k][1],full=k=>art(k)+', '+P[k][4],prep=k=>P[k][2]==='in'&&P[k][0]==='das'?'ins':P[k][2]+' '+(P[k][0]==='der'?'den':P[k][0]),wohin=k=>prep(k)+' '+P[k][1],artCls=w=>'a-'+w.split(' ')[0];
+const D2A=[['Alex','Wohin gehen wir jetzt? Auf die Skaterbahn?'],['Paul','Nein. Ich habe keine Lust. Ich möchte nicht Skateboard fahren.'],['Lisa','Gehen wir doch ins Schwimmbad.'],['Alex','Nicht schon wieder. Das Schwimmbad ist langweilig.'],['Felix','Stimmt! Ich habe auch keine Lust.'],['Lisa','Was möchtet ihr dann machen?'],['Felix','Ich möchte lieber Fußball spielen. Gehen wir doch auf den Sportplatz.'],['Paul','Oh ja, gute Idee!'],['Lisa','Na gut, aber ich möchte auch Basketball spielen.'],['Paul','O.K. Das machen wir.'],['Alex / Felix','Einverstanden!']];
+const MIA='Hallo! Ich heiße Mia. Meine Woche ist sehr voll! Am Montag muss ich Biologie lernen. Am Dienstag trainiere ich Karate. Am Mittwoch hat meine Freundin Lena Geburtstag – sie macht eine Party. Am Donnerstag brauche ich einen Pullover. Am Freitag möchte ich schwimmen. Am Samstag spiele ich Volleyball mit meinem Bruder. Und am Sonntag? Ich bin müde und möchte nur spazieren gehen – mit Oma, unter Bäumen.';
+/* Suchsel: word, row, column, 1 = down */
+const SW=[['sportplatz',0,0,0],['schwimmbad',2,1,0],['bibliothek',4,0,0],['skaterbahn',6,2,0],['spielplatz',8,0,0],['kaufhaus',10,3,0],['kino',0,11,1],['party',7,11,1],['park',11,0,0]];
+const SG=(()=>{const g=Array.from({length:12},()=>Array(12).fill(''));SW.forEach(([k,r,c,d])=>[...P[k][1].toUpperCase()].forEach((l,i)=>g[r+(d?i:0)][c+(d?0:i)]=l));
+  const L='ABCDEFGHIJKLMNOPRSTUVWZÄÖÜ';let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};return g.map(r=>r.map(l=>l||L[Math.floor(rnd()*L.length)]))})();
+const swInit=ex=>{const g=$('.sug',ex);let a=null,b=null,down=false,tap=null;const cell=(r,c)=>$(`[data-p="${r}-${c}"]`,g);
+  const line=(p,q)=>{const dr=Math.sign(q[0]-p[0]),dc=Math.sign(q[1]-p[1]);if(dr&&dc)return[];const o=[];for(let r=p[0],c=p[1];;r+=dr,c+=dc){o.push(cell(r,c));if(r===q[0]&&c===q[1])break}return o};
+  ex.swEnd=w=>[[w[1],w[2]],w[3]?[w[1]+P[w[0]][1].length-1,w[2]]:[w[1],w[2]+P[w[0]][1].length-1]];ex.swLine=line;
+  const draw=()=>{$$('.on',g).forEach(x=>x.classList.remove('on'));if(a)line(a,b||a).forEach(x=>x.classList.add('on'))};
+  const tryIt=(p,q)=>{const k=[p,q].map(String).sort().join('|'),w=SW.find(w=>ex.swEnd(w).map(String).sort().join('|')===k);if(!w||ex.classList.contains('sol'))return!!w;const el=$(`.sw[data-k="${w[0]}"]`,ex);if(el.dataset.f)return true;el.dataset.f=1;line(p,q).forEach(x=>x.classList.add('fd'));if(sndOn(ex))blip(620);ans(el);return true};
+  const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest('.sug span');return c?c.dataset.p.split('-').map(Number):null};
+  g.addEventListener('pointerdown',e=>{const p=at(e);if(!p)return;e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(x){}down=true;a=p;b=null;draw()});
+  g.addEventListener('pointermove',e=>{if(!down)return;const p=at(e);if(!p)return;b=Math.abs(p[0]-a[0])>Math.abs(p[1]-a[1])?[p[0],a[1]]:[a[0],p[1]];draw()});
+  g.addEventListener('pointerup',()=>{if(!down)return;down=false;if(b&&String(a)!==String(b)){tryIt(a,b);tap=a=null}else if(tap&&String(tap)!==String(a)){if(tryIt(tap,a))tap=a=null;else tap=a}else{tap=tap?null:a;a=tap}b=null;draw()});
+  g.addEventListener('pointercancel',()=>{down=false;a=b=tap=null;draw()})};
+const memoInit=ex=>{const g=$('.memo',ex);let open=[],moves=0,found=0,busy=false;
+  g.addEventListener('click',e=>{const c=e.target.closest('.mc');if(!c||busy||c.classList.contains('up'))return;c.classList.add('up');open.push(c);if(sndOn(ex)){blip(440);if(c.textContent.length>1)speak($('.mf',c).textContent)}
+    if(open.length<2)return;$('.mz',ex).textContent=++moves;const[x,y]=open;open=[];
+    if(x.dataset.k===y.dataset.k){x.classList.add('ok');y.classList.add('ok');$('.mp',ex).textContent=++found;if(found===8){const f=$('.fb',ex);f.textContent=`Alle Paare gefunden! ${moves} Züge. ${moves<=12?'Super!':moves<=18?'Gut gemacht!':'Spiel noch einmal!'}`;f.classList.add('on');navDone(ex.dataset.n,true)}}
+    else{busy=true;setTimeout(()=>{x.classList.remove('up');y.classList.remove('up');busy=false},1100)}})};
+
+LESSON.ex=[
+/* ----- Wortschatz ----- */
+{b:'wort',src:'✚ Zusatz',snd:1,h:'Wörter: Was passt zusammen?',task:'Zieh die Wörter zu den Bildern. Oder tippe auf das Wort und dann auf die Lücke.',bsp:'Beispiel: die Schule, ‑n → школа',
+ html:()=>bank(PK.map(full),artCls)+cards(PK.map(k=>[P[k][3],ic(k),full(k)]))},
+{b:'wort',src:'✚ Zusatz',snd:1,free:1,h:'Memo-Spiel: Bild und Wort',task:'Öffne zwei Karten. Finde 8 Paare: Bild und Wort.',
+ html:()=>{const ks=shuf(PK).slice(0,8);return '<div class="mbar"><span>Züge: <span class="mz">0</span></span><span>Paare: <span class="mp">0</span> / 8</span></div><div class="memo">'+shuf(ks.flatMap(k=>[[k,ic(k)],[k,`<span class="w a-${P[k][0]}">${art(k)}</span>`]])).map(c=>`<button class="mc" data-k="${c[0]}"><span class="mb">?</span><span class="mf">${c[1]}</span></button>`).join('')+'</div>'},init:memoInit},
+{b:'wort',src:'✚ Zusatz',snd:1,h:'Suchsel: Finde 9 Orte',task:'Die Wörter stehen so: → oder ↓. Zieh über das Wort oder tippe auf den ersten und den letzten Buchstaben.',
+ html:()=>`<div class="su"><div class="sug" aria-label="Suchsel">${SG.map((r,y)=>r.map((l,x)=>`<span data-p="${y}-${x}">${l}</span>`).join('')).join('')}</div><div class="sul">${SW.map(w=>`<div class="sw it" data-t="w" data-k="${w[0]}">${ic(w[0])}<b class="w a-${P[w[0]][0]}">${P[w[0]][0]} <span class="hi">?</span><span class="wd">${P[w[0]][1]}</span></b></div>`).join('')}</div></div>`,
+ init:swInit,sol:ex=>SW.forEach(w=>{const el=$(`.sw[data-k="${w[0]}"]`,ex);if(el.dataset.f)return;el.classList.add('open');ex.swLine(...ex.swEnd(w)).forEach(x=>x.classList.add('ls'))})},
+{b:'wort',src:'Wordwall',gk:1,h:'Wohin? auf den, auf die, in den, in die oder ins?',task:'Zieh die Wörter in die Tabelle. Oder tippe auf das Wort und dann auf die Spalte.',bsp:'Beispiel: die Schule → in die',
+ html:()=>baskets(PK.map(k=>[art(k),prep(k),'a-'+P[k][0]]),['auf den','auf die','in den','in die','ins'],n=>n+' …')},
+{b:'wort',src:'✚ Zusatz',h:'Was kann man wo machen? Ordne zu.',task:'Zieh die Wörter in die Lücken. Jedes Wort passt einmal.',
+ html:()=>{const a=[['Ich möchte Bücher lesen.','in die Stadtbibliothek'],['Ich möchte Computerspiele kaufen.','ins Kaufhaus'],['Ich möchte Freunde treffen und Fußball spielen.','in den Park'],['Ich möchte eine Limonade trinken.','ins Eiscafé'],['Ich möchte Cola und Chips kaufen.','in den Supermarkt'],['Ich möchte einen Film schauen.','ins Kino'],['Ich möchte Karate trainieren.','in den Karateklub'],['Ich möchte Volleyball spielen.','in die Sporthalle']];return bank(a.map(x=>x[1]))+rows(a.map(x=>`${x[0]} Ich gehe {s:${x[1]}}.`),1)}},
+
+/* ----- Lesen ----- */
+{b:'lesen',src:'KB Ü. 2a',one:1,h:'Wohin gehen die Freunde?',task:'Hör zu und lies mit. Antworte dann.',
+ top:'<div class="aud"><button class="btn" data-play>▶ Audio abspielen</button><audio controls preload="metadata" src="audio/track13.mp3"></audio></div>',
+ html:()=>textTask(`<div class="box"><div class="dlg">${D2A.map(x=>`<i>${x[0]}:</i><span>${x[1]}</span>`).join('')}</div></div>`,choice('Wohin gehen die Freunde? Sie gehen ___.','auf den Sportplatz',shuf(['auf die Skaterbahn','ins Schwimmbad','auf den Sportplatz','in den Park']))),
+ init:ex=>{const a=$('audio',ex),b=$('[data-play]',ex);if(b.onclick)return;b.onclick=()=>{hush();if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}else a.pause()};a.onplay=a.onpause=a.onended=()=>{b.textContent=a.paused?'▶ Audio abspielen':'❚❚ Pause'}}},
+{b:'lesen',src:'KB Ü. 2b',h:'Wie heißen die Sätze?',task:'Lies den Dialog aus 2a noch einmal. Zieh die Wörter in die Lücken. Ein Wort passt nicht.',
+ html:()=>bank(['auf die Skaterbahn','auf den Sportplatz','Skateboard fahren','Fußball','möchte','Basketball'])+rows(['Alex möchte {s:auf die Skaterbahn} gehen.','Paul möchte nicht {s:Skateboard fahren}.','Felix möchte {s:Fußball} spielen.','Felix möchte {s:auf den Sportplatz} gehen.','Lisa {s:möchte} Basketball spielen.'],1)},
+{b:'lesen',src:'✚ Zusatz',h:'Richtig oder falsch?',task:'Was sagen die Freunde im Dialog 2a? Wähle.',
+ html:()=>chRows([['Alex möchte auf die Skaterbahn gehen.','richtig'],['Paul möchte gern Skateboard fahren.','falsch','Paul hat keine Lust.'],['Lisa möchte ins Schwimmbad gehen.','richtig'],['Alex findet das Schwimmbad toll.','falsch','Es ist langweilig.'],['Felix möchte Fußball spielen.','richtig'],['Lisa möchte Volleyball spielen.','falsch','Sie möchte Basketball spielen.'],['Am Ende gehen alle auf den Sportplatz.','richtig']].map(x=>choice(x[0],x[1],RF,x[2])),1)},
+{b:'lesen',src:'✚ Zusatz',snd:1,h:'Mias Woche',task:'Lies den Text. Wohin geht Mia? Zieh die Wörter in die Lücken.',
+ html:()=>{const a=[['Am Montag geht Mia','in die Bibliothek'],['Am Dienstag geht sie','in den Karateklub'],['Am Mittwoch geht sie','auf die Party'],['Am Donnerstag geht sie','ins Kaufhaus'],['Am Freitag geht sie','ins Schwimmbad'],['Am Samstag gehen Mia und ihr Bruder','in die Sporthalle'],['Am Sonntag gehen Mia und Oma','in den Park']];
+  return textTask(`<div class="box">${MIA} ${say(MIA)}</div>`,bank(a.map(x=>x[1]))+rows(a.map(x=>`${x[0]} {s:${x[1]}}.`)),'wk')}},
+
+/* ----- Grammatik ----- */
+{b:'gram',src:'✚ Zusatz',rule:1,h:'Regel: Wohin? auf / in + Akkusativ',task:'Ergänze. Was ist die Regel? Nach dem Prüfen kannst du die Grammatik-Karte öffnen.',
+ html:()=>`<div class="half"><div data-part="a"><p class="sub3">a) den, die oder ins?</p>${rows(['<b class="w a-der">der</b> Park → in {g:den|die|das|ins} Park','<b class="w a-der">der</b> Sportplatz → auf {g:den|die|das|ins} Sportplatz','<b class="w a-die">die</b> Bibliothek → in {g:die|den|ins} Bibliothek','<b class="w a-die">die</b> Party → auf {g:die|den|ins} Party','<b class="w a-das">das</b> Kino → in + das = {g:ins|im|in das} Kino'])}</div><div data-part="b"><p class="sub3">b) in oder auf?</p>${chRows([['Kaufhaus','in'],['Skaterbahn','auf'],['Kino','in'],['Sportplatz','auf'],['Party','auf'],['Bibliothek','in']].map(x=>choice(x[0],x[1],shuf(['in','auf']))))}</div></div>`},
+{b:'gram',src:'AB Ü. 5',gk:1,h:'Ergänze: auf oder in.',task:'Tippe auf die Lücke und wähle.',bsp:'Beispiel: Tschüss, Mama! Ich gehe <b>auf</b> den Sportplatz.',
+ html:()=>rows(['Ich möchte schwimmen. Gehen wir {g:in|auf}s Schwimmbad?','Felix braucht zwei Hefte und einen Filzstift. Er geht {g:in|auf}s Kaufhaus.','Wohin gehen wir heute Nachmittag? {g:Auf|In} die Skaterbahn?','Kommst du heute Abend auch {g:auf|in} die Party?','Ich muss Biologie lernen. Gehen wir {g:in|auf} die Bibliothek?'])},
+{b:'gram',src:'AB Ü. 6',gk:1,h:'Ergänze: den, die oder s.',task:'Lies den Text. Tippe auf die Lücke und wähle.',bsp:'Beispiel: Jakob möchte mit Amira in<b>s</b> Kino gehen.',
+ html:()=>{const w=(a,t)=>`<span class="w a-${a}">${t}</span>`,o=r=>[r,...['den','die','s'].filter(x=>x!==r)].join('|');return `<div class="box flow">${tx(`Jakob möchte mit Amira in<span class="exw">s</span> ${w('das','Kino')} gehen. Er möchte einen Film anschauen. Aber Amira hat keine Zeit. Sie möchte heute Basketball üben. Sie geht erst auf {g:${o('den')}} ${w('der','Sportplatz')}. Dann möchte sie einen Schal kaufen. Sie geht in{g:${o('s')}} ${w('das','Kaufhaus')}. Um sechs Uhr trifft sie Sofie. Sie gehen in {g:${o('den')}} ${w('der','Park')}. Um sechs Uhr hat Jakob keine Zeit. Da geht er mit Theo auf {g:${o('die')}} ${w('die','Skaterbahn')}.`)}</div>`}},
+{b:'gram',src:'Kopiervorlage L2/1',gk:1,h:'Ergänze: auf den, auf die, in den, in die oder ins und die Orte.',task:'Schreib die Antworten in die Lücken.',bsp:'Beispiel: Lisa möchte einen Film anschauen. Sie geht <b>ins Kino</b>.',
+ html:()=>uml+rows(['Alex möchte schwimmen. Er geht {i:ins Schwimmbad}.','Julia muss Biologie lernen. Sie geht {i:in die Bibliothek}.','Paul möchte Skateboard fahren. Er geht {i:auf die Skaterbahn}.','Felix braucht einen Pullover. Er geht {i:ins Kaufhaus}.','Oskar möchte spielen. Lisa und er gehen {i:auf den Spielplatz}.','Paul und Alex möchten Fußball spielen. Sie gehen {i:auf den Sportplatz}.','Lisa möchte tanzen. Sie geht heute Abend {i:auf die Party}.','Frau Mühlheim möchte zum Festival. Sie geht {i:in den Park}.'],1)},
+{b:'gram',src:'✚ Zusatz',gk:1,h:'Fehlerdetektiv: Richtig oder falsch?',task:'Ist der Satz richtig oder falsch? Wähle.',
+ html:()=>chRows([['Ich gehe in die Kino.','ins Kino'],['Wir gehen auf den Sportplatz.'],['Er geht ins Bibliothek.','in die Bibliothek'],['Kommst du auch auf die Party?'],['Sie geht in der Park.','in den Park'],['Gehen wir ins Schwimmbad?'],['Ich gehe in die Skaterbahn.','auf die Skaterbahn'],['Felix geht auf das Kaufhaus.','ins Kaufhaus']].map(x=>choice(x[0],x[1]?'falsch':'richtig',RF,x[1]?'richtig: '+x[1]:'')),1)},
+{b:'gram',src:'✚ Zusatz',gk:1,h:'Satzbau: Bilde Sätze.',task:'Tippe auf die Wörter in der richtigen Reihenfolge. Tippe noch einmal: Das Wort geht zurück.',
+ html:()=>build(['Gehen wir ins Kino?','Ich gehe auf den Sportplatz.','Lisa geht heute in die Bibliothek.','Kommst du auch auf die Party?','Wir gehen am Samstag in den Park.'])},
+
+/* ----- Hören ----- */
+{b:'hoeren',src:'✚ Zusatz',snd:1,one:1,h:'Hör zu und wähle das Bild.',task:'Tippe auf 🔊 und hör den Satz. Welches Bild passt?',
+ html:()=>chRows([['Wir gehen heute ins Kino.','kino',['kino','kaufhaus','park','party']],['Ich gehe auf den Spielplatz.','spielplatz',['sportplatz','spielplatz','skaterbahn','sporthalle']],['Kommst du mit in die Bibliothek?','bibliothek',['bibliothek','kaufhaus','supermarkt','kino']],['Gehen wir doch ins Schwimmbad!','schwimmbad',['park','eiscafe','schwimmbad','sportplatz']],['Paul geht in den Supermarkt.','supermarkt',['kaufhaus','supermarkt','cafe','karateklub']],['Lisa und Felix gehen auf die Skaterbahn.','skaterbahn',['skaterbahn','spielplatz','party','park']]].map(x=>choice(say(x[0],1),x[1],shuf(x[2]).map(k=>[k,ic(k)]),wohin(x[1]))),1)},
+{b:'hoeren',src:'✚ Zusatz',snd:1,one:1,h:'Mini-Diktat: Hör zu und schreib.',task:'Tippe auf 🔊. Wohin gehen die Kinder? Schreib und drück Enter.',bsp:'Beispiel: ins Kino',
+ html:()=>uml+rows(['in die Bibliothek','ins Schwimmbad','auf den Spielplatz','in den Supermarkt','auf die Party','ins Eiscafé|ins Eiscafe'].map(a=>say(a.split('|')[0],1)+` {i:${a}}`),1)},
+
+/* ----- Test ----- */
+{b:'test',src:'✚ Zusatz',h:'Abschlusstest: 10 Fragen',task:'Wähle die richtige Antwort.',
+ html:()=>chRows([['Ich gehe ___ Kino.','ins',['in die','ins','auf den']],['Wir gehen ___ Sportplatz.','auf den',['auf den','in den','ins']],['Kommst du auch ___ Party?','auf die',['in die','auf die','ins']],['Sie geht ___ Bibliothek.','in die',['in die','auf die','in den']],['Er möchte schwimmen. Er geht …','ins Schwimmbad',['ins Schwimmbad','in den Park','auf die Party']],['Paul möchte Skateboard fahren. Er geht …','auf die Skaterbahn',['ins Kino','auf die Skaterbahn','in die Sporthalle']],['in + das = ?','ins',['im','ins','auf']],['Wir kaufen Cola und Chips. Wir gehen …','in den Supermarkt',['in die Bibliothek','in den Supermarkt','auf den Spielplatz']],['der Park → Ich gehe ___ Park.','in den',['in den','in die','ins']],['Was ist richtig?','Ich gehe ins Kaufhaus.',['Ich gehe in die Kaufhaus.','Ich gehe ins Kaufhaus.','Ich gehe auf das Kaufhaus.']]].map(x=>choice(x[0],x[1],shuf(x[2]))),1)}
+];
+
+/* ========== engine (the same in every lesson of this class) ========== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mixT=a=>{let s;do s=shuf(a);while(a.length>1&&s.join()===a.join());return s};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- text checking: case matters; umlaut/ß substitutes accepted with a hint ---------- */
+const clean=s=>String(s).replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').replace(/\s+([,.!?])/g,'$1').trim().replace(/[.!?]+$/,'').trim();
+const deUml=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').replace(/sz/g,'ss');
+const cmp=(v,answers)=>{v=clean(v);if(!v)return'bad';if(answers.some(a=>clean(a)===v))return'ok';return answers.some(a=>deUml(clean(a))===deUml(v.replace(/ß/g,'ss')))?'hint':'bad'};
+
+/* ---------- builders used by the lessons ---------- */
+/* in a sentence: {s:word} = gap for a word from the bank, {g:right|wrong|…} = tap and choose, {i:answer|answer} = write */
+const oBtn=(o,inner)=>`<button class="opt${inner?' pic':''}" aria-pressed="false" data-v="${esc(o)}">${inner||esc(o)}</button>`;
+const tx=s=>s.replace(/([^\s<>]*)\{(\w):([^}]*)\}([^\s<]*)/g,(m,pre,t,a,post)=>{const o=a.split('|');
+  const core=t==='s'?'<span class="slot" role="button" tabindex="0" aria-label="Lücke"></span>'
+    :t==='g'?`<span class="gw"><button class="ge" aria-haspopup="true" aria-expanded="false" aria-label="Wort wählen">…</button><span class="pop" hidden>${shuf(o).map(x=>oBtn(x)).join('')}</span></span>`
+    :`<textarea class="in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Antwort" data-w="${Math.max(7,o[0].length+3)}" style="width:${Math.max(7,o[0].length+3)}ch"></textarea>`;
+  return `<span class="gx it" data-t="${t}" data-a="${esc(t==='i'?a:o[0])}"><span class="sp">${pre}${core}${post}</span></span>`});
+const row=(n,h)=>`<div class="row"><span class="n">${n}</span><div class="bd">${h}</div></div>`;
+const rows=(a,c2,num)=>`<div class="rows${c2?' c2':''}">${a.map((x,i)=>row(num?num[i]:i+1+'.',tx(x))).join('')}</div>`;
+/* choice: question + options in one line; why = short explanation after checking */
+const choice=(q,right,opts,why)=>`<div class="oi it" data-t="o" data-a="${esc(right)}"${why?` data-why="${esc(why)}"`:''}><span class="q">${q.replace(/___/g,'<span class="bl"></span>')}</span><span class="os">${opts.map(o=>typeof o==='string'?oBtn(o):oBtn(o[0],o[1])).join('')}</span></div>`;
+const chRows=(a,c2)=>`<div class="rows${c2?' c2':''}">${a.map((x,i)=>row(i+1+'.',x)).join('')}</div>`;
+const RF=['richtig','falsch'];
+let uid=0;
+const bank=(words,cls)=>`<div class="bank">${shuf(words).map(w=>`<span class="chip ${cls?cls(w):''}" data-v="${esc(w)}" data-id="c${++uid}">${esc(w)}</span>`).join('')}</div>`;
+/* baskets: [word, basket, class] */
+const baskets=(words,names,label)=>`<div class="bank">${shuf(words).map(w=>`<span class="chip it ${w[2]||''}" data-t="c" data-a="${esc(w[1])}" data-id="c${++uid}"><span class="w">${esc(w[0])}</span></span>`).join('')}</div><div class="bsks" style="--n:${names.length}">${names.map(n=>`<div class="bsk" data-b="${esc(n)}"><h4>${label?label(n):esc(n)}</h4></div>`).join('')}</div>`;
+const build=a=>`<div class="sb">${a.map((s,i)=>`<div class="bk it" data-t="b" data-a="${esc(s)}"><div class="ans" aria-label="Satz ${i+1}"><b class="no">${i+1}.</b></div><div class="pool">${mixT(s.split('|')[0].split(' ')).map(w=>`<button class="tile">${esc(w)}</button>`).join('')}</div></div>`).join('')}</div>`;
+const cards=a=>`<div class="cards">${shuf(a).map(c=>`<div class="cd">${c[1]||''}<span>${esc(c[0])}</span>${tx(`{s:${c[2]}}`)}</div>`).join('')}</div>`;
+const say=(t,h)=>`<button class="say${h?' h':''}" data-t="${esc(t)}" aria-label="Anhören">🔊</button>`;
+const textTask=(text,tasks,w)=>`<div class="t2 ${w||''}"><button class="btn ghost tv" aria-expanded="false">📖 Text lesen</button><div class="txt">${text}</div><div class="tasks">${tasks}</div></div>`;
+const uml='<div class="uml" aria-label="Umlaute">'+[...'äöüß'].map(c=>`<button data-ch="${c}">${c}</button>`).join('')+'</div>';
+
+/* ---------- page: menu and exercises ---------- */
+const NO=LESSON.blocks.flatMap(b=>LESSON.ex.filter(e=>e.b===b[0]));
+NO.forEach((e,i)=>{e.n=i+1;e.uid='u'+e.n});
+$('#nav .nrow').insertAdjacentHTML('beforeend',LESSON.blocks.map(b=>`<div class="nb"><a href="#b-${b[0]}">${b[1]}</a><div class="nums">${NO.filter(e=>e.b===b[0]).map(e=>`<a href="#${e.uid}" data-n="${e.n}" aria-label="Aufgabe ${e.n}">${e.n}</a>`).join('')}</div></div>`).join(''));
+const SRC=s=>`<span class="src ${/^KB/.test(s)?'kb':/^AB/.test(s)?'ab':'zu'}">${s}</span>`;
+$('main').innerHTML=LESSON.blocks.map(b=>`<section class="block" id="b-${b[0]}"><h2>${b[1]}</h2>${NO.filter(e=>e.b===b[0]).map(e=>`<div class="ex" id="${e.uid}" data-n="${e.n}" data-mode="end"${e.snd?' data-snd':''}>
+<div class="exh"><span class="num">${e.n}</span><h3>${e.h}</h3><div class="tools">${SRC(e.src)}${e.gk?'<button class="tog gkb">📘 Grammatik-Karte</button>':''}${e.snd?'<button class="tog snd-t" aria-pressed="false">Ton aus</button>':''}${e.free?'':'<div class="seg" role="group" aria-label="Prüfen"><span>Prüfen:</span><button class="mE" aria-pressed="true">am Ende</button><button class="mO" aria-pressed="false">einzeln</button></div>'}<button class="fsb" title="Vollbild" aria-label="Vollbild">⛶<span class="fl"> Vollbild</span></button></div></div>
+<p class="task">${e.task}<span class="bsp">${e.bsp||''}</span></p>${e.top||''}<div class="body"></div><div class="fb" aria-live="polite"></div>
+<div class="ctl">${e.free?'':'<button class="btn pr chk">Prüfen</button><button class="btn lo" hidden>Lösungen</button>'}<button class="btn re">Nochmal</button>${e.n<NO.length?'<button class="btn nx">Nächste Aufgabe ↓</button>':'<button class="btn nx up2">↑ nach oben</button>'}</div></div>`).join('')}</section>`).join('');
+const spec=ex=>NO[ex.dataset.n-1], body=ex=>$('.body',ex);
+
+/* ---------- sound: silent until the pupil or teacher turns it on ---------- */
+let gSnd=false,deVoice=null,actx=null;
+const pickVoice=()=>{try{deVoice=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang||''))||null}catch(e){}};
+try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const speak=t=>{if(!deVoice)pickVoice();if(!deVoice)return false;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;u.voice=deVoice;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}};
+const blip=(f=520,d=.05)=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}};
+const sndOn=ex=>!!ex&&ex.classList.contains('snd-on');
+const setTog=(ex,on)=>{ex.classList.toggle('snd-on',on);const b=$('.snd-t',ex);if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'Ton an':'Ton aus'}};
+$('#snd').addEventListener('click',()=>{gSnd=!gSnd;const b=$('#snd');b.setAttribute('aria-pressed',gSnd);b.textContent=gSnd?'🔊 Ton an':'🔇 Ton aus';$$('.ex[data-snd]').forEach(ex=>setTog(ex,gSnd));if(!gSnd)hush()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.snd-t');if(t){const ex=t.closest('.ex');setTog(ex,!sndOn(ex));if(!sndOn(ex))hush();return}
+  const b=e.target.closest('.say');if(!b)return;const ex=b.closest('.ex');if(!sndOn(ex))setTog(ex,true);
+  if(!speak(b.dataset.t)){const f=$('.fb',ex);f.textContent='Dieses Gerät hat keine deutsche Stimme. Deine Lehrerin oder dein Lehrer liest vor.';f.classList.add('on')}});
+
+/* ---------- checking ---------- */
+const picked=x=>$('.opt[aria-pressed=true]',x);
+const fix=(x,t,cls)=>x.insertAdjacentHTML('beforeend',`<span class="fix ${cls||''}">${esc(t)}</span>`);
+const addMk=(x,g)=>($('.os',x)||x).insertAdjacentHTML('beforeend',`<span class="mk ${g?'y':'n'}">${g?'✓':'✗'}</span>`);
+const hasMk=x=>!!$('.mk',x), mkY=x=>!!$('.mk.y',x);
+const clr=x=>{$$('.fix,.mk,.hintm,.why',x).forEach(e=>e.remove());[x,...$$('.ok,.bad,.lsg',x)].forEach(e=>e.classList.remove('ok','bad','lsg'));if(x.dataset.t==='c')$$(`.fix[data-for="${x.dataset.id}"]`,x.closest('.ex')).forEach(e=>e.remove())};
+const geText=x=>{const g=$('.ge',x),b=picked(x);g.textContent=b?b.dataset.v:'…'};
+const markOpt=(x,g)=>{const b=picked(x);if(b)b.classList.add(g?'ok':'bad');if(!g){const r=$$('.opt',x).find(o=>o.dataset.v===x.dataset.a);r.classList.add('lsg')}};
+/* each kind of item: has = touched, done = complete (default: has), ck = mark it and return true/false */
+const KIND={
+  s:{has:x=>!!$('.chip',x),ck:x=>{const c=$('.chip',x),g=!!c&&c.dataset.v===x.dataset.a;if(c)$('.slot',x).classList.add(g?'ok':'bad');if(!g)fix(x,x.dataset.a);return g}},
+  g:{has:x=>!!picked(x),ck:x=>{const b=picked(x),g=!!b&&b.dataset.v===x.dataset.a;if(b)$('.ge',x).classList.add(g?'ok':'bad');if(!g)fix(x,x.dataset.a);return g}},
+  i:{has:x=>!!$('.in',x).value.trim(),ck:x=>{const i=$('.in',x),a=x.dataset.a.split('|'),r=cmp(i.value,a),g=r!=='bad';if(i.value.trim())i.classList.add(g?'ok':'bad');if(!g)fix(x,a[0]);if(r==='hint')x.insertAdjacentHTML('beforeend','<span class="hintm">Tipp: ä, ö, ü, ß</span>');return g}},
+  o:{has:x=>!!picked(x),ck:x=>{const b=picked(x),g=!!b&&b.dataset.v===x.dataset.a;markOpt(x,g);if(x.dataset.why)x.insertAdjacentHTML('beforeend',`<span class="why${g?'':' late'}">${esc(x.dataset.why)}</span>`);return g}},
+  c:{has:x=>!!x.closest('.bsk'),ck:x=>{const b=x.closest('.bsk'),g=!!b&&b.dataset.b===x.dataset.a;if(b)x.classList.add(g?'ok':'bad');if(!g)$$('.bsk',x.closest('.ex')).find(k=>k.dataset.b===x.dataset.a).insertAdjacentHTML('beforeend',`<span class="fix" data-for="${x.dataset.id}">${$('.w',x).innerHTML}</span>`);return g}},
+  b:{has:x=>!!$('.ans .tile',x),done:x=>!$('.pool .tile',x),ck:x=>{const v=$$('.ans .tile',x).map(t=>t.textContent).join(' '),a=x.dataset.a.split('|'),g=a.includes(v);if(v)$('.ans',x).classList.add(g?'ok':'bad');if(!g)$('.ans',x).insertAdjacentHTML('afterend',`<div class="fix">${esc(a[0])}</div>`);return g}},
+  w:{has:x=>!!x.dataset.f,ck:x=>!!x.dataset.f}
+};
+const K=x=>KIND[x.dataset.t],has=x=>K(x).has(x),done=x=>(K(x).done||K(x).has)(x);
+const items=ex=>$$('.it',body(ex)),partOf=x=>{const p=x.closest('[data-part]');return p?p.dataset.part:'a'};
+const started=ex=>new Set(items(ex).filter(has).map(partOf)),inParts=(ex,ps)=>items(ex).filter(x=>ps.has(partOf(x)));
+const stars=r=>r>=.9?'★★★':r>=.6?'★★☆':r>0?'★☆☆':'☆☆☆';
+const navDone=(n,on)=>$(`#nav a[data-n="${n}"]`).classList.toggle('done',on);
+const solBtn=(ex,on)=>{const b=$('.btn.lo',ex);if(b)b.hidden=!on};
+const status=ex=>{const f=$('.fb',ex),ps=started(ex),all=items(ex),its=inParts(ex,ps);
+  if(!its.length){f.textContent='Löse zuerst die Aufgabe. Dann kannst du prüfen.';f.classList.add('on');solBtn(ex,false);return}
+  const ok=its.filter(mkY).length,tot=its.length,open=its.filter(x=>!has(x)).length,r=ok/tot,names=[...new Set(all.map(partOf))],rest=names.filter(p=>!ps.has(p));
+  f.innerHTML=(names.length>1?`Teil ${[...ps].sort().join(' + ')}: `:'')+`${ok} / ${tot} Punkte<span class="st">${stars(r)}</span> <span class="msg">${open?`Noch ${open} offen.`:r===1?'Super!':'Korrigiere die Fehler und prüfe noch einmal.'}</span>${rest.length&&r===1?` Jetzt Teil ${rest[0]}.`:''}${spec(ex).rule?'<button class="tog gkb">📘 Grammatik-Karte</button>':''}`;
+  f.classList.add('on');solBtn(ex,ok<tot);navDone(ex.dataset.n,all.every(has))};
+const checkAll=ex=>{ex.classList.remove('sol');$$('.sw.open',ex).forEach(x=>x.classList.remove('open'));$$('.ls',ex).forEach(x=>x.classList.remove('ls'));inParts(ex,started(ex)).forEach(x=>{clr(x);if(has(x))addMk(x,K(x).ck(x))});status(ex)};
+const showSol=ex=>{inParts(ex,started(ex)).forEach(x=>{if(!has(x)||!hasMk(x)){clr(x);const g=K(x).ck(x);if(has(x))addMk(x,g)}});ex.classList.add('sol');if(spec(ex).sol)spec(ex).sol(ex);
+  const f=$('.fb',ex);if(!f.classList.contains('on'))status(ex);const m=$('.msg',f);if(m&&/^Korr/.test(m.textContent))m.textContent='';f.insertAdjacentHTML('beforeend',' <span class="lsk">Lösung</span> Vergleiche.');solBtn(ex,false)};
+const reset=ex=>{ex.classList.remove('sol');unsel();body(ex).innerHTML=spec(ex).html();if(spec(ex).init)spec(ex).init(ex);const f=$('.fb',ex);f.classList.remove('on');f.innerHTML='';solBtn(ex,false);navDone(ex.dataset.n,false)};
+/* called after each answer */
+const ans=el=>{const x=el.closest('.it'),ex=el.closest('.ex');if(!x)return;clr(x);$('.fb',ex).classList.remove('on');solBtn(ex,false);
+  if(ex.dataset.mode!=='one'||!done(x))return;addMk(x,K(x).ck(x));
+  const its=inParts(ex,started(ex));if(its.every(hasMk))status(ex);else solBtn(ex,its.some(y=>hasMk(y)&&!mkY(y)))};
+const setMode=(ex,one)=>{ex.dataset.mode=one?'one':'end';$('.mE',ex).setAttribute('aria-pressed',!one);$('.mO',ex).setAttribute('aria-pressed',one);$('.chk',ex).hidden=one;if(one)items(ex).filter(x=>done(x)&&!hasMk(x)).forEach(ans)};
+
+/* ---------- words: drag and drop, or tap the word and then the gap ---------- */
+let sel=null,drag=null;
+const unsel=()=>{$$('.chip.sel').forEach(x=>x.classList.remove('sel'));sel=null};
+const freeSlot=s=>{const c=$('.chip',s);if(!c)return;const src=$(`.bank .chip[data-id="${c.dataset.id}"]`,s.closest('.ex'));if(src)src.classList.remove('used');c.remove()};
+const place=(c,t)=>{unsel();if(c.dataset.t==='c'){if(!t.matches('.bsk,.bank'))return;t.appendChild(c)}
+  else{if(!t.matches('.slot'))return;freeSlot(t);const n=c.cloneNode(true);n.classList.remove('sel','used');t.appendChild(n);c.classList.add('used')}
+  ans(c.dataset.t==='c'?c:t);if(sndOn(t.closest('.ex')))blip()};
+const TGT='.slot,.bsk,.bank';
+const target=(x,y,ex)=>{const el=document.elementFromPoint(x,y),t=el&&el.closest(TGT);return t&&t.closest('.ex')===ex?t:null};
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const c=e.target.closest('.bank .chip,.bsk .chip');if(!c||c.classList.contains('used'))return;drag={c,x:e.clientX,y:e.clientY,g:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){unsel();drag.g=drag.c.cloneNode(true);drag.g.classList.add('dragghost');document.body.appendChild(drag.g)}
+  if(!drag.g)return;drag.g.style.left=(e.clientX-24)+'px';drag.g.style.top=(e.clientY-22)+'px';
+  if(e.clientY>innerHeight-46)scrollBy({top:14,behavior:'instant'});
+  $$('.over').forEach(x=>x.classList.remove('over'));const t=target(e.clientX,e.clientY,drag.c.closest('.ex'));if(t)t.classList.add('over');e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;$$('.over').forEach(x=>x.classList.remove('over'));
+  if(d.g){d.g.remove();const t=target(e.clientX,e.clientY,d.c.closest('.ex'));if(t)place(d.c,t);return}
+  if(d.c.closest('.bsk')){if(!sel)place(d.c,$('.bank',d.c.closest('.ex')));return}
+  if(d.c.classList.contains('sel'))unsel();else{unsel();d.c.classList.add('sel');sel=d.c;if(sndOn(d.c.closest('.ex')))speak(d.c.textContent.split(',')[0])}});
+document.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null});
+const tapSlot=s=>{if(sel&&sel.closest('.ex')===s.closest('.ex')){place(sel,s);return}if(s.matches('.slot')&&$('.chip',s)){freeSlot(s);ans(s)}};
+document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.slot');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapSlot(s)}});
+
+/* ---------- gaps with a small menu ---------- */
+const pops=g=>$$('.pop').forEach(m=>{const on=!!g&&m===g.nextElementSibling&&m.hidden;m.hidden=!on;m.previousElementSibling.setAttribute('aria-expanded',on);if(!on)return;m.style.left='0px';const r=m.getBoundingClientRect(),c=m.closest('.body').getBoundingClientRect();m.style.left=Math.min(0,c.right-r.right)+'px'});
+
+/* ---------- clicks in the exercises ---------- */
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+  if(b=q('.opt')){const x=b.closest('.it');$$('.opt',x).forEach(o=>o.setAttribute('aria-pressed',o===b));if(x.dataset.t==='g')geText(x);pops(null);ans(x);return}
+  pops(q('.ge'));
+  if(b=q('.slot,.bsk')){tapSlot(b);return}
+  if(b=q('.tile')){const k=b.closest('.bk');$(b.parentNode.classList.contains('ans')?'.pool':'.ans',k).appendChild(b);ans(k);return}
+  if(b=q('.uml button')){const i=lastIn;if(!i||i.closest('.ex')!==b.closest('.ex'))return;const s=i.selectionStart,t=i.selectionEnd;i.value=i.value.slice(0,s)+b.dataset.ch+i.value.slice(t);i.focus();i.setSelectionRange(s+1,s+1);grow(i);return}
+  if(b=q('.tv')){const on=$('.txt',b.parentNode).classList.toggle('von');b.textContent=on?'📖 Text schließen':'📖 Text lesen';b.setAttribute('aria-expanded',on);return}
+  if(q('.gkb')){const d=$('#gkd');if(d.showModal)d.showModal();else d.setAttribute('open','');return}
+  const ex=q('.ex');if(!ex)return;
+  if(q('.mE'))setMode(ex,false);else if(q('.mO'))setMode(ex,true);else if(q('.chk'))checkAll(ex);else if(q('.lo'))showSol(ex);else if(q('.re'))reset(ex);
+  else if(q('.up2'))scrollTo({top:0});else if(q('.nx'))$('#u'+(+ex.dataset.n+1)).scrollIntoView({block:'start'});else if(q('.fsb'))pOpen(ex.dataset.n-1)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pops(null)});
+$('#gkx').addEventListener('click',()=>$('#gkd').close());
+$('#gkd').addEventListener('click',e=>{if(e.target===$('#gkd'))$('#gkd').close()});
+
+/* ---------- writing ---------- */
+let lastIn=null;const grow=i=>{i.style.width=Math.max(+i.dataset.w,i.value.length+3)+'ch';i.style.height='auto';if(i.offsetParent)i.style.height=i.scrollHeight+i.offsetHeight-i.clientHeight+'px'},growAll=()=>$$('.in').forEach(grow);addEventListener('resize',growAll);addEventListener('load',growAll);
+document.addEventListener('focusin',e=>{if(e.target.matches('.in'))lastIn=e.target});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.uml button'))e.preventDefault()});
+document.addEventListener('input',e=>{if(!e.target.matches('.in'))return;grow(e.target);clr(e.target.closest('.it'));const ex=e.target.closest('.ex');$('.fb',ex).classList.remove('on');solBtn(ex,false)});
+document.addEventListener('change',e=>{if(e.target.matches('.in'))ans(e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.in')){e.preventDefault();const a=$$('.in',e.target.closest('.ex')),n=a[a.indexOf(e.target)+1];n?n.focus():e.target.blur()}});
+
+/* ---------- start ---------- */
+const navT=()=>document.documentElement.style.setProperty('--nt',(innerWidth<=900?$('#nav').offsetHeight:0)+'px');navT();addEventListener('resize',navT);addEventListener('load',navT);
+$$('.ex').forEach(ex=>{reset(ex);if(spec(ex).one)setMode(ex,true)});
+
+/* ---------- menu follows the page ---------- */
+const navA=$$('#nav .nums a');
+const setCur=n=>{navA.forEach(a=>a.classList.toggle('cur',a.dataset.n===String(n)));$$('.ex').forEach(x=>x.classList.toggle('cur',x.dataset.n===String(n)));
+  const a=$('#nav a.cur'),r=$('#nav .nrow');if(a&&innerWidth<=900){const q=a.getBoundingClientRect(),w=r.getBoundingClientRect();r.scrollTo({left:r.scrollLeft+q.left-w.left-w.width/2+q.width/2,behavior:'smooth'})}};
+const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)setCur(v.target.dataset.n)},{rootMargin:'-25% 0px -55% 0px'});
+$$('.ex').forEach(x=>io.observe(x));navA.forEach(a=>a.addEventListener('click',()=>setCur(a.dataset.n)));setCur(1);
+
+/* ---------- Vollbild: the same exercise, only bigger; answers stay ---------- */
+const PX=$$('.ex');let pi=-1,backY=0;
+const pShow=i=>{pi=Math.max(0,Math.min(PX.length-1,i));PX.forEach((x,k)=>x.classList.toggle('pcur',k===pi));$$('.block').forEach(b=>b.classList.toggle('pcur',b.contains(PX[pi])));$('#pCnt').textContent=`${pi+1} / ${PX.length}`;$('#pPrev').disabled=pi===0;$('#pNext').disabled=pi===PX.length-1;setCur(pi+1);growAll();scrollTo({top:0,behavior:'instant'})};
+function pOpen(i){backY=scrollY;const first=i;document.body.classList.add('pres');pShow(i);pOpen.first=first;const el=document.documentElement;try{if(!document.fullscreenElement&&el.requestFullscreen){const r=el.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+const pClose=()=>{if(!document.body.classList.contains('pres'))return;const cur=PX[pi],same=pi===pOpen.first;document.body.classList.remove('pres');growAll();$$('.pcur').forEach(x=>x.classList.remove('pcur'));pi=-1;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(same)scrollTo({top:backY,behavior:'instant'});else cur.scrollIntoView({block:'start',behavior:'instant'})};
+$('#pPrev').addEventListener('click',()=>pShow(pi-1));$('#pNext').addEventListener('click',()=>pShow(pi+1));$('#pX').addEventListener('click',pClose);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)pClose()});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('pres')||$('#gkd').open)return;if(e.key==='Escape'){pClose();return}if(e.target.matches('textarea,audio'))return;if(e.key==='ArrowRight'||e.key==='PageDown')pShow(pi+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pShow(pi-1)});
+
+/* ---------- tools ---------- */
+let z=100;const setZ=v=>{z=Math.max(70,Math.min(170,v));document.documentElement.style.fontSize=(104.2*z/100)+'%';$('#z0').textContent=z+'%';navT();growAll();redraw()};
+$('#zM').addEventListener('click',()=>setZ(z-10));$('#zP').addEventListener('click',()=>setZ(z+10));$('#z0').addEventListener('click',()=>setZ(100));
+const cv=$('#cv'),cx=cv.getContext('2d');let tool='point',col='#C0392B',strokes=[],hist=[],cur=null;
+$('#cols').innerHTML=['#C0392B','#2E6DB4','#247A46','#D68910','#8E44AD','#292520'].map(c=>`<button class="cl" data-c="${c}" style="background:${c}" aria-label="Farbe" aria-pressed="${c===col}"></button>`).join('');
+$('#cols').addEventListener('click',e=>{const b=e.target.closest('.cl');if(!b)return;col=b.dataset.c;$$('#cols .cl').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='point'||tool==='erase')setTool('pen')});
+const setTool=t=>{tool=t;$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));cv.classList.toggle('act',tool!=='point')};
+$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+const size=()=>{const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);redraw()};
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);const sx=scrollX,sy=scrollY;strokes.forEach(s=>{cx.globalAlpha=s.m?.35:1;cx.strokeStyle=s.c;cx.lineWidth=s.m?18:3;cx.lineCap=cx.lineJoin='round';cx.beginPath();s.p.forEach(([x,y],i)=>i?cx.lineTo(x-sx,y-sy):cx.moveTo(x-sx,y-sy));if(s.p.length===1)cx.lineTo(s.p[0][0]-sx+.1,s.p[0][1]-sy);cx.stroke()});cx.globalAlpha=1}
+const eraseAt=(x,y)=>{const keep=strokes.filter(s=>!s.p.some(([a,b])=>Math.hypot(a-x,b-y)<16));if(keep.length!==strokes.length){hist.push(strokes);strokes=keep;redraw()}};
+cv.addEventListener('pointerdown',e=>{if(tool==='point')return;cv.setPointerCapture(e.pointerId);const x=e.clientX+scrollX,y=e.clientY+scrollY;if(tool==='erase'){cur='e';eraseAt(x,y);return}hist.push(strokes);cur={c:col,m:tool==='mark',p:[[x,y]]};strokes=[...strokes,cur];redraw()});
+cv.addEventListener('pointermove',e=>{if(!cur)return;const x=e.clientX+scrollX,y=e.clientY+scrollY;if(cur==='e'){eraseAt(x,y);return}cur.p.push([x,y]);redraw()});
+const endS=()=>{cur=null};cv.addEventListener('pointerup',endS);cv.addEventListener('pointercancel',endS);
+$('#dUndo').addEventListener('click',()=>{const h=hist.pop();if(h){strokes=h;redraw()}});
+$('#dClr').addEventListener('click',()=>{if(strokes.length){hist.push(strokes);strokes=[];redraw()}});
+addEventListener('scroll',redraw,{passive:true});addEventListener('resize',size);size();
+$('#tbb').addEventListener('click',()=>{const on=$('#tp').classList.toggle('on');$('#tbb').setAttribute('aria-expanded',on)});
+$('#up').addEventListener('click',()=>scrollTo({top:0}));
+}
+</script>
+<style>img[src*="logo" i],img[alt^="Deutsch Creator Lab"],.dcl-logo{cursor:pointer}</style><script id="dcl-logoback">(()=>{const S='img[src*="logo" i],img[alt^="Deutsch Creator Lab"],.dcl-logo';document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(S);if(!t)return;e.preventDefault();e.stopPropagation();let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}if(same&&history.length>1)history.back();else location.href="../../#plc-a12"},true);document.querySelectorAll(S).forEach(x=>{x.title='Назад'})})()</script></body>
+</html>
