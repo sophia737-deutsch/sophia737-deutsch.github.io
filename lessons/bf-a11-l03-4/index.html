@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 7 · Lektion 3 — Wiederholung vor dem Test</title>
+<title>Lektion 3 · Unterricht 9 · Wiederholung vor dem Test</title>
 <meta name="claude:search" content="Interaktive Wiederholungsstunde A1 (Beste Freunde, Lektion 3) vor dem Test: Wortschatz-Karten, Verb-Endungen, sein, nicht als Fußball-Spiel, in / in der Schweiz, aber, Lückentext und Probetest mit Note.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -842,13 +842,13 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 <header class="brand">
   <div class="in">
     <img src="img/logo.png" alt="Deutsch Creator Lab – by Sofiia Baranivska">
-    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><a target="_self" class="l" href="../bf-a11-l03-sein/">5</a><a target="_self" class="l" href="../bf-a11-l03-3/">6</a><span class="l cur" aria-current="page">7</span><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
+    <div class="lsw" aria-label="Unterricht wählen"><span>Unterricht</span><a target="_self" class="l" href="../bf-a11-l03-1/">1</a><a target="_self" class="l" href="../bf-a11-l03-2/">2</a><a target="_self" class="l" href="../bf-a11-l03-verben/">3</a><a target="_self" class="l" href="../bf-a11-l03-wien/">4</a><a target="_self" class="l" href="../bf-a11-l03-sein/">5</a><a target="_self" class="l" href="../bf-a11-l03-nicht/">6</a><a target="_self" class="l" href="../bf-a11-l03-3/">7</a><a target="_self" class="l" href="../bf-a11-l03-freunde/">8</a><span class="l cur" aria-current="page">9</span><a target="_self" class="l" href="../bf-a11-l03-wdh/">10</a><a target="_self" class="l" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test</a></div>
   </div>
 </header>
 <section class="hero">
   <div class="in">
     <div>
-      <div class="kick">Lektion 3 · Unterricht 7 · Wiederholung vor dem Test</div>
+      <div class="kick">Lektion 3 · Unterricht 9 · Wiederholung vor dem Test</div>
       <h1>Das machen Freunde zusammen. Fit für den Test!</h1>
       <p>Beste Freunde A1.1 · Lektion 3 · Wörter und Grammatik: Verben, sein, nicht, in / in der, aber</p>
     </div>
@@ -862,7 +862,7 @@ i.s1{font-style:normal;color:#2f6fd6}i.s2{font-style:normal;color:#5a9e2f}i.s3{f
 
 <footer>
   <span>© Sofiia Baranivska | Deutsch Creator Lab</span>
-  <span class="lk"><a target="_self" href="../bf-a11-l03-3/">← Unterricht 6</a><a target="_self" href="https://claude.ai/artifact/96uTTiTJzgunkFfNYfKMS8">Test →</a></span>
+  <span class="lk"><a target="_self" href="../bf-a11-l03-freunde/">← Unterricht 8</a><a target="_self" href="../bf-a11-l03-wdh/">Unterricht 10 →</a></span>
 </footer>
 <button id="top" type="button">↑ nach oben</button>
 <div class="toast" id="toast" role="status"></div>
@@ -1504,7 +1504,7 @@ def(10,{title:'Probetest: Wörter und Grammatik',src:SRC.zs(),check:true,nomode:
 /* 11 Reflexion */
 def(11,{title:'Das kann ich schon',src:SRC.zs(),check:false,
  ins:'Познач, як у тебе виходить: 🙂 добре · 😐 ще трохи · 🙁 треба повторити.',
- html:()=>`<div class="refl">${REFL_D.map(([de,ua],i)=>`<div class="it"><span class="n">${i+1}.</span><span class="lab">${esc(de)}<small>${esc(ua)}</small></span><span class="smi">${['🙂','😐','🙁'].map(s=>`<button type="button" aria-label="${s}">${s}</button>`).join('')}</span></div>`).join('')}</div>`,
+ html:()=>`<div class="refl">${REFL_D.map(([de,ua],i)=>`<div class="it"><span class="n">${i+1}.</span><span class="lab">${esc(de)}<small>${esc(ua)}</small></span><span class="smi">${['🙂','😐','🙁'].map(s=>`<button type="button" aria-label="${s}">${s}</button>`).join('')}</span></div>`).join('')}</div><div class="hw"><h4>🏠 Hausaufgabe</h4><p style="margin:0;font-weight:800"><span class="src ab">GH S. 16</span> Grammatikheft Seite 16, Übung 32: Was machst du nicht? Was machst du nicht gern? Schreib fünf Sätze.</p></div>`,
  wire:ex=>ex.addEventListener('click',e=>{const b=e.target.closest('.smi button');if(!b)return;$$('button',b.parentNode).forEach(x=>x.classList.toggle('on',x===b));markDone(ex)})});
 
 /* ---------- render ---------- */
